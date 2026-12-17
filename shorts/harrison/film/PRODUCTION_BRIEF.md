@@ -1,114 +1,108 @@
-# Production brief: "The Lighthouse in Pyjamas" (demo short)
+# Production brief: "The Carpenter Who Beat the Stars" (v4 method)
 
-A worked example of the whole method on a 14-second short. Use it to see how the files fit together, then replace the story
-files with your own (see README.md).
+John Harrison and the marine chronometer: the longitude problem, told as a Ridiculed Genius short (Type A), 65.9 s.
 
-## 0. Topic check
+---
 
-- **Hidden mechanism:** a daymark. By day a lighthouse lamp tells a sailor nothing, so each tower is painted in its own pattern
-  and a sailor identifies it at a glance.
-- **What looks wrong:** a serious government building painted like a candy cane.
-- **Verified facts, with sources:**
-  - The Outer Banks towers were painted different daymarks after the new Cape Hatteras and Bodie Island towers (1870s) looked
-    the same from a distance as Cape Lookout: NPS, "An Aid-to-Navigation" FAQ,
-    https://www.nps.gov/caha/learn/historyculture/aidtonavigationfaqs.htm
-  - Cape Hatteras: black-and-white spiral; Bodie Island: horizontal bands; Cape Lookout: a "diagonal checker" (diamonds);
-    Currituck Beach: unpainted red brick: NPS, https://www.nps.gov/places/000/bodie-island-lighthouse.htm ,
-    https://www.nps.gov/calo/learn/kidsyouth/upload/Cape-Lookout-Lighthouse-for-Kids_508_final.pdf ,
-    https://www.ncpedia.org/lighthouses
-- **Invented for the drama:** the pair of towers side by side on one cape, "same brick, same lamp, same height", the sailor
-  and the keeper. Shot 4 shows tower B bare as a "what if": that is the line's counterfactual, not a real view.
+## 0. Standing instructions
 
-## 1. Hooks (pick: A)
-
-- A: "Two lighthouses. Same brick, same lamp, same height. So why is one painted like a candy cane?" (picked: the strange
-  thing is in frame 1)
-- B: "This lighthouse wears pyjamas, and it's a government order."
-- C: "At noon, a lighthouse is useless. Unless it's dressed."
-
-Titles: "The Lighthouse in Pyjamas" / "Why Lighthouses Wear Stripes" / "The Paint That Names a Tower"
-
-## 2. Script (Type C, Weird Recipe beats compressed to 14 s; placeholder timings at 202 wpm)
-
-| Shot | Words | Beat | Line |
+| # | Instruction | Done? | Where it shows |
 |---|---|---|---|
-| S1 | 0-7 | Hook | Two lighthouses. Same brick, same lamp, same height. |
-| S2 | 8-16 | The weird part | So why is one painted like a candy cane? |
-| S3 | 17-24 | Reason, part 1 | You see, at noon, a lamp is useless. |
-| S4 | 25-29 | Reason, part 2 (a "what if") | Without paint, they look identical. |
-| S5 | 30-35 | The answer | So each one wears a pattern. |
-| S6 | 36-45 | Closer | One look, and a sailor knows exactly where he is. |
+| 1 | Objects as close as possible to the originals | [x] | H4 (silver pair case, white enamel dial, pierced foliate hands, the curb), H1 on its rocking stand, H3 in its gimballed case, the 1714 Act, Georgian chairs and candelabra, the two-decker of S1/S5 and the 1707 red ensign |
+| 2 | Inspiration taken from the web | [x] | Section 2 lists the references per object |
+| 3 | Python + three.js, time taken | [x] | 4 still rounds plus per-set rounds (section 5); sound and contact sheets in Python |
+| 4 | Detailed object renders | [x] | Lathe, tube and extruded geometry for chairs, candelabra, wheel trains, the hull and rig |
+| 5 | Sky and relevant objects properly rendered | [x] | Sky shader per look (storm, moon, dawn); octagon room windows with moon/day views; the stern-window seascape |
+| 6 | Additional details in the background | [x] | Almanac wall, clock parts on shelves, judges' papers, the globe, the cabin's gun under canvas, sea chest and bottle rack |
+| 7 | Depth of field, always | [x] | Every camera key sets `ap` (and `fd` where focus is off the look point) |
+| 8 | Proper textures | [x] | Procedural plates with bump: oak, mahogany, baize, chequer floor, plaster, the engraved pillar plate, hull paint and wales |
 
-Directed voiceover (tag-based TTS):
+Extra instructions from the user (verbatim): "da su scene kao iz multimilionerske firme koja se bavi animacijom i kodiranjem"
+(Spotify short, applied again here); "keep the score, start on the scenes".
 
-```
-[confident storyteller voice, talking fast] Two lighthouses. Same brick, same lamp, same height.
-[amused, puzzled] So why is one painted like a candy cane?
-[fast, conversational] You see, at noon, a lamp is useless.
-[dry, playful] Without paint, they look identical.
-[calm] So each one wears a pattern.
-[low, warm, slower] One look, and a sailor knows exactly where he is.
-```
+---
 
-No voice is shipped: `src/words.json` holds placeholder timings from `tools/make_words.mjs`. Generate your take, transcribe it
-(`references/source/tools/transcribe.py`), replace `src/words.json`, and every cut, face and caption follows.
+## 1. Basics
 
-## 3. Character cards
+- **Topic:** the longitude problem; John Harrison's sea clocks H1-H4; the 1761-62 Jamaica trial; the bimetallic compensation curb.
+- **Story type / length:** Type A, Ridiculed Genius, 65.9 s, 28 shots.
+- **Era, place:** England 1714-1773 (Harrison's workshop, the octagon room), HMS Deptford 1761-62, Cook's Resolution 1772-75.
+- **Voice:** ElevenLabs "Alex" (eleven_v3), 226 wpm after a 1.16x speed-up; score original, synthesised in Python.
+- **Project folder:** `shorts/harrison/film`.
+- **Output file:** `renders/The_Carpenter_Who_Beat_the_Stars_Alex_v1.mp4`.
 
-| Name | Role | Hero marker | Costume | Head / body / accent / line | Default | Signature |
+---
+
+## 2. Hero objects: reference research
+
+| Object | References looked at | Real size | Parts modelled | Materials | Period details | Changed for the story |
 |---|---|---|---|---|---|---|
-| The sailor | dory fisherman | yellow sou'wester | oilskin smock (seakit.ts), navy roll-neck, dark wool trousers, sea boots, big brown mustache | #FCF9F4 / #E9B52C / #26304A / #160C0E | intent | grin |
-| The keeper | lighthouse keeper | peaked cap on the gallery | dark-blue service coat, brass buttons, grey mustache, a polishing cloth | #FCF9F4 / #202A46 / #C9A23A / #160C0E | bored | (one shot) |
+| H4 / K1 | RMG H4 PDF (rmg.co.uk/sites/default/files/import/media/pdf/H4.pdf); RMG K1 (rmg.co.uk/collections/objects/rmgc-object-79143); Quill & Pad on K1 | 13.2 cm across | silver pair case, bow and pendant, white enamel dial with Roman hours and Arabic minutes, pierced foliate hour/minute hands, seconds hand | silver (metal 0.9), enamel, blued steel | the foliate centre ornament on the dial | K1 drawn with the same model as H4 (Kendall's copy was close to identical) |
+| H4 movement (S21-S22) | RMG H4 PDF; blogs.rmg.co.uk/longitude/2014/06/30/decoding-harrison; Wikipedia "Hairspring" | (scaled up as a set) | pillar plate with perlage and signature, pillars, train wheels with jewels, fusee and chain, balance with 3 arms, flat spiral spring, crown wheel, pierced cock with diamond endstone, the curb (brass outside, steel inside, riveted) and its two pins | brass, steel, blued screws, rubies | "John Harrison & Son A.D. 1759" engraved | the balance and spring scaled up for reading; heat drawn as a glow |
+| H1 | RMG "Harrison's clocks" (rmg.co.uk/stories/time/harrisons-clocks-longitude-problem); Smithsonian "Innovation in England" | about 0.6 m tall | linked bar balances, four dials, brass frame | brass, mahogany case | grasshopper-era wooden-wheel lineage | the rocking cradle that shows "at sea" is invented |
+| H3 | RMG Harrison stories; EBSCO John Harrison (19 years) | about 0.6 m | gimballed glass and brass case, two large wheels-balances, dial plate | brass, glass | | |
+| Longcase clock (workshop) | Science Museum Group co8557977 (oak and lignum vitae) | 2 m | hood, trunk, dial, pendulum window | oak | wooden movement maker's trade | |
+| The 1714 Act | Wikipedia "Longitude rewards"; St Andrews MacTutor "English attack on the Longitude Problem" | foolscap | title, REWARD £20,000, "to be determined to Half a Degree", LONDON 1714 | paper with printed text | long-s style title, Anne Regina | layout simplified |
+| Octagon room | waymarking: Octagon Room, Flamsteed House | about 9 m across | eight faces, tall sash windows, pilasters, sconces, coffered ceiling rings | plaster, white paint, parquet with mirror pass | Wren interior | used as both the Board's hall and the King's test (the King tested H5 at Kew, not here) |
+| Chairs, candelabra | Chippendale and Georgian silver references (design-library images) | seat 0.45 m | Marlborough legs, H-stretchers, cupid's-bow crest, pierced splat; candelabra with gadroons, scrolled arms, drip pans | mahogany, damask, brass nails, silver | | |
+| HMS Deptford / two-decker | Wikipedia HMS Deptford; shipindex; USNI museum report; RMG 1707 Scilly blog | 32-36 m | lofted hull, wales, gunports, quarter galleries, transom with lanterns, lion figurehead, masts, yards, shrouds with ratlines, stays, square sails, jibs, spanker | ochre and black paint, canvas | red ensign 1707-1801 (first Union, no St Patrick's saltire) | liveries simplified; the S1/S5 ship stands in for Shovell's fleet |
+| Chart, dividers, log | storymaps arcgis (longitude history); worldhistory.org/article/2197 | | the chart with degree grid, dividers with steel points, parallel rule, the open log with dated entries | paper, brass, ebony | "H.M.S. Deptford, Novr. 18th 1761" | log text written for the story |
 
-## 4. References per set and hero object (logged before modelling)
+---
 
-| Object | References | Details matched |
-|---|---|---|
-| Coast towers | NPS Bodie Island and Cape Hatteras pages above; NCpedia lighthouses | tapering brick shaft about 8.6 m to 5.6 m across, octagonal brick-and-granite pedestal with seaward door, small windows alternating sides, iron corbels under the gallery, railing, ten-sided black lantern, ventilator ball and rod; spiral daymark, bare red brick for the second tower |
-| Fresnel lens | NPS Cape Hatteras / Cape Lookout lens pages | first-order lens about 1.8 m across, central bull's-eye drum, prism rings above and below, brass frame; linen curtains drawn by day to keep the sun off the glass |
-| Dory | Maine Memory Network 101370 (sculling from the stern, c. 1885); Historic New England GUSN 333427 and 191270 | flat narrow bottom with rocker, flared lapstrake sides, raked stem, narrow "tombstone" transom with a sculling notch, thwarts, floorboards, tholes |
-| Oilskins and sou'wester | Mary Evans print 8360712 (oilskins, 1911); Nova Scotia Archives MacAskill 4082 (dory fisherman in a sou'wester) | yellow oiled smock with high collar, short buttoned placket, stiff shiny creases; sou'wester short in front, long behind, chin ties |
-| Keepers' quarters | NPS Cape Hatteras light station | two-storey clapboard, porch, shuttered windows, brick chimneys, picket fence |
+## 3. Sets
 
-## 5. Shot list
+| Set | Shots | Realism effects | Checked |
+|---|---|---|---|
+| Sea (storm, moon, dawn) | S1, S5, S14, S25, S26 | rain, spray, whitecaps, hull foam and wake, lightning, glitter path | [x] round 4 |
+| Workshop (day, night, low, dawn) | S3, S8, S9, S11, S12, S13, S28 | sunbeam on the noon line, dust motes, candle | [x] |
+| Octagon room (night, day) | S2, S6, S7, S10, S18, S19, S23, S24, S27 | mirror floor, candles, the globe's glowing wedge | [x] |
+| Great cabin (night, day) | S4, S15, S16, S17, S20 | the roll, the swinging lantern, stern windows | [x] round 4 |
+| Inside the watch | S21, S22 | heat glow, the curb bending, motes | [x] |
 
-| Time | Narration | Visible light | Camera start → end | Out | Character and face | Gag / sign | Caption risk | DOF (ap / fd) |
-|---|---|---|---|---|---|---|---|---|
-| S1 0-2.6 s | Two lighthouses... | the sun, side-lit | low over the water behind the dory, rising and pushing in | cut | sailor small, sculling, intent | red nun buoy "2" | none (sky) | 6 / 70 m |
-| S2 2.6-5.1 | So why is one painted... | the sun | behind the stern, push in, towers over his shoulder | cut | deadpan, puzzled on "candy", hand to the hat 12 f later | shipped oars | word sits on his chest | 12 / 3.9→3.2 m |
-| S3 5.1-7.4 | You see, at noon... | the sun + the lamp, lit low | round the lantern at gallery height | cut | keeper polishing, bored | the curtain drawn on the sun side | gallery rail | 10 / 8.6→7.6 m |
-| S4 7.4-9.2 | Without paint... | the sun behind the towers | long lens far out at sea, slow creep | cut | none | both towers bare, twins in the haze | water | 6 / 330 m |
-| S5 9.2-10.9 | So each one wears a pattern. | the sun, front-lit | swoop across the plain from tower A to tower B | cut | none | the spiral fills the frame | sky | 8 / 38 m |
-| S6 10.9-14.3 | One look, and a sailor knows... | the sun | behind the stern, push in | end | intent; grin on "knows"; one stroke on "exactly" | the striped tower over his shoulder | his chest | 12 / 3.7→3.0 m |
+---
 
-## 6. Set sheet: the cape
+## 4. Shots, light and depth of field
 
-Five layers: at the lens (dory, transom, oar, buoy); subject (sailor, towers); middle (dunes with sea oats, keepers' houses,
-fences, shrubs); far (maritime forest ridge, sea to the horizon); sky (volumetric clouds, sun glow, gulls). The sea is one
-swell function shared by the shader and the dory (`swell()` in cues.ts), so the boat rides the water you see. Two palettes:
-`day` (late morning, sun on the lens side) and `backlit` (S4).
+Every key sets `ap` (8-16); wides on the sea 5 (focus 42-50 m). Each shot's visible light: S1 stern lanterns; S2 candle and the
+Moon; S3 workshop candle; S4 cabin lantern; S5 lightning; S6-S7 candelabra; S8-S13 the workshop window or candle; S14 the Moon;
+S15-S16 the lantern; S17 Jamaica sun in the windows; S18-S19 candelabra; S20 the lantern pool on the chart; S21-S22 the hot spring
+and the cock's jewel; S23-S24 the day windows; S25-S26 the dawn sun; S27 the stars; S28 first light.
+No POV shots. No small-space shots below 1 m (the cabin is 6.8 x 4.4 m).
 
-## 7. Still-review log
+---
 
-| Round | Found | Fixed |
-|---|---|---|
-| 1 | beard drew a white oval that read as an open mouth; tower cut at the frame edge in S2; S4 washed out; sea ripples tiled | mustache only; camera moved to the sailor's right; backlit palette re-graded; ripples rotated and layered |
-| 2-4 | S4 too hazy, towers on the frame edges; then the spiral still read, so "identical" was false | wider long lens; the line rewritten as a "what if" and tower B drawn bare in S4 |
-| 5 | overlap check: the sailor's legs inside the aft thwart | thwart moved forward, sailor stands nearer the transom |
-| 6-8 | sailor too big, hat cut by the left edge in S2 and S6 | cameras pulled back 0.5 m and re-aimed |
-| 9 | audit: the keeper's feet 0.17 m inside the gallery deck (66 frames in S3); facecheck: frozen heads in S1 and S3 | keeper stands on the deck plate's top (`GALLERY_DECK`); a glance up on "height" (S1) and out to sea on "noon" (S3) |
-| 10 | frames sampled from the render: the caption sat over his mouth in S2 and S6 | look points lowered 0.3 m so the face rides above the caption line |
+## 5. Still-review log
 
-## 8. Checks
+| Round | Frames | Problems found | Fixes made |
+|---|---|---|---|
+| hall2 | hall shots | S6 the fortune read as a wall; S18 back of head hid the judge; S23 Harrison at the edge, the King's watch over his mouth | S6 re-aimed; S18 wider over-the-shoulder; S23 moved |
+| S23 black | 1640, 1700 | 95% black frames | the per-shot environment probe captured NaN: NaN guard in the depth-of-field pass, fixed probe points per set |
+| shop3 | S3, S8, S9, S28 | S9 sun not visible | sun disc placed in front of the view backdrop, low camera |
+| sea1 | S1, S5, S14, S25, S26 | grid glitter, huge foreground caps, S5 too close, spray a cloud, S26 skylight and boom in the lens | procedural ripple normals, caps reduced, camera pulled back, droplet spray, deck furniture moved |
+| r3 (watch) | 1465-1615 | heat turned everything red; the curb read as a yellow beam | heat toned down; S22 staged from above, layers thickened |
+| cab1 | cabin | faces cut, the lantern in front of faces, S20 missed the watches | lantern raised to 2.12 m over the log end; S4/S15/S17 pulled back to 1.9-3 m; S20 re-laid with both watches and labels |
+| cab2, sw2 | cabin, sea, watch | S17 push cut both faces; quill over the SHIP watch; S26 Cook held no watch; S5 blotchy foam | S17 push reduced; quill moved; K1 added to Cook's hand; lacy whitecaps |
+| r4 | every shot | S2 astronomer, S8 Harrison and S10 the judge cut at the frame edge; S23 King's watch | S2, S8, S10 reframed; King holds the watch out beside his face, Harrison moved right |
 
-- `node tools/run-ts.mjs tools/cam_check.ts`: CLEAN (428 frames)
-- `node tools/run-ts.mjs tools/overlap_check.ts`: CLEAN (322 actor poses)
-- `node tools/audit.mjs`: 0 of 428 frames flagged
-- `node tools/facecheck.mjs`: no leaks or frozen heads
-- Not audited on purpose: the sculling oar is a held prop (`auditSkip`), so it may touch the mitten.
-- Sound: earshot timeline on the render: -14.1 LUFS, true peak -2.6 dBTP, LRA 3.1 LU; all 5 cuts have an onset within 100 ms. A ding on "useless" read as a snare hit and was replaced by a muted celesta note.
+Checks: `tools/cam_check.ts` (camera against rooms, tables, plates, water and the moving hull, every frame): clean.
 
-## 9. Delivery
+---
 
-Render: `npx remotion render src/index.ts Film out/LighthouseDemo_v1.mp4 --gl=angle --crf=17 --audio-bitrate=256k`. No voice or
-`public/mix.wav` ships with the demo: build the mix (README, Sound) or add `--props='{"noAudio":true}'`.
+## 6. Sound
+
+- [x] `node tools/dump_cues.mjs` → `voice/cues.json`
+- [x] `python3 tools/hmix.py`: the approved score, whooshes into every cut, storm beds (muffled in the cabin), the strike on "rocks", creaks, guineas, sea swell, watch ticks
+- [x] Voice -14 LUFS; full mix -13.9 LUFS, true peak -1.3 dBTP, LRA 1.4
+- [x] Stems kept: `voice/stems/sfx.wav`, `../audio/score_v1_stems`, the clean voice `../voice/voice_tight.wav`
+
+---
+
+## 7. Honesty note (what is invented)
+
+- The 1707 wreck is shown as one ship on rocks; the Scilly disaster's link to longitude is debated (RMG blog says so).
+- The mocking astronomer's line and the judges' lines are dramatised; the Board members are left unnamed.
+- H1's rocking cradle, the King's test staged in the octagon room (George III tested H5 at his Kew observatory), the sun disc on
+  the workshop backdrop, ship liveries and the cabin layout are invented or simplified.
+- "Parliament finally paid" refers to the 1773 award of £8,750; Harrison never received the Board's full prize.
+- K1 is drawn with the H4 model.

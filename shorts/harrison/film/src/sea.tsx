@@ -10,7 +10,8 @@ import { V3, T, palIdOf, shotNo, shipAt, shipWorld, clamp, rnd, ROCKS, QD_Y } fr
 import { tm } from './tex3';
 import { ct, glowTex } from './tex2';
 import { Rock } from './envkit';
-import { Actor } from './cast';
+import { Actor, handWorld } from './cast';
+import { H4 } from './heroes';
 
 export type Fx = { pos: V3; col: string; i: number; rim?: number; shadow?: boolean; cardCol?: string };
 
@@ -446,7 +447,8 @@ float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); 
           outgoingLight += uGlint * gl;
           // whitecaps on the crests, streaked by the wind
           float n1 = vn(vW * vec2(0.35, 0.9) + vec2(uT * 0.6, 0.0)), n2 = vn(vW * 1.7 + vec2(0.0, uT * 0.9));
-          float cap = smoothstep(1.15, 1.6, vCrest + n1 * 0.7 - 0.2) * uFoam * smoothstep(0.35, 0.75, n2);
+          float lace = smoothstep(0.38, 0.62, vn(vW * vec2(4.2, 6.5) + vec2(uT * 0.5, 0.0))) * smoothstep(0.25, 0.55, vn(vW * 11.0 - vec2(0.0, uT * 0.7)));
+          float cap = smoothstep(1.25, 1.7, vCrest + n1 * 0.7 - 0.2) * uFoam * smoothstep(0.4, 0.8, n2) * (0.25 + 0.75 * lace);
           float streak = smoothstep(0.72, 0.92, vn(vW * vec2(0.08, 1.4) + 3.0)) * 0.22 * uFoam * smoothstep(0.3, 0.7, n1);
           outgoingLight = mix(outgoingLight, vec3(0.86, 0.9, 0.98) * (0.45 + 0.55 * dot(uSky, vec3(0.33))), clamp(cap + streak * (0.3 + vCrest * 0.4), 0.0, 0.9));
           outgoingLight = mix(outgoingLight, uFar, vFar * 0.7);
@@ -607,11 +609,14 @@ export const seaFx = (t: number): Fx[] => {
 };
 
 // ---------------------------------------------------------------- the set
-export const Sea: React.FC<{ t: number; cam: V3; actors?: Actor[] }> = ({ t, cam }) => {
+export const Sea: React.FC<{ t: number; cam: V3; actors?: Actor[] }> = ({ t, cam, actors = [] }) => {
   const n = shotNo(t), lk = lookOf(t), sh = shipAt(t), c = cfgOf(sh.decks), fl = flashAt(t);
   const sea = LOOK[lk], sky = SKY[lk];
   const euler = new THREE.Euler(sh.roll, sh.yaw, sh.pitch, 'YZX');
   const bowWorld = shipWorld([c.L / 2 + 1.2, 0.4, 0], t);
+  // S26: K1, Kendall's copy of H4, in Cook's right hand at his chest
+  const cook = n === 26 ? actors.find((a) => a.id.startsWith('cook')) : undefined;
+  const k1 = cook ? (() => { const R = handWorld(cook, cam, 'R', 0.07); const p: V3 = [R[0], R[1] + 0.085, R[2]]; return { p, r: [-0.35, Math.atan2(cam[0] - p[0], cam[2] - p[2]), 0] as V3 }; })() : null;
   return (
     <group>
       <Sky t={t} cam={cam} look={sky} flash={fl} />
@@ -627,6 +632,7 @@ export const Sea: React.FC<{ t: number; cam: V3; actors?: Actor[] }> = ({ t, cam
       {lk === 'storm' && <Rain t={t} cam={cam} />}
       {lk === 'storm' && n !== 5 && [0.2, 2.6].map((a, i) => <Spray key={i} p={bowWorld} t={t} at={a} n={120} up={7} spread={3} dir={[2, 0, 0]} />)}
       {n === 5 && <Rocks t={t} />}
+      {k1 && <H4 p={k1.p} rot={k1.r} s={1.5} clockS={6 * 3600 + 12 * 60 + t} glow={0.05} />}
       {n === 5 && <Spray p={[bowWorld[0] + 0.5, 1.0, bowWorld[2]]} t={t} at={T.rocks + 0.06} n={260} up={11} spread={5} dir={[1.5, 0, 0]} />}
     </group>
   );

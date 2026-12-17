@@ -76,14 +76,14 @@ const springGeo = (phi: number, swell: number) => {
 const curbGeo = (kappa: number, layer: 0 | 1) => {
   const A = new THREE.Vector2(CURB_A[0], CURB_A[2]), B = new THREE.Vector2(CURB_B[0], CURB_B[2]);
   const len = A.distanceTo(B), d = B.clone().sub(A).normalize(), n = new THREE.Vector2(-d.y, d.x);
-  const N = 40, h0 = CURB_A[1] - 0.15, h1 = CURB_A[1] + 0.15, th = 0.045, off = layer === 0 ? th / 2 : -th / 2;
+  const N = 40, h0 = CURB_A[1] - 0.13, h1 = CURB_A[1] + 0.13, th = 0.075, off = layer === 0 ? th / 2 : -th / 2;
   const pos: number[] = [], idx: number[] = [];
   let p = A.clone(), ang = 0;
   const cs: THREE.Vector2[] = [], ns: THREE.Vector2[] = [];
   for (let i = 0; i <= N; i++) {
     const dir = d.clone().multiplyScalar(Math.cos(ang)).add(n.clone().multiplyScalar(Math.sin(ang))), nn = new THREE.Vector2(-dir.y, dir.x);
     cs.push(p.clone()); ns.push(nn);
-    p = p.clone().add(dir.clone().multiplyScalar(len / N)); ang += (kappa * 1.0) / N;
+    p = p.clone().add(dir.clone().multiplyScalar(len / N)); ang -= kappa / N;   // brass (outside) grows more: it bends toward the steel
   }
   for (let i = 0; i <= N; i++) for (const s of [-1, 1]) for (const y of [h0, h1]) { const q = cs[i].clone().add(ns[i].clone().multiplyScalar(off + (s * th) / 2)); pos.push(q.x, y, q.y); }
   // per station 4 corners: (in,low) (in,high) (out,low) (out,high)
@@ -103,7 +103,7 @@ const curbGeo = (kappa: number, layer: 0 | 1) => {
 const Balance: React.FC<{ t: number; heat: number }> = ({ t, heat }) => {
   const phi = balAngle(t);
   const steelBal = tm('balSteel', null, { color: '#AEB4BE', rough: 0.25, metal: 0.95, emissive: '#FF6A20', emi: 0 });
-  steelBal.emissiveIntensity = heat * 0.9;
+  steelBal.emissiveIntensity = heat * 0.35;
   const spring = useMemo(() => tm('balSpring', null, { color: '#2A3A78', rough: 0.25, metal: 0.85, emissive: '#FF5A10', emi: 0 }), []);
   spring.emissiveIntensity = heat * 3.2;
   const sg = useMemo(() => fresh('spring', springGeo(phi, heat * 0.07)), [phi, heat]);
@@ -237,7 +237,7 @@ export const watchFx = (t: number): Fx[] => {
   return [
     { pos: [BAL[0] + 0.6, 2.0, BAL[2] + 0.6], col: '#FFE8C8', i: 7, rim: 2, shadow: true, cardCol: '#FFF0DC' },
     { pos: [PC[0] + 4.5, 3.0, PC[2] - 5.5], col: '#FFB060', i: 22, rim: 2 },
-    hot ? { pos: [BAL[0], SPRING_Y + 0.2, BAL[2]], col: '#FF6A20', i: 2 + 9 * h } : { pos: [PC[0] - 6, 2.8, PC[2] + 5], col: '#8A90E0', i: 14 },
+    hot ? { pos: [BAL[0], SPRING_Y + 0.15, BAL[2]], col: '#FF6A20', i: 1.5 + 4.5 * h } : { pos: [PC[0] - 6, 2.8, PC[2] + 5], col: '#8A90E0', i: 14 },
   ];
 };
 

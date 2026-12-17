@@ -112,7 +112,7 @@ export const MOON_DIR: V3 = [-0.18, 0.5, -1];                              // th
 export const CAB_W = { x0: 296.6, x1: 303.4, zb: -3.0, zf: 1.4, h: 2.2 };
 export const CTABLE: V3 = [300, 0, -1.5];                                 // 1.7 x 0.95, top at CTABLE_TOP
 export const CTABLE_TOP = 0.76;
-export const LANTERN: V3 = [300.25, 1.8, -1.3];
+export const LANTERN: V3 = [299.3, 2.12, -1.35];               // high over the log end, clear of every face
 export const LOGBOOK: V3 = [299.5, CTABLE_TOP, -1.25];
 export const WATCHBOX: V3 = [300.42, CTABLE_TOP, -1.3];
 // watch: the movement at 1:40 scale: the pillar plate is the floor; the balance (radius 1.25) turns over its spring
@@ -195,15 +195,15 @@ const K = (): Key[] => {
     { t: c(1), p: [-40, 3.0, -2], l: [-18, 6.5, -20], f: 56, cut: true, ap: 6, fd: 30 },
     { t: end(1), p: [-33, 3.2, -6.5], l: [-17, 7.2, -20], f: 52, ap: 7, fd: 22 },
     // S2 "Britain's astronomers studied the Moon": the astronomer at the refractor, the Moon in the window behind
-    { t: c(2), p: O(hl, [-0.55, 1.35, -0.4]), l: O(hl, [-1.95, 1.85, -3.4]), f: 54, cut: true, ap: 10, fd: 3.0 },
-    { t: end(2), p: O(hl, [-0.85, 1.42, -1.05]), l: O(hl, [-1.95, 1.95, -3.4]), f: 50, ap: 11, fd: 2.4 },
+    { t: c(2), p: O(hl, [-0.55, 1.35, -0.4]), l: O(hl, [-1.78, 1.85, -3.4]), f: 54, cut: true, ap: 10, fd: 3.0 },
+    { t: end(2), p: O(hl, [-0.85, 1.42, -1.05]), l: O(hl, [-1.6, 1.95, -3.4]), f: 50, ap: 11, fd: 2.4 },
     // S3 "A carpenter just checked his watch": close on the old carpenter, the watch at his chest, a slow push
     { t: c(3), p: O(sh, [1.08, 1.46, 0.38]), l: O(sh, [1.68, 1.2, -2.05]), f: 46, cut: true, ap: 13 },
     { t: end(3), p: O(sh, [1.22, 1.42, 0.02]), l: O(sh, [1.68, 1.2, -2.05]), f: 44, ap: 14 },
     // S4 "at sea, sailors couldn't tell how far east or west they were": over the chart, then up to the puzzled master
-    { t: c(4), p: O(cb, [0.35, 1.7, -0.3]), l: O(cb, [-0.05, 0.8, -1.55]), f: 54, cut: true, ap: 10, fd: 1.6 },
-    { t: T.west, p: O(cb, [0.25, 1.55, -0.55]), l: O(cb, [-0.1, 0.95, -1.7]), f: 52, ap: 11, fd: 1.4 },
-    { t: end(4), p: O(cb, [0.05, 1.38, -0.85]), l: O(cb, [-0.2, 1.3, -2.35]), f: 50, ap: 13, fd: 1.55 },
+    { t: c(4), p: O(cb, [0.55, 1.62, 0.05]), l: O(cb, [-0.22, 1.2, -1.95]), f: 50, cut: true, ap: 10, fd: 2.3 },
+    { t: T.west, p: O(cb, [0.4, 1.56, -0.15]), l: O(cb, [-0.26, 1.32, -2.05]), f: 48, ap: 11, fd: 2.05 },
+    { t: end(4), p: O(cb, [0.25, 1.52, -0.3]), l: O(cb, [-0.28, 1.42, -2.12]), f: 46, ap: 12, fd: 1.9 },
     // S5 "Ships just hit rocks.": low on the rocks, the bow coming straight at us; the jolt on "rocks"
     { t: c(5), p: [49, 3.0, -12.5], l: [29, 4.5, -22], f: 54, cut: true, ap: 6, fd: 19 },
     { t: end(5), p: [48, 3.2, -13.2], l: [31, 4.2, -22], f: 52, ap: 6, fd: 17 },
@@ -217,8 +217,8 @@ const K = (): Key[] => {
     { t: T.sure, p: O(hl, [0.0, 1.5, 1.45]), l: O(hl, [0.0, 1.36, -2.3]), f: 54, ap: 10, fd: 3.75 },
     { t: end(7), p: O(hl, [0.0, 2.5, 0.9]), l: O(hl, [0.0, 4.4, -4.6]), f: 56, ap: 8, fd: 5.0 },
     // S8 "The carpenter disagreed.": young Harrison behind his bench, a slow push
-    { t: c(8), p: O(sh, [0.55, 1.5, 0.38]), l: O(sh, [0.25, 1.28, -2.6]), f: 46, cut: true, ap: 12 },
-    { t: end(8), p: O(sh, [0.48, 1.48, 0.02]), l: O(sh, [0.25, 1.3, -2.6]), f: 44, ap: 13 },
+    { t: c(8), p: O(sh, [0.55, 1.5, 0.38]), l: O(sh, [0.22, 1.28, -2.6]), f: 48, cut: true, ap: 12 },
+    { t: end(8), p: O(sh, [0.48, 1.48, 0.02]), l: O(sh, [0.21, 1.3, -2.6]), f: 46, ap: 13 },
     // S9 "Carry London's time in a box, compare it with the sun, and you've got your position.": the box clock, the sunbeam, the pin
     { t: c(9), p: O(sh, [0.75, 1.52, 0.42]), l: O(sh, [-0.05, 1.22, -2.6]), f: 48, cut: true, ap: 11 },
     { t: T.compare - 0.12, p: O(sh, [0.62, 1.5, 0.18]), l: O(sh, [-0.1, 1.24, -2.6]), f: 48, ap: 11 },
@@ -227,8 +227,8 @@ const K = (): Key[] => {
     { t: T.position + 0.05, p: O(sh, [1.05, 1.66, -1.2]), l: O(sh, [1.32, 1.72, -3.47]), f: 52, ap: 11 },
     { t: end(9), p: O(sh, [1.2, 1.72, -1.72]), l: O(sh, [1.3, 1.72, -3.47]), f: 52, ap: 11 },
     // S10 "One astronomer laughed, 'A clock? On a rolling ship? It'll be wrong by dinner.'": the mocker, close, the judge soft beside
-    { t: c(10), p: O(hl, [-0.42, 1.48, -0.1]), l: O(hl, [-0.72, 1.36, -2.4]), f: 50, cut: true, ap: 12, fd: 2.3 },
-    { t: end(10), p: O(hl, [-0.6, 1.48, -0.45]), l: O(hl, [-0.82, 1.4, -2.35]), f: 48, ap: 13, fd: 1.95 },
+    { t: c(10), p: O(hl, [-0.6, 1.48, -0.1]), l: O(hl, [-0.98, 1.36, -2.4]), f: 50, cut: true, ap: 12, fd: 2.3 },
+    { t: end(10), p: O(hl, [-0.7, 1.48, -0.45]), l: O(hl, [-0.9, 1.4, -2.35]), f: 50, ap: 13, fd: 1.95 },
     // S11 "And at first, they were right. The giant clocks drifted,": H1 rocking on its stand, Harrison grey behind
     { t: c(11), p: O(sh, [-0.55, 1.36, 0.45]), l: O(sh, [-1.25, 1.06, -2.7]), f: 52, cut: true, ap: 11 },
     { t: end(11), p: O(sh, [-0.75, 1.3, 0.0]), l: O(sh, [-1.28, 1.04, -2.7]), f: 50, ap: 12 },
@@ -244,16 +244,18 @@ const K = (): Key[] => {
     { t: c(14), p: [-34, 3.5, 22], l: [-2, 7, -20], f: 50, cut: true, ap: 5, fd: 50 },
     { t: end(14), p: [-28, 11, 20], l: [2, 6, -20], f: 50, ap: 5, fd: 48 },
     // S15 "with a clock that fit in one hand.": the son holds it up; push to the watch
-    { t: c(15), p: O(cb, [0.35, 1.32, -1.35]), l: O(cb, [0.3, 1.3, -2.35]), f: 48, cut: true, ap: 15, fd: 1.0 },
-    { t: end(15), p: O(cb, [0.38, 1.3, -1.6]), l: O(cb, [0.42, 1.28, -2.3]), f: 44, ap: 16, fd: 0.72 },
+    { t: c(15), p: O(cb, [0.3, 1.42, 0.25]), l: O(cb, [0.12, 1.36, -2.2]), f: 48, cut: true, ap: 12, fd: 2.4 },
+    { t: end(15), p: O(cb, [0.3, 1.4, 0.1]), l: O(cb, [0.19, 1.38, -2.2]), f: 48, ap: 13, fd: 2.25 },
     // S16 "One week. One month. Two months.": the log on the table; a step in on each
     { t: c(16), p: O(cb, [-0.5, 1.32, -0.75]), l: O(cb, [-0.5, 0.77, -1.25]), f: 50, cut: true, ap: 12, fd: 0.74 },
     { t: T.month - 0.02, p: O(cb, [-0.5, 1.26, -0.82]), l: O(cb, [-0.5, 0.77, -1.25]), f: 50, ap: 12, fd: 0.66 },
     { t: T.two - 0.02, p: O(cb, [-0.5, 1.2, -0.88]), l: O(cb, [-0.5, 0.77, -1.25]), f: 50, ap: 12, fd: 0.58 },
     { t: end(16), p: O(cb, [-0.5, 1.14, -0.93]), l: O(cb, [-0.5, 0.77, -1.25]), f: 50, ap: 12, fd: 0.5 },
     // S17 "It was off by five seconds.": the son beaming, Jamaica in the windows
-    { t: c(17), p: O(cb, [0.1, 1.3, -0.85]), l: O(cb, [0.3, 1.3, -2.35]), f: 50, cut: true, ap: 13, fd: 1.5 },
-    { t: end(17), p: O(cb, [0.18, 1.3, -1.15]), l: O(cb, [0.3, 1.3, -2.35]), f: 48, ap: 14, fd: 1.2 },
+    { t: c(17), p: O(cb, [-0.12, 1.5, 0.75]), l: O(cb, [-0.12, 1.44, -2.3]), f: 50, cut: true, ap: 10, fd: 2.95 },
+    { t: T.five - 0.05, p: O(cb, [-0.1, 1.5, 0.6]), l: O(cb, [-0.11, 1.44, -2.3]), f: 50, ap: 10, fd: 2.8 },
+    { t: T.five + 0.25, p: O(cb, [-0.08, 1.49, 0.56]), l: O(cb, [-0.09, 1.44, -2.3]), f: 49, ap: 11, fd: 2.6 },
+    { t: end(17), p: O(cb, [-0.08, 1.49, 0.52]), l: O(cb, [-0.09, 1.44, -2.3]), f: 49, ap: 11, fd: 2.55 },
     // S18 "The judges still wouldn't pay. 'Do it again. Take it apart. Build two more.'": over Harrison's shoulder at the judge
     { t: c(18), p: O(hl, [1.4, 1.75, 2.3]), l: O(hl, [0.05, 1.35, -2.5]), f: 50, cut: true, ap: 11 },
     { t: T.apart - 0.12, p: O(hl, [1.38, 1.75, 2.2]), l: O(hl, [0.05, 1.33, -2.5]), f: 50, ap: 11 },
@@ -266,19 +268,21 @@ const K = (): Key[] => {
     { t: T.earth, p: O(hl, [1.7, 1.38, -0.92]), l: O(hl, [2.25, 1.1, -2.35]), f: 46, ap: 12 },
     { t: end(19), p: O(hl, [1.78, 1.34, -1.04]), l: O(hl, [2.25, 1.1, -2.35]), f: 44, ap: 13 },
     // S20 "so four minutes of difference is one degree on the map.": down on the chart, the two timekeepers and the dividers
-    { t: c(20), p: O(cb, [0.2, 1.42, -0.95]), l: O(cb, [0.0, 0.77, -1.55]), f: 52, cut: true, ap: 12, fd: 0.9 },
-    { t: end(20), p: O(cb, [0.12, 1.25, -1.1]), l: O(cb, [0.0, 0.77, -1.55]), f: 50, ap: 12, fd: 0.68 },
+    { t: c(20), p: O(cb, [0.02, 1.4, -0.4]), l: O(cb, [0.0, 0.77, -1.35]), f: 52, cut: true, ap: 12, fd: 1.05 },
+    { t: T.degree - 0.25, p: O(cb, [0.01, 1.38, -0.5]), l: O(cb, [0.0, 0.77, -1.38]), f: 52, ap: 12, fd: 1.0 },
+    { t: T.degree + 0.2, p: O(cb, [-0.01, 1.32, -0.68]), l: O(cb, [-0.01, 0.77, -1.6]), f: 50, ap: 12, fd: 1.0 },
+    { t: end(20), p: O(cb, [-0.01, 1.3, -0.72]), l: O(cb, [-0.01, 0.77, -1.62]), f: 50, ap: 12, fd: 0.98 },
     // S21 "But heat makes metal grow, and clocks drift.": inside the watch, the balance and its spring glowing hot
     { t: c(21), p: O(wt, [1.9, 1.7, 1.2]), l: O(wt, [0.0, 1.1, -2.6]), f: 58, cut: true, ap: 8, fd: 4.4 },
     { t: end(21), p: O(wt, [1.2, 1.45, 0.3]), l: O(wt, [0.0, 1.05, -2.6]), f: 56, ap: 9, fd: 3.1 },
     // S22 "So he joined brass to steel. One stretches, the other pulls it back.": along the bimetal curb
-    { t: c(22), p: O(wt, [-2.6, 1.2, -0.2]), l: O(wt, [-1.3, 0.62, -1.65]), f: 52, cut: true, ap: 12, fd: 1.9 },
-    { t: T.stretches, p: O(wt, [-2.05, 0.98, -0.55]), l: O(wt, [-1.25, 0.62, -1.7]), f: 50, ap: 13, fd: 1.4 },
-    { t: end(22), p: O(wt, [-1.75, 0.92, -0.75]), l: O(wt, [-0.9, 0.62, -1.85]), f: 50, ap: 13, fd: 1.35 },
+    { t: c(22), p: O(wt, [-2.5, 1.75, -0.35]), l: O(wt, [-0.8, 0.55, -1.8]), f: 50, cut: true, ap: 11 },
+    { t: T.stretches, p: O(wt, [-2.0, 1.6, -0.75]), l: O(wt, [-0.7, 0.6, -1.9]), f: 48, ap: 12 },
+    { t: end(22), p: O(wt, [-1.75, 1.55, -0.95]), l: O(wt, [-0.62, 0.62, -1.95]), f: 46, ap: 13 },
     // S23 "At almost eighty, he begged the King, who tested it himself.": the King's observatory by day
-    { t: c(23), p: O(hl, [0.1, 1.5, 1.5]), l: O(hl, [0.0, 1.3, -2.2]), f: 52, cut: true, ap: 10 },
-    { t: T.tested, p: O(hl, [-0.15, 1.45, 0.6]), l: O(hl, [-0.38, 1.35, -2.2]), f: 50, ap: 12 },
-    { t: end(23), p: O(hl, [-0.25, 1.42, 0.3]), l: O(hl, [-0.45, 1.38, -2.25]), f: 48, ap: 13 },
+    { t: c(23), p: O(hl, [0.12, 1.5, 1.5]), l: O(hl, [0.1, 1.3, -2.2]), f: 54, cut: true, ap: 10 },
+    { t: T.tested, p: O(hl, [-0.12, 1.45, 0.6]), l: O(hl, [-0.3, 1.35, -2.2]), f: 50, ap: 12 },
+    { t: end(23), p: O(hl, [-0.25, 1.42, 0.3]), l: O(hl, [-0.4, 1.38, -2.25]), f: 46, ap: 13 },
     // S24 "Parliament finally paid.": the purse on the table, Harrison's face
     { t: c(24), p: O(hl, [0.88, 1.28, 0.3]), l: O(hl, [0.6, 1.05, -1.7]), f: 50, cut: true, ap: 13, fd: 1.55 },
     { t: T.paid - 0.1, p: O(hl, [0.86, 1.3, 0.18]), l: O(hl, [0.6, 1.1, -1.75]), f: 48, ap: 13, fd: 1.45 },

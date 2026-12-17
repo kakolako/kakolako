@@ -140,7 +140,7 @@ export function castAt(t: number, _cam: V3): Actor[] {
     }
     case 17: { // "It was off by five seconds.": William beams; the ship's master behind him can't believe it
       out.push({ id: id('will'), pos: P(CABIN, 0.25, -2.2), facing: 1, spec: mix(WILLIAM, beats(t, [[0, 'intent', { look: 0.5 }], [T.five, 'beaming']]), { armR: 1.72, bendR: 44, armL: 0.25 }, life(t, 0.6)) });
-      out.push({ id: id('master'), pos: P(CABIN, -0.55, -2.5), facing: 1, spec: mix(MASTER, beats(t, [[0, 'suspicion', { look: 0.8 }], [T.five + 0.1, 'alarm', { look: 0.8, turn: 0.3 }]]), { armL: 0.3, armR: lerp(0.3, 0.9, act(t, T.five + 0.15, 0.25, 0.14)), bendR: 40 }, life(t, 0.8)) });
+      out.push({ id: id('master'), pos: P(CABIN, -0.5, -2.5), facing: 1, spec: mix(MASTER, beats(t, [[0, 'suspicion', { look: 0.8 }], [T.five + 0.1, 'alarm', { look: 0.8, turn: 0.3 }]]), { armL: 0.3, armR: lerp(0.3, 0.9, act(t, T.five + 0.15, 0.25, 0.14)), bendR: 40 }, life(t, 0.8)) });
       break;
     }
     case 18: { // "The judges still wouldn't pay. 'Do it again. Take it apart. Build two more.'": over Harrison's shoulder; the head judge jabs a finger on each order
@@ -155,9 +155,9 @@ export function castAt(t: number, _cam: V3): Actor[] {
     }
     case 23: { // "At almost eighty, he begged the King, who tested it himself.": the King peers at the watch; Harrison, hands clasped
       const lift = act(t, T.tested, 0.25, 0.16);
-      out.push({ id: id('king'), pos: P(HALL, -0.5, -2.3), facing: 1, spec: mix(KING, beats(t, [[0, 'bored', { look: 0.6 }], [T.tested, 'suspicion', { look: -0.2, turn: 0 }], [T.himself, 'proud', { look: 0.3 }]]),
-        { armR: lerp(-1.9, -2.25, lift), bendR: 24, handFront: true, armL: 0.3 }, life(t, 0.5)) });
-      out.push({ id: id('har'), pos: P(HALL, 0.5, -2.2), facing: 1, spec: mix(HARRISON_COURT, beats(t, [[0, 'bored', { look: -0.4 }], [T.begged, 'worried', { look: -0.85 }], [T.himself, 'worried', { look: -0.6, brow: -0.2 }]]), CLASPED, life(t, 0.4)) });
+      out.push({ id: id('king'), pos: P(HALL, -0.5, -2.3), facing: 1, spec: mix(KING, beats(t, [[0, 'bored', { look: 0.6 }], [T.tested, 'suspicion', { look: 0.75, turn: 0.15 }], [T.himself, 'proud', { look: 0.55 }]]),
+        { armR: lerp(1.45, 1.95, lift), bendR: 22, handFront: true, armL: 0.3 }, life(t, 0.5)) });
+      out.push({ id: id('har'), pos: P(HALL, 0.72, -2.2), facing: 1, spec: mix(HARRISON_COURT, beats(t, [[0, 'bored', { look: -0.4 }], [T.begged, 'worried', { look: -0.85 }], [T.himself, 'worried', { look: -0.6, brow: -0.2 }]]), CLASPED, life(t, 0.4)) });
       break;
     }
     case 24: { // "Parliament finally paid.": the purse on the table; a tired, quiet smile

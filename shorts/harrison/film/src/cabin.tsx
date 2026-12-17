@@ -167,6 +167,8 @@ export const Cabin: React.FC<{ t: number; cam: V3; actors?: Actor[] }> = ({ t, c
   const will = actors.find((a) => a.id.startsWith('will'));
   let wp: V3 = [WATCHBOX[0], WATCHBOX[1] + 0.07, WATCHBOX[2]], wr: V3 = [-Math.PI / 2 + 0.1, 0, 0.2], ws = 1;
   if (will) { const R = handWorld(will, cam, 'R', 0.08); wp = [R[0], R[1] + 0.085, R[2]]; wr = [-0.25, Math.atan2(cam[0] - wp[0], cam[2] - wp[2]), 0]; ws = 1.5; }
+  // S20: out of its box and laid on the chart beside the ship's watch, London on the right
+  if (n === 20) { wp = [CTABLE[0] + 0.15, CTABLE_TOP + 0.016, CTABLE[2] + 0.3]; wr = [-Math.PI / 2, 0, 0]; ws = 0.9; }
   const logK = n === 16 ? (t >= T.two ? 3 : t >= T.month ? 2 : t >= T.week ? 1 : 0) : n > 16 ? 3 : 0;
   const deg = n === 20 ? clamp((t - T.degree + 0.1) / 0.25) : 0;
   const master = actors.find((a) => a.id.startsWith('master'));
@@ -224,7 +226,7 @@ export const Cabin: React.FC<{ t: number; cam: V3; actors?: Actor[] }> = ({ t, c
       <mesh position={[CTABLE[0] - 0.05, CTABLE_TOP + 0.002, CTABLE[2]]} rotation={[-Math.PI / 2, 0, 0.02]} receiveShadow><planeGeometry args={[1.28, 0.9]} /><meshStandardMaterial map={chartTex(deg)} roughness={0.85} /></mesh>
       {deg > 0 && <mesh position={[CTABLE[0] - 0.05 + (-0.64 + ((40 + 33 * 19 + 9.5) / 1280) * 1.28), CTABLE_TOP + 0.004, CTABLE[2]]} rotation={[-Math.PI / 2, 0, 0.02]}><planeGeometry args={[0.019, 0.9]} /><meshBasicMaterial color="#FFC860" transparent opacity={0.5 * deg} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} /></mesh>}
       <Dividers p={divP} a={divA} ry={0.3} />
-      <group position={[CTABLE[0] + 0.25, CTABLE_TOP + 0.006, CTABLE[2] + 0.28]} rotation={[0, 0.15, 0]}>
+      <group position={n === 20 ? [CTABLE[0] + 0.5, CTABLE_TOP + 0.006, CTABLE[2] - 0.25] : [CTABLE[0] + 0.25, CTABLE_TOP + 0.006, CTABLE[2] + 0.28]} rotation={[0, 0.15, 0]}>
         {[-0.03, 0.03].map((z) => <Box key={z} p={[0, 0, z]} s={[0.42, 0.012, 0.045]} m={tm('ebony', null, { color: '#1A1412', rough: 0.3 })} />)}
         {[-0.12, 0.12].map((x) => <Box key={x} p={[x, 0.008, 0]} s={[0.02, 0.006, 0.1]} m={brassM()} />)}
       </group>
@@ -232,7 +234,7 @@ export const Cabin: React.FC<{ t: number; cam: V3; actors?: Actor[] }> = ({ t, c
       <group position={LOGBOOK} rotation={[0, 0.05, 0]}>
         <Box p={[0, 0.012, 0]} s={[0.44, 0.024, 0.32]} m={tm('logCover', null, { color: '#3A2418', rough: 0.6 })} />
         <mesh position={[0, 0.026, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[0.42, 0.3]} /><meshStandardMaterial map={logTex(logK)} roughness={0.9} /></mesh>
-        <mesh material={tm('quill', null, { color: '#F2EEE6', rough: 0.7 })} position={[0.24, 0.035, 0.12]} rotation={[Math.PI / 2, 0, 0.9]}><coneGeometry args={[0.012, 0.26, 6]} /></mesh>
+        <mesh material={tm('quill', null, { color: '#F2EEE6', rough: 0.7 })} position={n === 20 ? [-0.3, 0.035, 0.05] : [0.24, 0.035, 0.12]} rotation={[Math.PI / 2, 0, 0.9]}><coneGeometry args={[0.012, 0.26, 6]} /></mesh>
         <mesh material={tm('ink', null, { color: '#1A1820', rough: 0.2, metal: 0.4 })} position={[0.3, 0.03, -0.1]}><cylinderGeometry args={[0.025, 0.03, 0.05, 16]} /></mesh>
       </group>
       {/* the watch box: mahogany, lid open, a velvet bed */}
@@ -244,8 +246,8 @@ export const Cabin: React.FC<{ t: number; cam: V3; actors?: Actor[] }> = ({ t, c
       <H4 p={wp} rot={wr} s={ws} clockS={(n === 20 ? 12 * 3600 : 7 * 3600 + 22 * 60) + t} glow={day ? 0 : 0.05} />
       {/* S20: the ship's own watch, set to local noon by the sun, beside London's time */}
       {n === 20 && <group>
-        <H4 p={[CTABLE[0] - 0.38, CTABLE_TOP + 0.016, CTABLE[2] + 0.22]} rot={[-Math.PI / 2, 0, 0]} clockS={11 * 3600 + 56 * 60 + (t - T.four) * 0} s={0.9} />
-        {[['LONDON', 0.42, 0.34], ['SHIP', -0.38, 0.34]].map(([s, x, z]) => <mesh key={s as string} position={[CTABLE[0] + (x as number), CTABLE_TOP + 0.004, CTABLE[2] + (z as number)]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[0.16, 0.05]} /><meshStandardMaterial map={ct('lab' + s, 256, 80, (g) => { g.fillStyle = '#EDE2C6'; g.fillRect(0, 0, 256, 80); g.fillStyle = '#1E1610'; g.font = 'italic 700 40px Georgia, serif'; g.textAlign = 'center'; g.fillText(s as string, 128, 54); })} roughness={0.9} /></mesh>)}
+        <H4 p={[CTABLE[0] - 0.15, CTABLE_TOP + 0.016, CTABLE[2] + 0.3]} rot={[-Math.PI / 2, 0, 0]} clockS={11 * 3600 + 56 * 60 + (t - T.four) * 0} s={0.9} />
+        {[['LONDON', 0.15, 0.42], ['SHIP', -0.15, 0.42]].map(([s, x, z]) => <mesh key={s as string} position={[CTABLE[0] + (x as number), CTABLE_TOP + 0.004, CTABLE[2] + (z as number)]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[0.16, 0.05]} /><meshStandardMaterial map={ct('lab' + s, 256, 80, (g) => { g.fillStyle = '#EDE2C6'; g.fillRect(0, 0, 256, 80); g.fillStyle = '#1E1610'; g.font = 'italic 700 40px Georgia, serif'; g.textAlign = 'center'; g.fillText(s as string, 128, 54); })} roughness={0.9} /></mesh>)}
       </group>}
       {/* the lantern swings against the roll; the tell-tale compass over the table */}
       <group position={[LANTERN[0], W.h, LANTERN[2]]} rotation={[0, 0, -sw * 3]}><Lantern p={[0, -(W.h - LANTERN[1]), 0]} t={t} swing={0} on={day ? 0 : 1} chain={W.h - LANTERN[1]} /></group>
