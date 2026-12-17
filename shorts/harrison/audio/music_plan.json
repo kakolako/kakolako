@@ -1,0 +1,17 @@
+{
+  "model_id": "music_v1",
+  "composition_plan": {
+    "positive_global_styles": ["instrumental", "playful orchestral pizzicato strings", "harpsichord", "music box and glockenspiel", "soft wooden clock-tick percussion", "18th century nautical adventure", "whimsical and mysterious", "animated short film score", "D minor turning to D major", "112 bpm", "light, sparse arrangement that leaves room for a narrator"],
+    "negative_global_styles": ["vocals", "singing", "choir", "lyrics", "drum kit", "heavy bass drops", "electric guitar", "synth pads", "EDM", "loud brass fanfares"],
+    "sections": [
+      {"section_name": "Hook", "positive_local_styles": ["starts instantly on beat one with no intro", "a ticking pocket-watch pulse on wood block", "a curious, sneaky pizzicato motif of five notes", "light harpsichord answer"], "negative_local_styles": ["fade in", "silence"], "duration_ms": 4600, "lines": []},
+      {"section_name": "The prize", "positive_local_styles": ["playful bouncing pizzicato strings", "harpsichord runs", "glockenspiel sparkles on phrase ends", "a gentle sea swell of low cellos", "curious and witty", "steady clock tick continues"], "negative_local_styles": ["drums"], "duration_ms": 16300, "lines": []},
+      {"section_name": "The mockery", "positive_local_styles": ["comic, pompous mock-baroque harpsichord flourish", "bassoon staccato giggle", "a sly descending pizzicato line"], "negative_local_styles": [], "duration_ms": 3600, "lines": []},
+      {"section_name": "Lowest point", "positive_local_styles": ["sparse and melancholy", "a lonely music box melody", "soft sustained violas", "the ticking slows down", "candle-lit workshop at night"], "negative_local_styles": ["percussion", "bright harpsichord"], "duration_ms": 7200, "lines": []},
+      {"section_name": "The voyage", "positive_local_styles": ["low strings swell like ocean waves", "building tension", "tremolo violins rising step by step", "the ticking speeds up", "timpani rolls softly"], "negative_local_styles": [], "duration_ms": 6300, "lines": []},
+      {"section_name": "Five seconds", "positive_local_styles": ["a sudden hush at the start", "one shimmering glockenspiel chord held in awe", "then a stiff, snobbish harpsichord minuet phrase"], "negative_local_styles": ["drums"], "duration_ms": 5150, "lines": []},
+      {"section_name": "Inside the clockwork", "positive_local_styles": ["clever clockwork groove", "interlocking pizzicato and harpsichord ostinatos like turning gears", "music box countermelody", "precise ticking percussion", "inventive and bright"], "negative_local_styles": ["melancholy"], "duration_ms": 11200, "lines": []},
+      {"section_name": "Vindication", "positive_local_styles": ["warm, hopeful and triumphant but still gentle", "full legato strings carrying the motif in D major", "sunrise over the open sea", "harpsichord and glockenspiel sparkle", "in the last two seconds everything drops away to a single music box note and one final clock tick", "clean hard ending"], "negative_local_styles": ["fade out over a long time", "big drum hits"], "duration_ms": 11580, "lines": []}
+    ]
+  }
+}
