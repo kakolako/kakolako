@@ -252,10 +252,10 @@ const K = (): Key[] => {
     { t: T.two - 0.02, p: O(cb, [-0.5, 1.2, -0.88]), l: O(cb, [-0.5, 0.77, -1.25]), f: 50, ap: 12, fd: 0.58 },
     { t: end(16), p: O(cb, [-0.5, 1.14, -0.93]), l: O(cb, [-0.5, 0.77, -1.25]), f: 50, ap: 12, fd: 0.5 },
     // S17 "It was off by five seconds.": the son beaming, Jamaica in the windows
-    { t: c(17), p: O(cb, [-0.12, 1.5, 0.75]), l: O(cb, [-0.12, 1.44, -2.3]), f: 50, cut: true, ap: 10, fd: 2.95 },
-    { t: T.five - 0.05, p: O(cb, [-0.1, 1.5, 0.6]), l: O(cb, [-0.11, 1.44, -2.3]), f: 50, ap: 10, fd: 2.8 },
-    { t: T.five + 0.25, p: O(cb, [-0.08, 1.49, 0.56]), l: O(cb, [-0.09, 1.44, -2.3]), f: 49, ap: 11, fd: 2.6 },
-    { t: end(17), p: O(cb, [-0.08, 1.49, 0.52]), l: O(cb, [-0.09, 1.44, -2.3]), f: 49, ap: 11, fd: 2.55 },
+    { t: c(17), p: O(cb, [-0.12, 1.5, 0.75]), l: O(cb, [-0.12, 1.44, -2.3]), f: 54, cut: true, ap: 10, fd: 2.95 },
+    { t: T.five - 0.05, p: O(cb, [-0.1, 1.5, 0.7]), l: O(cb, [-0.11, 1.44, -2.3]), f: 54, ap: 10, fd: 2.8 },
+    { t: T.five + 0.25, p: O(cb, [-0.09, 1.49, 0.62]), l: O(cb, [-0.1, 1.44, -2.3]), f: 53, ap: 11, fd: 2.6 },
+    { t: end(17), p: O(cb, [-0.09, 1.49, 0.6]), l: O(cb, [-0.1, 1.44, -2.3]), f: 53, ap: 11, fd: 2.55 },
     // S18 "The judges still wouldn't pay. 'Do it again. Take it apart. Build two more.'": over Harrison's shoulder at the judge
     { t: c(18), p: O(hl, [1.4, 1.75, 2.3]), l: O(hl, [0.05, 1.35, -2.5]), f: 50, cut: true, ap: 11 },
     { t: T.apart - 0.12, p: O(hl, [1.38, 1.75, 2.2]), l: O(hl, [0.05, 1.33, -2.5]), f: 50, ap: 11 },
@@ -296,8 +296,8 @@ const K = (): Key[] => {
     { t: c(26), p: [-8.7, 7.75, 1.0], l: [-12.2, 7.2, -0.3], f: 48, cut: true, ap: 14 },
     { t: end(26), p: [-9.2, 7.7, 0.75], l: [-12.2, 7.25, -0.3], f: 46, ap: 15 },
     // S27 "They looked up at the stars.": the three, faces up, the windows full of stars; tilt up
-    { t: c(27), p: O(hl, [0.0, 1.0, 0.2]), l: O(hl, [0.0, 1.9, -2.3]), f: 56, cut: true, ap: 10, fd: 2.7 },
-    { t: end(27), p: O(hl, [0.0, 0.95, -0.05]), l: O(hl, [0.0, 2.3, -2.3]), f: 56, ap: 10, fd: 2.6 },
+    { t: c(27), p: O(hl, [0.0, 1.0, 1.5]), l: O(hl, [0.0, 1.9, -2.3]), f: 60, cut: true, ap: 10, fd: 3.9 },
+    { t: end(27), p: O(hl, [0.0, 0.95, 1.3]), l: O(hl, [0.0, 2.3, -2.3]), f: 60, ap: 10, fd: 3.7 },
     // S28 "He looked down at his watch.": the old carpenter, the watch in his hands, first light; a slow pull back
     { t: c(28), p: O(sh, [1.12, 1.44, 0.42]), l: O(sh, [1.68, 1.2, -2.05]), f: 44, cut: true, ap: 14 },
     { t: DURATION, p: O(sh, [0.95, 1.62, 0.95]), l: O(sh, [1.45, 1.2, -2.05]), f: 50, ap: 10 },
