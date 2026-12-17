@@ -1,3 +1,6 @@
 shorts/*/audio/music_src.*
 shorts/*/audio/*_stt.json
 shorts/renders/
+.env
+*.wav
+shorts/*/audio/*.m4a
