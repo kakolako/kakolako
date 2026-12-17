@@ -4,3 +4,6 @@ shorts/renders/
 .env
 *.wav
 shorts/*/audio/*.m4a
+shorts/*/film/node_modules/
+shorts/*/film/out/
+shorts/*/film/public/mix.wav
