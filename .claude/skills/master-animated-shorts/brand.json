@@ -1,0 +1,25 @@
+{
+  "_readme": "Identity for the Master animated shorts skill. Edit any time.",
+  "channel": { "name": "", "handle": "" },
+  "host": {
+    "use_host": false,
+    "name": "", "role": "", "head_shape": "", "head_tilt_deg": 3, "hero_marker": "", "costume": "",
+    "colors": { "head": "#FCF9F4", "body": "", "accent": "", "line": "#160C0E" },
+    "default_expression": "", "signature_expression": ""
+  },
+  "voice": {
+    "provider": "ElevenLabs",
+    "voice_name": "Alex",
+    "voice_id": "yl2ZDV1MzN4HbQJbMihG",
+    "model": "eleven_v3",
+    "accent": "American",
+    "persona": "young adult male, warm and conversational, like telling a friend something wild",
+    "language": "English",
+    "commercial_use_confirmed": true
+  },
+  "format": { "width": 1080, "height": 1920, "fps": 30 },
+  "workspace": {
+    "projects_folder": "/home/user/kakolako/shorts",
+    "renders_folder": "/home/user/kakolako/shorts/renders"
+  }
+}
