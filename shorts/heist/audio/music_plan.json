@@ -1,0 +1,20 @@
+{
+  "model_id": "music_v1",
+  "composition_plan": {
+    "positive_global_styles": ["instrumental", "modern cinematic heist hip-hop beat", "punchy boom-bap drums", "deep 808 bass", "staccato cinematic strings", "dark plucked synth arpeggio", "vinyl crackle texture", "cool, slick and sneaky", "E minor", "92 bpm", "arrangement leaves room for a narrator"],
+    "negative_global_styles": ["vocals", "singing", "rap", "choir", "lyrics", "pizzicato orchestra", "music box", "glockenspiel", "harp", "jazz", "swing", "waltz", "harpsichord"],
+    "sections": [
+      {"section_name": "Hook", "positive_local_styles": ["starts instantly on beat one with no intro", "hard boom-bap drums and 808", "a sneaky four-note plucked synth riff", "a sudden comedic record scratch and stop on the last beat"], "negative_local_styles": ["fade in", "silence at start"], "duration_ms": 5610, "lines": []},
+      {"section_name": "The vault", "positive_local_styles": ["drums drop out", "low cinematic drone", "deep sub bass hit", "dark sustained strings", "cold and imposing"], "negative_local_styles": ["drums"], "duration_ms": 4830, "lines": []},
+      {"section_name": "The plan", "positive_local_styles": ["the beat comes back, laid-back and sneaky", "plucked synth riff", "muted hi-hat rolls", "finger-snap claps", "staccato strings sneaking"], "negative_local_styles": [], "duration_ms": 7880, "lines": []},
+      {"section_name": "The layers", "positive_local_styles": ["tension builds bar by bar", "ticking hi-hats double", "three sharp orchestral stabs in a row", "a rising riser into a big impact at the end"], "negative_local_styles": [], "duration_ms": 10880, "lines": []},
+      {"section_name": "Heist of the century", "positive_local_styles": ["triumphant and swaggering", "full beat with big 808", "bright brass stabs", "confident victory groove"], "negative_local_styles": [], "duration_ms": 5830, "lines": []},
+      {"section_name": "One last problem", "positive_local_styles": ["everything cuts out except a lonely low bass note and a faint tick", "almost silence", "suspense"], "negative_local_styles": ["drums", "brass"], "duration_ms": 3260, "lines": []},
+      {"section_name": "The dump", "positive_local_styles": ["casual, careless lo-fi groove", "lazy swung hi-hats", "bouncy plucked bass", "a goofy cartoonish tuba slide at the very end"], "negative_local_styles": [], "duration_ms": 6200, "lines": []},
+      {"section_name": "The morning walk", "positive_local_styles": ["no drums", "calm, airy morning forest ambience", "soft warm electric piano chords", "light and innocent, slightly comic"], "negative_local_styles": ["drums", "808"], "duration_ms": 6020, "lines": []},
+      {"section_name": "The net closes", "positive_local_styles": ["fast trap hi-hats", "police-siren-like rising synth", "urgent staccato strings", "building to a hard hit at the end"], "negative_local_styles": [], "duration_ms": 6460, "lines": []},
+      {"section_name": "Busted", "positive_local_styles": ["a heavy door-slam impact", "the beat falls apart, slowing down like a tape stop", "a sad, mysterious plucked synth fading"], "negative_local_styles": [], "duration_ms": 6220, "lines": []},
+      {"section_name": "Closer", "positive_local_styles": ["the sneaky plucked riff one last time, slow and sparse", "soft vinyl crackle", "a final comedic low tuba note", "clean hard ending"], "negative_local_styles": ["long fade out", "big drums"], "duration_ms": 4700, "lines": []}
+    ]
+  }
+}

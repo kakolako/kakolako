@@ -1,6 +1,6 @@
-# The Heist score v2: an original, fully synthesised spy-jazz caper in E minor, timed to Alex's final word timings.
-# Different palette from the earlier films: a swung upright bass, brushes and a ride cymbal, finger snaps, a twangy
-# baritone guitar spy riff, vibraphone, a muted trumpet, and a trombone "wah-wah" for the sandwich.
+# The Heist score v3: an original, fully synthesised modern heist hip-hop beat in E minor at 92 bpm, timed to Alex's
+# final word timings. Boom-bap drums, a gliding 808, a dark detuned pluck riff, staccato synth strings, vinyl crackle,
+# a record scratch, risers and impacts, a tape stop for the arrest. No orchestra, no jazz: a new palette for this film.
 # python3 tools/score.py -> audio/score_v1.wav (48 kHz stereo) + audio/score_v1_stems/
 import json, os, wave
 import numpy as np
@@ -12,205 +12,169 @@ W = json.load(open(os.path.join(ROOT, 'voice/voice_tight_final.json')))
 w = lambda i: W[i]['s']
 DUR = round(W[-1]['e'] + 1.15, 2)
 N = int(DUR * SR) + SR
-BT = 60 / 132           # one beat, 132 bpm
-SW = (0.64, 0.36)       # swung eighths
+BT = 60 / 92; S16 = BT / 4
 rng = np.random.default_rng(2003)
 hz = lambda m: 440.0 * 2 ** ((m - 69) / 12)
-NAMES = {'C': 0, 'D': 2, 'E': 4, 'F': 5, 'G': 7, 'A': 9, 'B': 11}
+NM = {'C': 0, 'D': 2, 'E': 4, 'F': 5, 'G': 7, 'A': 9, 'B': 11}
 def n(s):
-    k = NAMES[s[0]]; i = 1
+    k = NM[s[0]]; i = 1
     if s[1] in '#b': k += 1 if s[1] == '#' else -1; i = 2
     return 12 * (int(s[i:]) + 1) + k
-def chord(names): return [n(s) for s in names.split()]
-BUS = {k: np.zeros((N, 2)) for k in ['bass', 'drums', 'snap', 'gtr', 'vib', 'tpt', 'bone', 'pad', 'fx']}
-SEND = {'bass': 0.08, 'drums': 0.15, 'snap': 0.3, 'gtr': 0.35, 'vib': 0.45, 'tpt': 0.4, 'bone': 0.25, 'pad': 0.5, 'fx': 0.4}
+BUS = {k: np.zeros((N, 2)) for k in ['kick', 'snare', 'hat', 'sub', 'pluck', 'str', 'pad', 'fx', 'vinyl']}
+SEND = {'kick': 0.0, 'snare': 0.18, 'hat': 0.05, 'sub': 0.0, 'pluck': 0.3, 'str': 0.35, 'pad': 0.45, 'fx': 0.3, 'vinyl': 0.0}
 def put(bus, t0, x, g=1.0, pan=0.0):
     i = int(t0 * SR)
     if i >= N or i < 0: return
-    x = x[: N - i] * g
-    l, r = np.cos((pan + 1) * np.pi / 4), np.sin((pan + 1) * np.pi / 4)
+    x = x[: N - i] * g; l, r = np.cos((pan + 1) * np.pi / 4), np.sin((pan + 1) * np.pi / 4)
     BUS[bus][i:i + len(x), 0] += x * l * 1.414; BUS[bus][i:i + len(x), 1] += x * r * 1.414
 def tt(d): return np.arange(int(d * SR)) / SR
 def env(L, a, r):
-    e = np.ones(L); A = max(1, int(a * SR)); R = max(1, int(r * SR)); e[:A] = np.linspace(0, 1, A); e[-R:] *= np.linspace(1, 0, R); return e
-def lp(x, f, o=2): return sosfilt(butter(o, f / (SR / 2), 'low', output='sos'), x)
+    e = np.ones(L); A = min(L, max(1, int(a * SR))); R = min(L, max(1, int(r * SR))); e[:A] = np.linspace(0, 1, A); e[L - R:] *= np.linspace(1, 0, R); return e
+def lp(x, f, o=2): return sosfilt(butter(o, min(f, SR / 2 - 100) / (SR / 2), 'low', output='sos'), x)
 def hp(x, f, o=2): return sosfilt(butter(o, f / (SR / 2), 'high', output='sos'), x)
 def bp(x, f0, f1, o=2): return sosfilt(butter(o, [f0 / (SR / 2), f1 / (SR / 2)], 'band', output='sos'), x)
-def ks(f, d, damp=0.996, bright=0.5):
-    """Karplus-Strong plucked string"""
-    L = max(2, int(SR / f)); buf = rng.uniform(-1, 1, L); buf = lp(buf, 1000 + 6000 * bright) if L > 30 else buf
-    out = np.zeros(int(d * SR)); b = buf.copy()
-    for i in range(len(out)):
-        j = i % L; out[i] = b[j]; b[j] = damp * 0.5 * (b[j] + b[(j + 1) % L])
-    return out
-# ---------------------------------------------------------------- instruments
-def ubass(m, d=0.45):
+def saw(f, t): ph = np.cumsum(np.broadcast_to(f, t.shape)) / SR; return 2 * (ph % 1) - 1
+# ---------------------------------------------------------------- drums and bass
+def kick(d=0.45):
+    t = tt(d); x = np.sin(2 * np.pi * np.cumsum(48 + 110 * np.exp(-t * 35)) / SR) * np.exp(-t * 7)
+    return np.tanh((x + hp(rng.standard_normal(len(t)), 3000) * np.exp(-t * 400) * 0.4) * 1.8) * 0.8
+def snare(d=0.35):
+    t = tt(d); body = np.sin(2 * np.pi * 190 * t) * np.exp(-t * 25)
+    nz = bp(rng.standard_normal(len(t)), 1500, 9000) * np.exp(-t * 16)
+    return np.tanh((body * 0.6 + nz * 1.1) * 1.5) * 0.55
+def clap(d=0.3):
+    t = tt(d); e = sum(np.exp(-np.clip(t - k * 0.011, 0, None) * 60) * (t >= k * 0.011) for k in range(3)) + np.exp(-t * 14) * 0.5
+    return bp(rng.standard_normal(len(t)), 900, 6000) * e * 0.35
+def hat(d=0.06, open_=False):
+    t = tt(0.3 if open_ else d); x = hp(rng.standard_normal(len(t)), 7000)
+    return x * np.exp(-t * (9 if open_ else 70)) * 0.22
+def sub808(m, d, glide_to=None, gl=0.08):
+    t = tt(d); f = np.full(len(t), hz(m))
+    if glide_to is not None: k = int(gl * SR); f[-k:] = np.linspace(hz(m), hz(glide_to), k) if k < len(f) else f[-k:]
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR)
+    return np.tanh(x * 1.6) * env(len(t), 0.005, 0.06) * np.exp(-t * 0.9) * 0.7
+def pluck(m, d=0.35, bright=1.0):
     t = tt(d); f = hz(m)
-    x = np.sin(2 * np.pi * f * t) + 0.45 * np.sin(2 * np.pi * 2 * f * t) + 0.15 * np.sin(2 * np.pi * 3 * f * t)
-    thump = lp(rng.standard_normal(len(t)), 300) * np.exp(-t * 60) * 0.6
-    return (x * np.exp(-t * 4.5) + thump) * env(len(t), 0.004, 0.05) * 0.5
-def ride(d=0.9, g=1.0):
-    t = tt(d); x = sum(np.sin(2 * np.pi * f * t + i) for i, f in enumerate((3120, 4310, 5530, 6890, 8150)))
-    x = x * 0.12 + hp(rng.standard_normal(len(t)), 6000) * 0.25
-    return x * np.exp(-t * 5.5) * 0.25 * g
-def brush(d=0.22):
-    t = tt(d); return bp(rng.standard_normal(len(t)), 1500, 7000) * np.sin(np.pi * np.clip(t / d, 0, 1)) ** 1.5 * 0.18
-def kick(d=0.3):
-    t = tt(d); return np.sin(2 * np.pi * np.cumsum(50 + 70 * np.exp(-t * 30)) / SR) * np.exp(-t * 12) * 0.6
-def snap(d=0.12):
-    t = tt(d); return (bp(rng.standard_normal(len(t)), 1800, 4500) * np.exp(-t * 70) + np.sin(2 * np.pi * 2200 * t) * np.exp(-t * 90) * 0.3) * 0.5
-def gtr(m, d=0.7, trem=0.0):
-    """twangy baritone guitar with spring-ish slapback; optional tremolo"""
-    x = ks(hz(m), d, 0.997, 0.8) * 0.6
-    x = np.tanh(x * 2.2) * 0.5 + bp(x, 600, 3500) * 0.6
-    if trem: x *= 0.6 + 0.4 * np.sin(2 * np.pi * trem * tt(d)) ** 2
-    y = x.copy(); i = int(0.11 * SR); y[i:] += x[:-i] * 0.35
-    return y * env(len(y), 0.003, 0.08)
-def vib(m, d=1.6):
-    t = tt(d); f = hz(m)
-    x = np.sin(2 * np.pi * f * t) + 0.25 * np.sin(2 * np.pi * 4 * f * t) * np.exp(-t * 8)
-    return x * np.exp(-t * 1.8) * (0.75 + 0.25 * np.sin(2 * np.pi * 5.5 * t)) * env(len(t), 0.002, 0.2) * 0.3
-def brass(m, d, wah=0.0, bend=0.0, mute=True):
-    """a muted trumpet / trombone: a sawtooth through a moving band-pass, with vibrato and an optional bend down"""
-    t = tt(d); f = hz(m) * (1 + 0.006 * np.sin(2 * np.pi * 5.2 * t) * np.clip(t / 0.25, 0, 1)) * 2 ** (bend * np.clip(t / d, 0, 1) / 12)
-    ph = np.cumsum(f) / SR; x = 2 * (ph % 1) - 1
-    lo = 500 if mute else 250; hi = 2400 if mute else 1600
-    if wah:
-        cut = lo + (hi - lo) * (0.5 + 0.5 * np.sin(2 * np.pi * wah * t - np.pi / 2))
-        y = np.zeros_like(x); seg = 600
-        for k in range(0, len(x), seg):
-            c = float(cut[k]); y[k:k + seg] = bp(x[max(0, k - 2000):k + seg], c * 0.6, c * 1.4)[-len(x[k:k + seg]):]
-        x = y
-    else: x = bp(x, lo, hi)
-    return x * env(len(t), 0.03, min(0.12, d * 0.4)) * 0.35
-def pad(m, d, a=1.0, r=1.2, g=1.0):
-    t = tt(d); f = hz(m)
-    x = sum(np.sin(2 * np.pi * f * (1 + dt) * t + i) for i, dt in enumerate((-0.004, 0, 0.004))) / 3
-    return lp(x + 0.2 * bp(rng.standard_normal(len(t)), f, f * 4), 2500) * env(len(t), a, r) * 0.16 * g
-def hit(m, d=1.6):   # a big band stab: brass chord + low tom
-    t = tt(d); return np.sin(2 * np.pi * np.cumsum(90 * np.exp(-t * 3) + 60) / SR) * np.exp(-t * 5) * 0.5
-# ---------------------------------------------------------------- patterns
-def swing_times(t0, t1):
-    out = []; t = t0; k = 0
-    while t < t1 - 0.02: out.append((t, k)); t += BT * SW[k % 2]; k += 1
-    return out
-def walkbass(t0, t1, roots, g=1.0):
-    """a walking bass on the beat: root, third, fifth, a chromatic approach to the next root"""
-    beats = int((t1 - t0) / BT); 
-    for b in range(beats):
-        r = roots[(b // 4) % len(roots)]; nx = roots[(b // 4 + 1) % len(roots)]
-        m = [r, r + 3, r + 7, nx - 1 if nx > r else nx + 1][b % 4]
-        put('bass', t0 + b * BT, ubass(m), g * (1.1 if b % 4 == 0 else 0.9), -0.05)
-def kit(t0, t1, g=1.0, snaps=True, ridek=True, kick_on=True):
-    beats = int((t1 - t0) / BT)
-    for b in range(beats):
-        t = t0 + b * BT
-        if ridek:
-            put('drums', t, ride(0.8, 1.0 if b % 2 == 0 else 0.7), g * 0.8, 0.35)
-            if b % 2 == 1: put('drums', t + BT * SW[0], ride(0.5, 0.5), g * 0.6, 0.35)
-        put('drums', t, brush(), g * (0.9 if b % 2 else 0.5), -0.2)
-        if snaps and b % 2 == 1: put('snap', t, snap(), g * 0.9, 0.25)
-        if kick_on and b % 4 == 0: put('drums', t, kick(), g * 0.7)
-SPY = ['E3', 'F#3', 'F#3', 'G3', 'G3', 'G#3', 'G#3', 'G3']   # the spy riff (eighths)
-def spy(t0, t1, g=1.0, tr=0):
-    k = 0
-    for t, _ in swing_times(t0, t1):
-        put('gtr', t, gtr(n(SPY[k % len(SPY)]) + tr, 0.45), g, -0.25); k += 1
-EM, AM, B7, CM, G_, D_ = chord('E3 G3 B3'), chord('A2 C3 E3'), chord('B2 D#3 A3'), chord('C3 E3 G3'), chord('G2 B2 D3'), chord('D3 F#3 A3')
-def vibchord(t0, c, d=1.6, g=1.0): [put('vib', t0 + k * 0.015, vib(m + 12, d), g * 0.7, 0.2) for k, m in enumerate(c)]
-def wahwah(t0, notes, d=0.3, g=1.0):
-    for k, s in enumerate(notes):
-        last = k == len(notes) - 1
-        put('bone', t0 + k * d, brass(n(s), d * (2.8 if last else 1.05), wah=3.2 / d / 2 if not last else 4.5, bend=-1.0 if last else 0, mute=False), g, 0.1)
+    x = saw(f * 0.997, t) + saw(f * 1.004, t) + 0.5 * np.sign(np.sin(2 * np.pi * f / 2 * t))
+    cut = 400 + 3500 * bright * np.exp(-t * 18)
+    y = np.zeros_like(x); seg = 480
+    for k in range(0, len(x), seg): y[k:k + seg] = lp(x[max(0, k - 2400):k + seg], float(cut[k]))[-len(x[k:k + seg]):]
+    return y * np.exp(-t * 7) * env(len(t), 0.002, 0.05) * 0.18
+def strs(m, d=0.18):   # staccato synth strings
+    t = tt(d); f = hz(m); x = sum(saw(f * (1 + dt), t) for dt in (-0.006, 0, 0.006)) / 3
+    return lp(x, 2800) * env(len(t), 0.008, 0.07) * 0.18
+def pad(m, d, a=0.8, r=1.0, g=1.0):
+    t = tt(d); f = hz(m); x = sum(saw(f * (1 + dt), t) for dt in (-0.005, 0.0, 0.005)) / 3
+    return lp(x, 900) * env(len(t), a, r) * 0.12 * g
+def impact(d=2.0):
+    t = tt(d); boom = np.sin(2 * np.pi * np.cumsum(30 + 90 * np.exp(-t * 6)) / SR) * np.exp(-t * 2.2)
+    return np.tanh((boom + lp(rng.standard_normal(len(t)), 2500) * np.exp(-t * 5) * 0.5) * 1.5) * 0.7
+def riser(d):
+    t = tt(d); u = t / d; x = bp(rng.standard_normal(len(t)), 800, 7000) * u ** 2 + 0.3 * np.sin(2 * np.pi * np.cumsum(200 + 1400 * u ** 2) / SR) * u
+    return x * 0.25
+def scratch(d=0.35):
+    t = tt(d); sp = np.sin(2 * np.pi * 7 * t) ** 2; f = 300 + 1800 * sp
+    return bp(rng.standard_normal(len(t)), 400, 5000) * sp * 0.5 + np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.15 * sp
+def siren(d):
+    t = tt(d); f = 700 + 300 * np.sin(2 * np.pi * 1.4 * t); return lp(saw(f, t), 2500) * env(len(t), 0.3, 0.3) * 0.05
+def tuba(m, d, bend=0.0):
+    t = tt(d); f = hz(m) * 2 ** (bend * t / d / 12); x = saw(f, t) + 0.5 * np.sin(2 * np.pi * np.cumsum(f) / SR)
+    return lp(x, 700) * env(len(t), 0.04, 0.12) * 0.3
+# ---------------------------------------------------------------- patterns (16th grid)
+def beat(t0, t1, g=1.0, kicks=(0, 7, 10), snares=(4, 12), hats=2, roll=False, clapon=True):
+    steps = int((t1 - t0) / S16)
+    for s in range(steps):
+        t = t0 + s * S16; p = s % 16
+        if p in kicks: put('kick', t, kick(), g)
+        if p in snares: put('snare', t, snare(), g * 0.9, 0.05); clapon and put('snare', t + 0.004, clap(), g * 0.5, -0.1)
+        if hats and s % hats == 0: put('hat', t + (0.012 if s % 4 == 2 else 0), hat(), g * (0.8 if s % 4 == 0 else 0.55), 0.3)
+        if roll and p in (13, 14, 15): put('hat', t + S16 / 2, hat(0.04), g * 0.45, 0.3)
+RIFF = ['E4', 'G4', 'B4', 'A#4', 'B4', 'G4', 'F#4', 'E4']   # the sneaky riff (8 x 16th-pairs)
+def riff(t0, t1, g=1.0, tr=0, step=2, bright=1.0):
+    steps = int((t1 - t0) / (S16 * step))
+    for k in range(steps): put('pluck', t0 + k * S16 * step, pluck(n(RIFF[k % 8]) + tr, 0.3, bright), g, (-0.25, 0.25)[k % 2])
+def bassline(t0, t1, roots, g=1.0):
+    bars = int(np.ceil((t1 - t0) / (BT * 4)))
+    for b in range(bars):
+        r = roots[b % len(roots)]; t = t0 + b * BT * 4
+        if t >= t1: break
+        put('sub', t, sub808(r, min(BT * 2.5, t1 - t)), g)
+        if t + BT * 2.75 < t1: put('sub', t + BT * 2.75, sub808(r, BT * 1.2, glide_to=r + 12 if b % 2 else r - 2), g * 0.85)
+def stabs(t0, notes, g=1.0, step=S16 * 2):
+    for k, m in enumerate(notes): put('str', t0 + k * step, strs(m, 0.16), g, (-0.2, 0.2)[k % 2])
+def vinyl(d):
+    y = np.zeros(int(d * SR)); k = rng.integers(0, len(y) - 100, int(d * 30))
+    for i in k: y[i:i + 60] += hp(rng.standard_normal(60), 2000) * np.exp(-np.arange(60) / 10) * rng.uniform(0.2, 1)
+    return y * 0.12 + lp(rng.standard_normal(len(y)), 400) * 0.01
+put('vinyl', 0, vinyl(DUR), 1.0)
+E2, C2, A1, B1, G1, D2 = n('E2'), n('C2'), n('A1'), n('B1'), n('G1'), n('D2')
 
-# ---------------------------------------------------------------- 1. Hook (0 - w20): snaps, the bass, the spy riff on twang guitar; vibes on "diamonds"; trombone wah-wah on "sandwich"
-walkbass(0.0, w(18), [n('E2'), n('A1'), n('E2'), n('B1')], 0.9)
-kit(0.0, w(18), 0.8, ridek=False, kick_on=False)
-spy(0.0, w(13), 0.75)
-vibchord(w(13), chord('E4 G4 B4 D5'), 1.8, 1.0)
-for k, s in enumerate(('B5', 'E6', 'G6')): put('vib', w(13) + 0.25 + k * 0.12, vib(n(s), 1.0), 0.4, -0.3)
-wahwah(w(19) - 0.08, ('B2', 'A#2', 'A2', 'G#2'), 0.18, 1.0)
-# 2. Setup (w20 - w36): the vault: bass pedal, a dark muted-trumpet line, the ride alone
-put('pad', w(20), pad(n('E3'), w(36) - w(20) + 0.5, 0.6, 0.6), 0.9)
-for k in range(int((w(36) - w(20)) / (BT * 2))): put('bass', w(20) + k * BT * 2, ubass(n('E2'), 0.7), 0.8)
-kit(w(20), w(36), 0.55, snaps=False, kick_on=False)
-for i, s, d in ((24, 'B4', 0.5), (26, 'C5', 0.5), (29, 'B4', 0.9), (32, 'G4', 0.5), (34, 'F#4', 0.4), (35, 'E4', 1.4)):
-    put('tpt', w(i), brass(n(s), d), 0.8, 0.15)
-put('drums', w(35), hit(0), 0.8)
-# 3. Plan (w36 - w68): the full groove: walking bass, ride, snaps, the spy riff; vibes comp; a vibe "click" on "pen"
-walkbass(w(36), w(68), [n('E2'), n('E2'), n('A1'), n('B1')], 1.0)
-kit(w(36), w(68), 0.85)
-spy(w(36), w(49), 0.7); spy(w(56), w(66), 0.6, 0)
-for i, c in ((44, AM), (49, EM), (52, B7), (60, EM)): vibchord(w(i), c, 1.2, 0.8)
-put('vib', w(67) + 0.05, vib(n('E7'), 0.4), 0.6, 0.4)
-# 4. Layers (w68 - w99): drums drop to a tense ride + bass ostinato; a brass stab on each answer, climbing; the door: a crescendo
-for t, k in swing_times(w(68), w(99)):
-    put('bass', t, ubass(n('E2') if k % 2 == 0 else n('E2') + 12, 0.25), 0.7)
-    put('drums', t, ride(0.4, 0.6), 0.5, 0.35)
-for k, (q, a) in enumerate(((77, 80), (81, 84), (86, 88))):
-    put('vib', w(q), vib(n('B4'), 0.5), 0.5, -0.2)
-    for m in [n('E4') + 3 * k, n('G4') + 3 * k, n('B4') + 3 * k]: put('tpt', w(a), brass(m, 0.35), 0.55, (-0.2, 0.2)[m % 2])
-    put('snap', w(a), snap(), 1.0, 0.2); put('drums', w(a), kick(), 0.8)
-put('pad', w(90), pad(n('B2'), w(99) - w(90) + 0.2, 1.2, 0.1, 1.4), 1.0)
-for m in chord('B3 D#4 F#4 A4'): put('tpt', w(90), brass(m, w(99) - w(90), 0, 0) * np.linspace(0.2, 1, int((w(99) - w(90)) * SR)), 0.5, 0.1)
-put('drums', w(98), hit(0), 1.0)
-# 5. Success (w99 - w119): heist of the century: big-band swing in G major, the trumpet takes the riff up a key, vibes sparkle
-walkbass(w(99) - 0.03, w(119), [n('G1'), n('C2'), n('D2'), n('G1')], 1.0)
-kit(w(99) - 0.03, w(119), 1.0)
-for i, c in ((99, G_), (105, CM), (111, D_), (115, G_)): vibchord(w(i), c, 1.4, 0.8)
-for t, k in swing_times(w(101), w(111)):
-    put('tpt', t, brass(n(['G4', 'A4', 'B4', 'D5', 'B4', 'A4', 'G4', 'E4'][k % 8]), 0.25), 0.55, 0.15)
-for k, s in enumerate(('G5', 'B5', 'D6', 'G6')): put('vib', w(115) + k * 0.08, vib(n(s), 1.4), 0.45, -0.3)
-put('drums', w(118), hit(0), 0.9)
-# 6. Loop (w119 - w131): the band stops; one bass note and a lonely ride
-put('bass', w(119), ubass(n('E2'), 1.2), 0.9)
-for k in range(int((w(131) - w(119)) / BT)): put('drums', w(119) + k * BT, ride(0.6, 0.5), 0.35, 0.35)
-put('tpt', w(125), brass(n('B4'), 0.5), 0.4); put('tpt', w(127) + 0.1, brass(n('A#4'), 1.0, bend=-1), 0.4)
-# 7. Dump (w131 - w155): a casual stroll: brushes, a lazy bass, the riff on vibes; the trombone again for the sandwich
-walkbass(w(131), w(152), [n('E2'), n('A1'), n('B1'), n('E2')], 0.8)
-kit(w(131), w(152), 0.6, ridek=False)
-for t, k in swing_times(w(135), w(147)):
-    if k % 2 == 0: put('vib', t, vib(n(SPY[(k // 2) % 8]) + 24, 0.5), 0.4, 0.3)
-wahwah(w(152) - 0.05, ('E3', 'D#3', 'D3', 'C#3'), 0.17, 1.0)
-# 8. The turn (w155 - w180): the next morning: no drums, a soft pad, vibes like birdsong; a grumpy trombone on "sick of people"
-put('pad', w(155) - 0.1, pad(n('G3'), w(168) - w(155) + 0.4, 1.0, 0.8), 1.0)
-for k, (tt0, s) in enumerate(((w(156), 'G5'), (w(157), 'B5'), (w(160), 'D6'), (w(164), 'E6'), (w(164) + 0.12, 'G6'), (w(166), 'D6'))): put('vib', tt0, vib(n(s), 1.4), 0.4, (-0.3, 0.3)[k % 2])
-put('bone', w(168), brass(n('E2'), 0.3, mute=False), 0.7); put('bone', w(168) + 0.32, brass(n('D#2'), 0.6, bend=-0.5, mute=False), 0.7)
-for k in range(int((w(180) - w(170)) / BT)): put('bass', w(170) + k * BT, ubass(n('E2') + (0, 0, 3, 2)[k % 4], 0.4), 0.7)
-put('pad', w(170), pad(n('E3'), w(180) - w(170), 0.5, 0.3), 0.7)
-# 9. Reveal (w180 - w200): the net closes: double-time ride, the spy riff on tremolo guitar, brass climbing, a hit on "upstairs"
-walkbass(w(180), w(199), [n('E2'), n('C2'), n('A1'), n('B1')], 1.0)
-for t, k in swing_times(w(180), w(199)): put('drums', t, ride(0.4, 0.8), 0.6, 0.35)
-kit(w(180), w(199), 0.7, ridek=False)
-for t, k in swing_times(w(180), w(199)):
-    if k % 2 == 0: put('gtr', t, gtr(n(SPY[(k // 2) % 8]), 0.4, trem=14), 0.6, -0.25)
-for i, s in ((186, 'E4'), (190, 'G4'), (194, 'B4')): put('tpt', w(i), brass(n(s), 0.6), 0.6, 0.15)
-put('drums', w(199), hit(0), 1.0); put('tpt', w(199), brass(n('E5'), 1.0, bend=-1), 0.6)
-# 10. Fall (w200 - w224): busted: a descending bass, the snaps, a slam on "prison"; the diamonds' vibe twinkle fading
-for k, s in enumerate(('E3', 'D3', 'C3', 'B2', 'A2', 'G2', 'F#2', 'E2')): put('bass', w(200) + k * BT, ubass(n(s), 0.5), 0.9)
-kit(w(200), w(213), 0.5, ridek=False, kick_on=False)
-put('drums', w(216), hit(0), 1.0); put('bone', w(216), brass(n('E2'), 1.0, mute=False), 0.6)
-put('pad', w(217), pad(n('E4'), w(224) - w(217) + 0.4, 0.6, 0.6), 0.8)
-for k, s in enumerate(('B5', 'G5', 'E5', 'B4')): put('vib', w(217) + 0.2 + k * 0.45, vib(n(s), 1.8), 0.5 - 0.08 * k, (-0.3, 0.3)[k % 2])
-# 11. Closer (w224 - end): the spy riff once more, slow and dry; the trombone's last word after "litter"
-t0 = w(224) - 0.06
-for k in range(int((w(237) - t0) / (BT * 2))): put('bass', t0 + k * BT * 2, ubass(n('E2'), 0.6), 0.7)
-for k in range(int((w(237) - t0) / BT)):
-    if k % 2: put('snap', t0 + k * BT, snap(), 0.7, 0.25)
-for k, s in enumerate(SPY[:6]): put('gtr', t0 + 0.05 + k * BT * 0.75, gtr(n(s), 0.6), 0.55, -0.25)
-vibchord(w(230), chord('E4 G4 B4 D5'), 2.0, 0.7)
-wahwah(w(237) + 0.35, ('B2', 'E2'), 0.24, 0.9)
+# 1. Hook (0 - w20): the beat drops on frame one; the riff; a record scratch and stop on "sandwich"
+beat(0.0, w(19) - 0.05, 1.0, roll=True); bassline(0.0, w(19) - 0.05, [E2, C2]); riff(0.0, w(19) - 0.05, 0.9)
+put('fx', w(19) - 0.12, scratch(0.4), 1.0)
+put('pluck', w(19) + 0.3, pluck(n('E3'), 0.6, 0.5), 0.9)
+# 2. Vault (w20 - w36): drums out; a cold drone, a sub hit on "untouchable"
+put('pad', w(20), pad(n('E3'), w(36) - w(20) + 0.4, 0.5, 0.5), 1.0); put('pad', w(20), pad(n('B3'), w(36) - w(20) + 0.4, 0.8, 0.5), 0.7)
+for i in (23, 32): put('sub', w(i), sub808(E2, 1.2), 0.8)
+put('fx', w(35), impact(1.6), 0.8)
+# 3. Plan (w36 - w68): the beat returns, laid back; riff; staccato strings sneaking
+beat(w(36), w(68), 0.85, kicks=(0, 10), hats=2)
+bassline(w(36), w(68), [E2, E2, A1, B1], 0.9); riff(w(36), w(68), 0.75, bright=0.7)
+for i in (44, 52, 60): stabs(w(i), [n('E4'), n('G4'), n('B4'), n('G4')], 0.7)
+put('fx', w(67) + 0.05, hat(0.02) * 3, 0.8)   # the pen camera click
+# 4. Layers (w68 - w99): tension: doubled hats, kick on every beat, three string stabs climbing, a riser into an impact
+beat(w(68), w(90), 0.8, kicks=(0, 4, 8, 12), snares=(), hats=1, clapon=False)
+put('sub', w(68), sub808(E2, w(90) - w(68)), 0.7)
+for k, i in enumerate((80, 84, 88)):
+    stabs(w(i), [n('E4') + 3 * k, n('G4') + 3 * k, n('B4') + 3 * k], 0.9, 0.04)
+    put('snare', w(i), snare(), 0.9); put('kick', w(i), kick(), 1.0)
+put('fx', w(90), riser(w(98) - w(90)), 1.0); put('pad', w(90), pad(n('B2'), w(98) - w(90), 1.5, 0.1, 1.5), 1.0)
+put('fx', w(98), impact(2.0), 1.0)
+# 5. Success (w99 - w119): the swagger: full beat, big 808, brassy synth stabs in G
+beat(w(99), w(119), 1.0, roll=True); bassline(w(99), w(119), [G1, C2, D2, G1], 1.0)
+for k in range(int((w(119) - w(99)) / (BT * 2))): stabs(w(99) + k * BT * 2, [n('G4'), n('B4'), n('D5')], 0.8, 0.02)
+riff(w(108), w(119), 0.7, tr=3)
+# 6. One last problem (w119 - w131): everything cuts; a low note and a faint tick
+put('sub', w(119), sub808(E2, 1.5), 0.6)
+for k in range(int((w(131) - w(119)) / BT)): put('hat', w(119) + k * BT, hat(0.03), 0.4, 0.3)
+# 7. Dump (w131 - w155): a lazy lo-fi groove; a goofy tuba slide on "sandwich"
+beat(w(131), w(152), 0.7, kicks=(0, 9), hats=2, clapon=False); bassline(w(131), w(152), [E2, A1], 0.8)
+riff(w(135), w(152), 0.5, bright=0.4, step=4)
+put('fx', w(152) - 0.05, tuba(n('E2'), 0.25), 1.0); put('fx', w(153) - 0.02, tuba(n('D#2'), 0.25), 1.0); put('fx', w(154) - 0.02, tuba(n('D2'), 0.8, bend=-2), 1.0)
+# 8. Morning walk (w155 - w180): no drums; warm soft chords; light and innocent
+for k, (c, a, b) in enumerate(((['G3', 'B3', 'D4'], w(155), w(168)), (['C3', 'E3', 'G3'], w(168), w(180)))):
+    for s in c: put('pad', a, pad(n(s), b - a + 0.3, 0.6, 0.6), 0.9)
+for k in range(8): put('pluck', w(156) + k * BT, pluck(n(['G5', 'D5', 'B4', 'D5'][k % 4]), 0.4, 0.3), 0.45, (-0.3, 0.3)[k % 2])
+put('fx', w(168), tuba(n('C2'), 0.6), 0.7)
+# 9. Net closes (w180 - w200): trap hats, a siren synth, urgent stabs, a hit on "upstairs"
+beat(w(180), w(199), 0.95, kicks=(0, 3, 8, 11), hats=1, roll=True); bassline(w(180), w(199), [E2, C2, A1, B1], 1.0)
+put('fx', w(180), siren(w(199) - w(180)), 1.0)
+for i in (186, 190, 194): stabs(w(i), [n('E5'), n('E5'), n('G5'), n('B5')], 0.75)
+put('fx', w(199), impact(1.8), 1.0)
+# 10. Busted (w200 - w224): a door slam, the beat slows like a tape stop, a sad pluck fading
+def tapestop(t0, d):
+    t = tt(d); f = (hz(E2) * 2) * (1 - t / d) ** 2 + 1; x = np.sin(2 * np.pi * np.cumsum(f) / SR) * (1 - t / d)
+    return x * 0.5
+beat(w(200), w(208), 0.8, kicks=(0, 10), hats=2)
+put('sub', w(208), tapestop(w(208), 1.2), 1.0)
+put('fx', w(216), impact(1.6), 0.9)
+for k, s in enumerate(('B4', 'G4', 'E4', 'B3')): put('pluck', w(217) + 0.2 + k * 0.5, pluck(n(s), 0.8, 0.4), 0.6 - 0.1 * k, (-0.3, 0.3)[k % 2])
+put('pad', w(217), pad(n('E3'), w(224) - w(217) + 0.4, 0.6, 0.6), 0.8)
+# 11. Closer (w224 - end): the riff once more, slow and sparse; a last low tuba after "litter"
+riff(w(224) - 0.05, w(237), 0.6, step=4, bright=0.5)
+for k in range(int((w(237) - w(224)) / (BT * 2))): put('kick', w(224) + k * BT * 2, kick(), 0.5)
+put('fx', w(237) + 0.35, tuba(n('E2'), 0.25), 0.9); put('fx', w(237) + 0.62, tuba(n('B1'), 0.7, bend=-1), 0.9)
 
 # ---------------------------------------------------------------- mix
-GAIN = {'bass': 0.5, 'drums': 1.3, 'snap': 1.6, 'gtr': 1.5, 'vib': 1.3, 'tpt': 1.2, 'bone': 2.4, 'pad': 1.0, 'fx': 0.8}
+GAIN = {'kick': 0.6, 'snare': 1.3, 'hat': 1.7, 'sub': 0.5, 'pluck': 2.3, 'str': 2.2, 'pad': 1.4, 'fx': 1.0, 'vinyl': 1.0}
 dry = sum(BUS[k] * GAIN[k] for k in BUS); send = sum(BUS[k] * GAIN[k] * SEND[k] for k in BUS)
-L = int(1.6 * SR); ti = np.arange(L) / SR
-ir = np.stack([lp(rng.standard_normal(L), 7000) * np.exp(-ti * 3.6) for _ in range(2)], 1)
+L = int(1.4 * SR); ti = np.arange(L) / SR
+ir = np.stack([lp(rng.standard_normal(L), 6000) * np.exp(-ti * 4.0) for _ in range(2)], 1)
 ir[: int(0.01 * SR)] = 0; ir /= np.sqrt((ir ** 2).sum(0))
 wet = np.stack([fftconvolve(send[:, c], ir[:, c])[:N] for c in range(2)], 1)
-mix = (dry + wet * 0.7)[: int(DUR * SR)]
-mix = hp(mix.T, 35).T
-tail = int(0.4 * SR); mix[-tail:] *= np.linspace(1, 0, tail)[:, None]
+mix = np.tanh((dry + wet * 0.6)[: int(DUR * SR)] * 1.2) / 1.2
+mix = hp(mix.T, 28).T
+tail = int(0.3 * SR); mix[-tail:] *= np.linspace(1, 0, tail)[:, None]
 peak = np.abs(mix).max(); mix *= 0.7 / peak
 os.makedirs(os.path.join(ROOT, 'audio/score_v1_stems'), exist_ok=True)
 def save(path, x):
