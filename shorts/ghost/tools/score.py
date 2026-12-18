@@ -1,4 +1,4 @@
-# The Ghost Army score v2: an original, fully synthesised documentary score in D minor at 100 bpm, timed to Alex's
+# The Ghost Army score v2: an original, fully synthesised documentary score in D minor at 95 bpm, timed to Alex's
 # final word timings. Spiccato string ostinato for constant drive, a lonely piano motif, legato string pads, a French-horn
 # theme, timpani, a distant field snare, telegraph clicks and Morse, low brass "braams", risers and sub booms.
 # Serious and curious, never cheerful; it rises to a proud, warm finish.
@@ -13,7 +13,7 @@ W = json.load(open(os.path.join(ROOT, 'voice/voice_tight_final.json')))
 w = lambda i: W[i]['s']
 DUR = round(W[-1]['e'] + 1.15, 2)
 N = int(DUR * SR) + 3 * SR
-BT = 60 / 100; E8 = BT / 2; S16 = BT / 4; BAR = BT * 4
+BT = 60 / 95; E8 = BT / 2; S16 = BT / 4; BAR = BT * 4
 rng = np.random.default_rng(1945)
 hz = lambda m: 440.0 * 2 ** ((m - 69) / 12)
 NM = {'C': 0, 'D': 2, 'E': 4, 'F': 5, 'G': 7, 'A': 9, 'B': 11}
