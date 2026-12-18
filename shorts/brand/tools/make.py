@@ -73,10 +73,10 @@ body{{margin:0;width:2560px;height:1440px;position:relative;overflow:hidden;back
  border-top:6px solid #F2B230;border-bottom:6px solid #F2B230;border-image:linear-gradient(90deg,transparent,#F2B230 9%,#F2B230 91%,transparent) 1;box-shadow:0 0 80px rgba(0,0,0,.6)}}
 .safe{{position:absolute;left:507px;top:508px;width:1546px;height:423px;display:flex;align-items:center;justify-content:center;gap:56px}}
 .logo{{width:330px;height:330px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 10px #F2B230,0 0 0 18px #160C0E,0 0 60px rgba(255,178,74,.5);flex:none}}
-.name{{font-family:I9;font-size:178px;letter-spacing:4px;color:#FCF9F4;line-height:1;-webkit-text-stroke:14px #160C0E;paint-order:stroke fill;text-shadow:0 10px 0 #160C0E,0 0 40px rgba(255,178,74,.35)}}
+.name{{font-family:I9;font-size:200px;letter-spacing:8px;color:#FCF9F4;line-height:1;-webkit-text-stroke:14px #160C0E;paint-order:stroke fill;text-shadow:0 10px 0 #160C0E,0 0 40px rgba(255,178,74,.35)}}
 .name b{{color:#F2B230}}
 .tag{{font-family:I7;font-size:56px;color:#FFE7A0;margin-top:22px;letter-spacing:1px}}
 .tag span{{color:#FCF9F4}}
 </style></head><body>{tiles}{''.join(f'<div class="sep" style="left:{i*320-3}px"></div>' for i in range(1,8))}<div class="shade"></div>
-<div class="band"></div><div class="safe"><div class="logo">{logo_svg(330)}</div><div><div class="name">QUIRK<b>ORY</b></div><div class="tag">Weird true stories. <span>Animated.</span></div></div></div></body></html>''')
+<div class="band"></div><div class="safe"><div class="logo">{logo_svg(330)}</div><div><div class="name">FAB<b>LO</b></div><div class="tag">Weird true stories. <span>Animated.</span></div></div></div></body></html>''')
 print('ok')
