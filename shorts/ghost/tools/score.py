@@ -1,7 +1,7 @@
-# The Ghost Army score v1: an original, fully synthesised 1940s march-and-boogie in B-flat at 116 bpm, timed to Alex's
-# final word timings. Field snare with flams and rolls, bass drum, oom-pah tuba, a whistling fife, a brass section,
-# boogie-woogie piano, a café accordion, Morse beeps, a rubber-balloon squeak and a last deflating raspberry.
-# No beat machine, no jazz combo, no music box: a new palette for this film.
+# The Ghost Army score v2: an original, fully synthesised documentary score in D minor at 100 bpm, timed to Alex's
+# final word timings. Spiccato string ostinato for constant drive, a lonely piano motif, legato string pads, a French-horn
+# theme, timpani, a distant field snare, telegraph clicks and Morse, low brass "braams", risers and sub booms.
+# Serious and curious, never cheerful; it rises to a proud, warm finish.
 # python3 tools/score.py -> audio/score_v1.wav (48 kHz stereo) + audio/score_v1_stems/
 import json, os, wave
 import numpy as np
@@ -12,17 +12,17 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W = json.load(open(os.path.join(ROOT, 'voice/voice_tight_final.json')))
 w = lambda i: W[i]['s']
 DUR = round(W[-1]['e'] + 1.15, 2)
-N = int(DUR * SR) + 2 * SR
-BT = 60 / 116; E8 = BT / 2; S16 = BT / 4
-rng = np.random.default_rng(1944)
+N = int(DUR * SR) + 3 * SR
+BT = 60 / 100; E8 = BT / 2; S16 = BT / 4; BAR = BT * 4
+rng = np.random.default_rng(1945)
 hz = lambda m: 440.0 * 2 ** ((m - 69) / 12)
 NM = {'C': 0, 'D': 2, 'E': 4, 'F': 5, 'G': 7, 'A': 9, 'B': 11}
 def n(s):
     k = NM[s[0]]; i = 1
     if s[1] in '#b': k += 1 if s[1] == '#' else -1; i = 2
     return 12 * (int(s[i:]) + 1) + k
-BUS = {k: np.zeros((N, 2)) for k in ['drum', 'tuba', 'fife', 'brass', 'piano', 'acc', 'fx']}
-SEND = {'drum': 0.12, 'tuba': 0.05, 'fife': 0.3, 'brass': 0.3, 'piano': 0.22, 'acc': 0.25, 'fx': 0.25}
+BUS = {k: np.zeros((N, 2)) for k in ['ost', 'pad', 'piano', 'horn', 'perc', 'low', 'fx']}
+SEND = {'ost': 0.25, 'pad': 0.5, 'piano': 0.55, 'horn': 0.45, 'perc': 0.25, 'low': 0.1, 'fx': 0.35}
 def put(bus, t0, x, g=1.0, pan=0.0):
     i = int(t0 * SR)
     if i >= N or i < 0: return
@@ -35,166 +35,153 @@ def lp(x, f, o=2): return sosfilt(butter(o, min(f, SR / 2 - 100) / (SR / 2), 'lo
 def hp(x, f, o=2): return sosfilt(butter(o, f / (SR / 2), 'high', output='sos'), x)
 def bp(x, f0, f1, o=2): return sosfilt(butter(o, [f0 / (SR / 2), f1 / (SR / 2)], 'band', output='sos'), x)
 def saw(f, t): ph = np.cumsum(np.broadcast_to(f, t.shape)) / SR; return 2 * (ph % 1) - 1
-def sq(f, t, duty=0.5): ph = np.cumsum(np.broadcast_to(f, t.shape)) / SR; return np.where(ph % 1 < duty, 1.0, -1.0)
 # ---------------------------------------------------------------- instruments
-def snare(d=0.25, b=1.0):   # field snare: tight head, long rattle of snares
-    t = tt(d); body = np.sin(2 * np.pi * 230 * t) * np.exp(-t * 30)
-    nz = bp(rng.standard_normal(len(t)), 2000, 9000) * np.exp(-t * 13)
-    return np.tanh((body * 0.5 + nz * 1.2) * 1.4) * 0.45 * b
-def flam(t0, g=1.0, pan=0.08): put('drum', t0 - 0.018, snare(0.15), g * 0.4, pan); put('drum', t0, snare(), g, pan)
-def roll(t0, d, g0=0.2, g1=1.0, pan=0.08):
-    k = int(d / (S16 / 2))
-    for i in range(k): put('drum', t0 + i * S16 / 2, snare(0.12), g0 + (g1 - g0) * i / max(1, k - 1), pan + (0.03 if i % 2 else -0.03))
-def bass(d=0.5):
-    t = tt(d); return np.tanh(np.sin(2 * np.pi * np.cumsum(55 + 50 * np.exp(-t * 30)) / SR) * np.exp(-t * 6) * 1.5) * 0.7
-def crash(d=2.2):
-    t = tt(d); return hp(rng.standard_normal(len(t)), 5000) * np.exp(-t * 2.2) * 0.25
-def boom(d=1.6):   # artillery: deep thump with grit
-    t = tt(d); x = np.sin(2 * np.pi * np.cumsum(32 + 70 * np.exp(-t * 8)) / SR) * np.exp(-t * 2.5)
-    return np.tanh((x + lp(rng.standard_normal(len(t)), 1800) * np.exp(-t * 6) * 0.6) * 1.6) * 0.7
-def tuba(m, d, bend=0.0):
-    t = tt(d); f = hz(m) * 2 ** (bend * t / max(d, 1e-3) / 12); x = saw(f, t) + 0.6 * np.sin(2 * np.pi * np.cumsum(f) / SR)
-    return lp(x, 650) * env(len(t), 0.03, 0.08) * 0.32
-def fife(m, d, g=1.0):   # a whistling fife: sine with a little 2nd and 3rd, breath noise, late vibrato
-    t = tt(d); vib = 1 + 0.006 * np.sin(2 * np.pi * 5.6 * t) * np.clip((t - 0.08) / 0.1, 0, 1); f = hz(m) * vib
-    ph = 2 * np.pi * np.cumsum(f) / SR
-    x = np.sin(ph) + 0.12 * np.sin(2 * ph) + 0.05 * np.sin(3 * ph)
-    br = bp(rng.standard_normal(len(t)), hz(m) * 0.8, min(hz(m) * 3, 15000)) * 0.08
-    return (x + br) * env(len(t), 0.02, min(0.06, d / 3)) * 0.16 * g
-def brass(ms, d, g=1.0, swell=False):   # a brass section chord: detuned saws, a filter that opens on the attack
-    t = tt(d); out = np.zeros(len(t))
+def spic(m, g=1.0, bright=1.0):   # one spiccato string note: short bowed bite
+    t = tt(0.16); f = hz(m); x = sum(saw(f * (1 + dt), t) for dt in (-0.005, 0.0, 0.005)) / 3
+    bite = bp(rng.standard_normal(len(t)), 1500, 6000) * np.exp(-t * 90) * 0.15
+    return (lp(x, 1400 + 1800 * bright) + bite) * env(len(t), 0.006, 0.08) * np.exp(-t * 9) * 0.22 * g
+def strings(ms, d, a=0.9, r=1.2, g=1.0, cut=1500):   # legato section pad
+    t = tt(d); x = np.zeros(len(t))
     for m in ms:
-        f = hz(m); out += sum(saw(f * (1 + dt), t) for dt in (-0.004, 0.0, 0.004)) / 3
-    cut = 900 + 2600 * ((np.clip(t / d, 0, 1)) if swell else np.exp(-t * 6))
-    y = np.zeros_like(out); seg = 480
-    for k in range(0, len(out), seg): y[k:k + seg] = lp(out[max(0, k - 2400):k + seg], float(cut[k]))[-len(out[k:k + seg]):]
-    return y * env(len(t), 0.03 if not swell else d * 0.7, 0.08) * 0.1 * g / max(1, len(ms)) ** 0.5
-def piano(m, d=0.6, g=1.0):
-    t = tt(d); f = hz(m); x = sum(np.sin(2 * np.pi * f * k * (1 + 0.0004 * k * k) * t) * np.exp(-t * (2.5 + 2.2 * k)) / k for k in range(1, 7))
-    hm = hp(rng.standard_normal(len(t)), 2000) * np.exp(-t * 120) * 0.15
-    return (x + hm) * env(len(t), 0.002, 0.05) * 0.14 * g
-def acc(ms, d, g=1.0):   # a café accordion: two reeds slightly apart, bellows tremolo
-    t = tt(d); x = sum(sq(hz(m) * 0.998, t, 0.3) + sq(hz(m) * 1.003, t, 0.3) for m in ms) / (2 * len(ms))
-    return lp(x, 2600) * (0.85 + 0.15 * np.sin(2 * np.pi * 6.5 * t)) * env(len(t), 0.03, 0.06) * 0.09 * g
+        f = hz(m) * (1 + 0.003 * np.sin(2 * np.pi * 5.0 * t + m))
+        x += sum(saw(f * (1 + dt), t) for dt in (-0.006, -0.002, 0.002, 0.006)) / 4
+    return lp(x, cut) * env(len(t), a, r) * 0.08 * g / max(1, len(ms)) ** 0.5
+def piano(m, d=2.5, g=1.0):
+    t = tt(d); f = hz(m); x = sum(np.sin(2 * np.pi * f * k * (1 + 0.0004 * k * k) * t) * np.exp(-t * (0.9 + 1.4 * k)) / k ** 1.2 for k in range(1, 8))
+    hm = hp(rng.standard_normal(len(t)), 2500) * np.exp(-t * 150) * 0.08
+    return (x + hm) * env(len(t), 0.003, 0.3) * 0.16 * g
+def horn(m, d, g=1.0):   # a warm French horn: soft saw, low cut, slow swell and vibrato
+    t = tt(d); f = hz(m) * (1 + 0.004 * np.sin(2 * np.pi * 5.2 * t) * np.clip((t - 0.25) / 0.3, 0, 1))
+    x = saw(f, t) * 0.6 + np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.6
+    return lp(x, 1100) * env(len(t), min(0.18, d / 3), min(0.35, d / 3)) * 0.13 * g
+def timp(m, d=1.6, g=1.0):
+    t = tt(d); f = hz(m) * (1 + 0.04 * np.exp(-t * 20)); x = np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.4 * np.sin(2 * np.pi * np.cumsum(f * 1.5) / SR) * np.exp(-t * 4)
+    return (x * np.exp(-t * 2.2) + lp(rng.standard_normal(len(t)), 900) * np.exp(-t * 25) * 0.6) * 0.45 * g
+def troll(t0, d, m, g0=0.2, g1=1.0):
+    k = int(d / (S16 / 2))
+    for i in range(k): put('perc', t0 + i * S16 / 2, timp(m, 0.4), (g0 + (g1 - g0) * i / max(1, k - 1)) * 0.5, (-0.1, 0.1)[i % 2])
+def snare(d=0.2):   # a distant field snare
+    t = tt(d); return lp(bp(rng.standard_normal(len(t)), 1800, 8000) * np.exp(-t * 14) + np.sin(2 * np.pi * 220 * t) * np.exp(-t * 30) * 0.4, 5000) * 0.18
+def boom(d=2.5, g=1.0):
+    t = tt(d); x = np.sin(2 * np.pi * np.cumsum(30 + 60 * np.exp(-t * 7)) / SR) * np.exp(-t * 1.6)
+    return np.tanh((x + lp(rng.standard_normal(len(t)), 1500) * np.exp(-t * 5) * 0.4) * 1.6) * 0.75 * g
+def braam(ms, d=2.4, g=1.0):   # low brass cluster that blooms
+    t = tt(d); x = sum(saw(hz(m) * (1 + dt), t) for m in ms for dt in (-0.004, 0.004)) / (2 * len(ms))
+    cut = 300 + 1700 * np.exp(-t * 1.5) * np.clip(t / 0.08, 0, 1)
+    y = np.zeros_like(x); seg = 480
+    for k in range(0, len(x), seg): y[k:k + seg] = lp(x[max(0, k - 2400):k + seg], float(cut[k]))[-len(x[k:k + seg]):]
+    return np.tanh(y * 2) * env(len(t), 0.03, 0.8) * 0.3 * g
+def riser(d, g=1.0):
+    t = tt(d); u = t / d
+    return (bp(rng.standard_normal(len(t)), 600, 9000) * u ** 2.5 * 0.35 + np.sin(2 * np.pi * np.cumsum(120 + 900 * u ** 2) / SR) * u ** 2 * 0.08) * g
+def tick(g=1.0):   # telegraph key click
+    t = tt(0.03); return hp(rng.standard_normal(len(t)), 2500) * np.exp(-t * 300) * 0.3 * g
 def morse(t0, code, g=1.0):
     t = t0
     for c in code:
         d = 0.06 if c == '.' else 0.18 if c == '-' else 0
-        if d: put('fx', t, np.sin(2 * np.pi * 820 * tt(d)) * env(int(d * SR), 0.004, 0.006) * 0.08, g, 0.3)
+        if d: put('fx', t, np.sin(2 * np.pi * 760 * tt(d)) * env(int(d * SR), 0.004, 0.006) * 0.07, g, 0.3); put('fx', t, tick(0.5), 1.0, 0.3)
         t += d + 0.06 if d else 0.14
-def squeak(d=0.45, up=True):   # rubber balloon squeak
-    t = tt(d); f = (500 + 500 * (t / d if up else 1 - t / d)) * (1 + 0.12 * np.sin(2 * np.pi * 23 * t))
-    x = saw(f, t); return bp(x, 400, 3000) * env(len(t), 0.02, 0.05) * 0.16
-def inflate(d=0.9):
-    t = tt(d); u = t / d; x = bp(rng.standard_normal(len(t)), 600, 5000) * (0.3 + u) * (0.6 + 0.4 * np.abs(np.sin(2 * np.pi * 3.5 * t)))
-    return x * env(len(t), 0.05, 0.08) * 0.14 + squeak(d, True) * 0.4
-def raspberry(d=1.1):   # a balloon letting go: falling, flapping
-    t = tt(d); f = 260 * (1 - 0.6 * t / d) * (1 + 0.25 * np.sign(np.sin(2 * np.pi * 34 * t)))
-    return bp(saw(f, t), 120, 2200) * env(len(t), 0.01, 0.2) * 0.2
-def whoosh(d=0.5):
-    t = tt(d); u = t / d; return bp(rng.standard_normal(len(t)), 400, 4000) * u ** 2 * (1 - u ** 8) * 0.15
+def drone(m, d, g=1.0):
+    t = tt(d); x = sum(np.sin(2 * np.pi * hz(m) * k * t) / k for k in (1, 2, 3)) * (0.8 + 0.2 * np.sin(2 * np.pi * 0.3 * t))
+    return lp(x, 500) * env(len(t), 1.0, 1.0) * 0.18 * g
 # ---------------------------------------------------------------- patterns
-Bb, F, Eb, Cm, Gm, D = n('Bb1'), n('F1'), n('Eb2'), n('C2'), n('G1'), n('D2')
-def march(t0, t1, roots=(n('Bb1'), n('F1')), g=1.0, snare_on=True, chords=None):
-    beats = int((t1 - t0) / BT)
-    for b in range(beats):
-        t = t0 + b * BT; r = roots[(b // 2) % len(roots)]
-        put('tuba', t, tuba(r if b % 2 == 0 else r + 7, E8 * 0.9), g)
-        if b % 2 == 0: put('drum', t, bass(), g * 0.8)
-        if chords: put('brass', t + E8, brass(chords[(b // 2) % len(chords)], E8 * 0.6), g * 0.6, 0.15)
-        if snare_on:   # a parade cadence: accent, two 16ths, a flam on 2
-            if b % 2 == 0: put('drum', t, snare(), g * 0.8); put('drum', t + S16 * 2, snare(0.15), g * 0.4); put('drum', t + S16 * 3, snare(0.15), g * 0.45)
-            else: flam(t, g * 0.75); put('drum', t + S16 * 2, snare(0.15), g * 0.35)
-TUNE = ['Bb4', 'D5', 'F5', 'D5', 'Eb5', 'C5', 'A4', 'F4', 'G4', 'Bb4', 'D5', 'Bb4', 'C5', 'A4', 'Bb4', '-']
-def melody(t0, t1, notes=TUNE, step=E8, g=1.0, tr=0, inst='fife'):
+PROG = [('D2', ['D3', 'F3', 'A3']), ('Bb1', ['D3', 'F3', 'Bb3']), ('F1', ['C3', 'F3', 'A3']), ('C2', ['C3', 'E3', 'G3'])]
+def ostinato(t0, t1, g=1.0, prog=PROG, bright=0.8, every=1):
+    k = 0
+    while t0 + k * S16 * every < t1 - 0.03:
+        t = t0 + k * S16 * every; ch = prog[int((t - t0) / BAR) % len(prog)][1]
+        pat = [0, 2, 1, 2]; m = n(ch[pat[k % 4]]) + 12
+        acc = 1.0 if (k * every) % 4 == 0 else 0.65
+        put('ost', t, spic(m, g * acc, bright), 1.0, (-0.3, 0.3)[k % 2]); k += 1
+def bassline(t0, t1, g=1.0, prog=PROG):
+    b = 0
+    while t0 + b * BAR < t1 - 0.05:
+        r = n(prog[b % len(prog)][0]); d = min(BAR, t1 - t0 - b * BAR)
+        put('low', t0 + b * BAR, strings([r], d + 0.2, 0.1, 0.3, 1.6, 600), g); b += 1
+def pads(t0, t1, g=1.0, prog=PROG, cut=1500):
+    b = 0
+    while t0 + b * BAR < t1 - 0.05:
+        ch = [n(s) + 12 for s in prog[b % len(prog)][1]]; d = min(BAR, t1 - t0 - b * BAR)
+        put('pad', t0 + b * BAR, strings(ch, d + 0.6, 0.6, 0.6, 1.0, cut), g); b += 1
+MOTIF = ['D5', 'A4', 'F5', 'E5', 'D5', 'C5', 'A4', '-']   # the lonely piano motif
+def motif(t0, t1, g=1.0, step=E8 * 2, tr=0):
     k = 0
     while t0 + k * step < t1 - 0.05:
-        s = notes[k % len(notes)]
-        if s != '-': put(inst, t0 + k * step, fife(n(s) + tr, step * 0.92, g), 1.0, -0.15)
+        s = MOTIF[k % len(MOTIF)]
+        if s != '-': put('piano', t0 + k * step, piano(n(s) + tr, 2.4), g, 0.15)
         k += 1
-def boogie(t0, t1, root, g=1.0):   # left hand boogie in swung 8ths, right hand offbeat chords
-    pat = [0, 4, 7, 9, 10, 9, 7, 4]; k = 0
-    while True:
-        t = t0 + (k // 2) * BT + (0 if k % 2 == 0 else BT * 0.62)
-        if t >= t1 - 0.05: break
-        put('piano', t, piano(root + 24 + pat[k % 8], 0.3), g * 0.8, -0.2)
-        if k % 4 == 1: put('piano', t, sum(piano(root + 36 + i, 0.25) for i in (4, 7, 10)) * 0.5, g * 0.6, 0.2)
-        if k % 2 == 1: put('drum', t, snare(0.08) * 0.35, g * 0.5, 0.1)
-        k += 1
-def brushes(t0, t1, g=1.0):
+def fsnare(t0, t1, g=1.0):   # distant military cadence
     k = 0
-    while t0 + k * E8 < t1:
-        t = t0 + k * E8; d = tt(E8)
-        put('drum', t, bp(rng.standard_normal(len(d)), 1500, 8000) * np.exp(-d * 18) * (0.12 if k % 2 else 0.2), g, 0.1); k += 1
+    while t0 + k * S16 < t1 - 0.03:
+        p = k % 8
+        if p in (0, 3, 4, 6, 7): put('perc', t0 + k * S16, snare(), g * (1.0 if p in (0, 4) else 0.55), 0.25)
+        k += 1
+TH = [('A4', 2), ('D5', 1), ('E5', 1), ('F5', 3), ('E5', 1), ('D5', 2), ('C5', 2), ('A4', 4)]   # the horn theme, in beats
 
-# 1. Hook (0 - w16): the march is already going on frame one; balloon squeak, speaker wah, a cymbal for the students
-march(0.0, w(16) - 0.05, g=1.0, chords=[[n('Bb3'), n('D4'), n('F4')], [n('A3'), n('C4'), n('F4')]]); melody(0.0, w(16) - 0.05)
-put('fx', w(8) - 0.05, squeak(0.4), 1.0); put('brass', w(9), brass([n('F3'), n('Bb3')], 0.45, 1.0, swell=True), 1.0, -0.1)
-put('drum', w(15), crash(), 0.8); put('piano', w(15) + 0.05, sum(piano(n('Bb4') + i, 0.5) for i in (0, 4, 7, 12)) * 0.5, 1.0)
-# 2. Ridicule (w16 - w27): the band stops; a trombone laughing "wah-wah", snare rimshot taps; a squeak on BALLOONS
-for k, m in enumerate(('F3', 'E3', 'Eb3')): put('brass', w(16) + 0.35 + k * 0.33, brass([n(m)], 0.3, 1.2), 1.0)
-for k in range(int((w(26) - w(16)) / BT)): put('drum', w(16) + k * BT, snare(0.06) * 0.6, 0.5, 0.2)
-put('tuba', w(21), tuba(n('F1'), 0.3), 1.0); put('tuba', w(26) - 0.1, tuba(n('Bb1'), 0.6, bend=-3), 1.0); put('fx', w(26), squeak(0.5), 1.0)
-# 3. Setup (w27 - w50): a sly boogie-woogie piano with brushes; a walking tuba
-boogie(w(27), w(50), n('Bb0') + 12, 0.95); brushes(w(27), w(50), 0.9)
-for k in range(int((w(50) - w(27)) / BT)): put('tuba', w(27) + k * BT, tuba(n('Bb1') + [0, 4, 7, 9][k % 4], BT * 0.7), 0.8)
-put('fx', w(49) - 0.25, whoosh(0.5), 1.0)
-# 4. Tools (w50 - w80): march under, a sting per tool: inflate on rubber, a speaker roar, Morse code on the radio
-march(w(50), w(80), g=0.75, snare_on=True); melody(w(50), w(80), g=0.6, step=BT)
-put('fx', w(53), inflate(1.0), 1.0)
-put('brass', w(61), brass([n('Bb2'), n('F3'), n('Bb3')], 1.1, 1.3, swell=True), 1.0); put('drum', w(64), boom(1.0), 0.6)
-morse(w(73), '-.-. .-. .- --.', 1.0)
-# 5. Spies (w80 - w97): a café accordion in quick waltz time, wrong battle, a pizzicato... no: a piano tick on "fake"
-WB = BT * 0.75
-for k in range(int((w(97) - w(80)) / WB)):
-    t = w(80) + k * WB; r = (n('Eb2'), n('Bb1'))[(k // 3) % 2]
-    put('tuba', t, tuba(r, WB * 0.6), 0.7) if k % 3 == 0 else put('acc', t, acc([r + 24 + 4, r + 24 + 7, r + 24 + 12], WB * 0.7), 0.9)
-for k, s in enumerate(['G5', 'F5', 'Eb5', 'D5', 'Eb5', 'G5', 'Bb5', 'Ab5', 'G5', 'F5', 'Eb5', 'D5', 'C5', 'Bb4', 'C5', 'D5', 'Eb5', 'F5', 'G5', 'Ab5']):
-    if w(80) + k * WB < w(96): put('acc', w(80) + k * WB, acc([n(s)], WB * 0.9), 0.8, -0.2)
-# 6. Close call (w97 - w124): a soft snare roll swelling, low tuba pedal, brass straining as they lift; a hit on "tank"; silence on the shrug; then the fife giggles
-roll(w(97), w(109) - w(97), 0.08, 0.5); put('tuba', w(97), tuba(n('F1'), w(109) - w(97)), 0.7)
-put('brass', w(106), brass([n('F3'), n('Bb3'), n('D4')], w(112) - w(106), 1.4, swell=True), 1.0)
-put('drum', w(112), boom(1.2), 0.9); put('drum', w(112), crash(1.5), 0.6)
-for k, s in enumerate(('F6', 'G6', 'F6', 'G6', 'F6', 'D6')): put('fife', w(120) + 0.05 + k * 0.07, fife(n(s), 0.08), 0.8, 0.1)
-put('tuba', w(123), tuba(n('F1'), 0.2), 1.0); put('tuba', w(123) + 0.25, tuba(n('Bb1'), 0.3), 1.0)
-# 7. Work (w124 - w151): the night march: full band, brass stabs on "fake army" and "sunrise"
-march(w(124), w(151) - 0.1, g=0.95, chords=[[n('Bb3'), n('D4'), n('F4')], [n('C4'), n('Eb4'), n('F4')]]); melody(w(124), w(151) - 0.1, g=0.85)
-for i in (131, 141): put('brass', w(i), brass([n('Bb3'), n('D4'), n('F4'), n('Bb4')], 0.5, 1.4), 1.0)
-put('drum', w(150), crash(), 0.5)
-# 8. Turn (w151 - w162): the band drops; a low drum roll; a dark minor chord on "Rhine"
-roll(w(151) + 0.2, w(161) - w(151) - 0.2, 0.05, 0.4, -0.1); put('tuba', w(151), tuba(n('G1'), w(162) - w(151)), 0.6)
-put('brass', w(161), brass([n('G2'), n('D3'), n('Bb3'), n('D4')], 1.6, 1.4, swell=False), 1.0); put('drum', w(161), boom(1.6), 0.7)
-# 9. Reveal (w162 - w197): G minor build with booms on the roar and artillery, a big hit on "aimed"; then the sneaky crossing that warms to major
-march(w(162), w(178), roots=(n('G1'), n('D2')), g=0.85, chords=[[n('G3'), n('Bb3'), n('D4')], [n('F#3'), n('A3'), n('D4')]])
-for k, s in enumerate(['G4', 'Bb4', 'D5', 'Bb4', 'C5', 'A4', 'F#4', 'D4']):
-    for rep in range(3):
-        t = w(162) + (rep * 8 + k) * E8
-        if t < w(178) - 0.05: put('fife', t, fife(n(s), E8 * 0.9, 0.9), 1.0, -0.15)
-for i in (171, 173): put('drum', w(i), boom(1.4), 1.0)
-put('drum', w(180), boom(1.8), 1.1); put('drum', w(180), crash(2.0), 0.8); put('brass', w(180), brass([n('G2'), n('D3'), n('G3'), n('Bb3')], 1.0, 1.6), 1.0)
-for k in range(int((w(197) - w(184)) / BT)): put('tuba', w(184) + k * BT, tuba([n('Bb1'), n('F1')][k % 2], BT * 0.5), 0.6)
-melody(w(184), w(191), notes=['Bb4', '-', 'D5', '-', 'F5', '-', 'Eb5', 'D5', 'C5', '-', 'A4', '-', 'Bb4', '-', '-', '-'], g=0.7)
-brushes(w(184), w(197), 0.7)
-put('brass', w(191), brass([n('Bb3'), n('D4'), n('F4')], w(197) - w(191), 1.3, swell=True), 1.0)
-# 10. Payoff (w197 - w209): a proud brass chorale in B-flat with snare and a cymbal on "thousand"
-CH = [[n('Bb3'), n('D4'), n('F4')], [n('Eb3'), n('G3'), n('Bb3')], [n('F3'), n('A3'), n('C4')], [n('Bb3'), n('D4'), n('F4'), n('Bb4')]]
+# 1. Hook (0 - w16): the ostinato is already moving; the piano motif; a timpani on "German", a boom under "students"
+ostinato(0.0, w(16), 0.8); bassline(0.0, w(16), 0.8); motif(0.0, w(16), 0.9)
+put('perc', w(5), timp(n('D2')), 0.8); put('low', w(15), boom(2.4), 0.8)
+# 2. Ridicule (w16 - w27): pulled back: muted ostinato every 8th, a lone piano line, a questioning chord on "BALLOONS"
+ostinato(w(16), w(27), 0.45, bright=0.3, every=2)
+for k, s in enumerate(('A4', 'G4', 'F4')): put('piano', w(16) + 0.3 + k * 0.6, piano(n(s), 2.0), 0.7, 0.15)
+put('pad', w(26), strings([n('Bb3'), n('E4'), n('G4')], 1.4, 0.2, 0.7), 1.0)
+# 3. Setup (w27 - w50): the strings enter, a distant field snare, the motif under
+pads(w(27), w(50), 0.9); bassline(w(27), w(50), 0.9); ostinato(w(27), w(50), 0.7); fsnare(w(36), w(50), 0.8)
+motif(w(40), w(50), 0.6)
+# 4. Tools (w50 - w80): drive with a hit per tool: timpani on "rubber", a braam on "speakers", Morse on "radio"
+ostinato(w(50), w(80), 0.85, bright=1.0); bassline(w(50), w(80), 1.0); pads(w(50), w(80), 0.7); fsnare(w(50), w(80), 0.7)
+put('perc', w(53), timp(n('D2')), 1.0); put('low', w(64), braam([n('D2'), n('A2'), n('D3')], 1.6), 0.9); morse(w(73), '-.-. .-. .- --.', 1.0)
+# 5. Spies (w80 - w97): intimate: piano motif and soft strings, telegraph ticks
+pads(w(80), w(97), 0.6, cut=1100); motif(w(80), w(97), 0.9)
+for k in range(int((w(97) - w(80)) / BT)): put('fx', w(80) + k * BT, tick(0.5), 1.0, 0.3)
+# 6. Close call (w97 - w124): suspense: a drone and ticking, a riser to a hit on "tank"; silence on the shrug; one piano note on the quote
+put('low', w(97), drone(n('D2'), w(112) - w(97) + 0.5), 1.0)
+for k in range(int((w(112) - w(97)) / E8)): put('fx', w(97) + k * E8, tick(0.6 + 0.4 * k / 20), 1.0, 0.3)
+put('fx', w(106), riser(w(112) - w(106)), 1.0); put('low', w(112), boom(2.2), 1.0); put('perc', w(112), timp(n('D2')), 1.0)
+put('piano', w(120) + 0.1, piano(n('A5'), 2.0), 0.6, 0.2); put('piano', w(123), piano(n('D5'), 2.2), 0.5, 0.2)
+# 7. Work (w124 - w151): nights of work: the full drive, the field snare, the horn theme
+ostinato(w(124), w(151), 0.95, bright=1.0); bassline(w(124), w(151), 1.0); pads(w(124), w(151), 0.8); fsnare(w(124), w(151), 0.9)
+t = w(128)
+for s, b in TH:
+    if t < w(151) - 0.2: put('horn', t, horn(n(s), b * BT * 0.98), 1.0, -0.1)
+    t += b * BT
+put('perc', w(141), timp(n('A1')), 0.8)
+# 8. Turn (w151 - w162): the floor drops: a low drone, a timpani roll, a braam on "Rhine"
+put('low', w(151), drone(n('D2'), w(162) - w(151) + 0.3), 1.0); troll(w(154), w(161) - w(154), n('D2'), 0.1, 0.8)
+put('low', w(161), braam([n('D1'), n('A1'), n('D2'), n('F2')], 2.4), 1.1); put('low', w(161), boom(2.4), 0.8)
+# 9. Reveal (w162 - w184): the battle: driving G-minor ostinato, booms on the roar and the artillery, a huge hit on "aimed"
+GM = [('G1', ['G3', 'Bb3', 'D4']), ('Eb2', ['G3', 'Bb3', 'Eb4']), ('Bb1', ['F3', 'Bb3', 'D4']), ('F1', ['F3', 'A3', 'C4'])]
+ostinato(w(162), w(184), 1.0, prog=GM, bright=1.2); bassline(w(162), w(184), 1.0, prog=GM); pads(w(162), w(184), 0.9, prog=GM, cut=2000); fsnare(w(162), w(184), 1.0)
+for i in (171, 173): put('low', w(i), boom(1.8), 1.0); put('perc', w(i), timp(n('G1')), 0.9)
+put('low', w(180), braam([n('G1'), n('D2'), n('G2'), n('Bb2')], 2.0), 1.2); put('low', w(180), boom(2.4), 1.1)
+# the crossing (w184 - w197): hushed: the piano motif over soft strings, swelling into F major
+pads(w(184), w(197), 0.7, prog=[('Bb1', ['D3', 'F3', 'Bb3']), ('F1', ['C3', 'F3', 'A3'])], cut=1200); motif(w(184), w(197), 0.8)
+put('fx', w(192), riser(w(197) - w(192), 0.6), 1.0)
+# 10. Payoff (w197 - w209): the horn theme, proud and warm, over F - C - Dm - Bb with timpani
+PAY = [('F1', ['C3', 'F3', 'A3']), ('C2', ['C3', 'E3', 'G3']), ('D2', ['D3', 'F3', 'A3']), ('Bb1', ['D3', 'F3', 'Bb3'])]
 seg = (w(209) - w(197)) / 4
-for k, c in enumerate(CH): put('brass', w(197) + k * seg, brass(c, seg * 1.05, 1.5), 1.0); put('tuba', w(197) + k * seg, tuba(c[0] - 24, seg * 0.9), 0.8)
-roll(w(197), 1.2, 0.1, 0.5); put('drum', w(206), crash(2.4), 0.8); put('drum', w(206), bass(), 0.9)
-# 11. Closer (w209 - end): the tune once more on a lone fife, slow, soft snare taps; a balloon lets go after the last word
-melody(w(209), w(228), g=0.7, step=BT)
-for k in range(int((w(228) - w(209)) / (BT * 2))): put('drum', w(209) + k * BT * 2, snare(0.1) * 0.5, 0.6)
-put('fx', W[-1]['e'] + 0.15, raspberry(1.0), 1.0)
+for k, (r, ch) in enumerate(PAY):
+    put('pad', w(197) + k * seg, strings([n(s) + 12 for s in ch], seg + 0.6, 0.3, 0.6, 1.3, 2200), 1.0)
+    put('low', w(197) + k * seg, strings([n(r)], seg + 0.2, 0.1, 0.3, 1.6, 600), 1.0)
+    put('perc', w(197) + k * seg, timp(n(r) + 12), 0.7)
+for k, (s, b) in enumerate([('C5', 1.5), ('F5', 1.5), ('E5', 1.5), ('D5', 2.0), ('F5', 1.5)]):
+    put('horn', w(197) + sum(x[1] for x in [('C5', 1.5), ('F5', 1.5), ('E5', 1.5), ('D5', 2.0), ('F5', 1.5)][:k]) * BT, horn(n(s), b * BT), 1.1, -0.1)
+ostinato(w(197), w(209), 0.7, prog=PAY)
+# 11. Closer (w209 - end): the motif alone on the piano, slow; a last low D that rings out
+motif(w(209), w(228) - 0.3, 0.85, step=BT)
+put('pad', w(209), strings([n('D4'), n('A4')], w(228) - w(209) + 0.5, 1.5, 1.2, 0.8, 1000), 1.0)
+put('piano', W[-1]['e'] + 0.1, piano(n('D3'), 2.5) + piano(n('A3'), 2.5) + piano(n('D4'), 2.5), 0.6); put('low', W[-1]['e'] + 0.1, boom(2.0), 0.5)
 
 # ---------------------------------------------------------------- mix
-GAIN = {'drum': 0.55, 'tuba': 1.3, 'fife': 1.7, 'brass': 3.0, 'piano': 2.4, 'acc': 3.8, 'fx': 1.6}
+GAIN = {'ost': 2.2, 'pad': 3.2, 'piano': 1.4, 'horn': 5.0, 'perc': 0.8, 'low': 0.45, 'fx': 1.8}
 dry = sum(BUS[k] * GAIN[k] for k in BUS); send = sum(BUS[k] * GAIN[k] * SEND[k] for k in BUS)
-L = int(1.2 * SR); ti = np.arange(L) / SR
-ir = np.stack([lp(rng.standard_normal(L), 6000) * np.exp(-ti * 4.5) for _ in range(2)], 1)
-ir[: int(0.012 * SR)] = 0; ir /= np.sqrt((ir ** 2).sum(0))
+L = int(2.2 * SR); ti = np.arange(L) / SR
+ir = np.stack([lp(rng.standard_normal(L), 5500) * np.exp(-ti * 2.6) for _ in range(2)], 1)
+ir[: int(0.02 * SR)] = 0; ir /= np.sqrt((ir ** 2).sum(0))
 wet = np.stack([fftconvolve(send[:, c], ir[:, c])[:N] for c in range(2)], 1)
-mix = np.tanh((dry + wet * 0.6)[: int(DUR * SR)] * 1.2) / 1.2
-mix = hp(mix.T, 30).T
+mix = np.tanh((dry + wet * 0.7)[: int(DUR * SR)] * 1.2) / 1.2
+mix = hp(mix.T, 28).T
 tail = int(0.3 * SR); mix[-tail:] *= np.linspace(1, 0, tail)[:, None]
 peak = np.abs(mix).max(); mix *= 0.7 / peak
 os.makedirs(os.path.join(ROOT, 'audio/score_v1_stems'), exist_ok=True)
