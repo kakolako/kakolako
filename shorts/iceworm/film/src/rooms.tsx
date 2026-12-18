@@ -13,10 +13,10 @@ import { liveTex } from './draw';
 import { hutM, boardsM, paintM, steelM, blackM, woodM, cableM, glassM, Box, Cyl, Glow, Flakes } from './icekit';
 
 // ================================================================ the bunk room
-const LAMP_B: V3 = [BK.x0 + 0.42, UPPER_Y + 0.55, -1.02];
+const LAMP_B: V3 = [BK.x0 + 0.5, BK.h - 0.32, -1.88];
 export const bunkFx = (_t: number): Fx[] => [
-  { pos: [LAMP_B[0] + 0.05, LAMP_B[1] - 0.08, LAMP_B[2] - 0.12], col: '#FFB860', i: 1.8, rim: 3, shadow: true, cardCol: '#FFE0B8' },
-  { pos: [BK.x1 - 0.4, 2.0, 1.6], col: '#7A80F0', i: 0.8, rim: 1 },
+  { pos: [LAMP_B[0] + 0.05, LAMP_B[1] - 0.1, LAMP_B[2] + 0.12], col: '#FFB860', i: 1.3, rim: 3, shadow: true, cardCol: '#FFE0B8' },
+  { pos: [BK.x1 - 0.4, 2.0, 1.6], col: '#7A80F0', i: 0.3, rim: 1 },
 ];
 // how far the ceiling has come down over the bunk (S12): a little at first, more on "lower"
 const sagAt = (t: number) => (shotNo(t) === 12 ? 0.12 + 0.2 * clamp((t - cutOf(12)) / (T.lower + 0.3 - cutOf(12))) : 0.12);
@@ -66,10 +66,10 @@ export const Bunk: React.FC<{ t: number; cam: V3; actors?: Actor[] }> = ({ t, ca
       <Bed x0={BK.x0 + 0.2} x1={BK.x0 + 2.2} z0={-1.1} z1={-1.95} />
       {/* the clip-on lamp on the top bunk's post */}
       <group position={LAMP_B}>
-        <Cyl p={[0, 0, 0]} r0={0.07} r1={0.03} h={0.14} rot={[0.5, 0, -0.3]} m={tm('bunkLamp', null, { color: '#3A4A3A', rough: 0.4, metal: 0.6, side: THREE.DoubleSide })} />
+        <Cyl p={[0, 0, 0]} r0={0.07} r1={0.03} h={0.14} rot={[-0.6, 0, 0.2]} m={tm('bunkLamp', null, { color: '#3A4A3A', rough: 0.4, metal: 0.6, side: THREE.DoubleSide })} />
         <mesh position={[0.03, -0.06, -0.04]}><sphereGeometry args={[0.035, 12, 8]} /><meshStandardMaterial color="#FFE0A0" emissive="#FFB050" emissiveIntensity={8} toneMapped={false} /></mesh>
-        <Glow p={[0.03, -0.06, -0.04]} s={0.7} col="#FFB060" o={0.55} cam={[cam[0] - LAMP_B[0], cam[1] - LAMP_B[1], cam[2] - LAMP_B[2]]} />
-        <mesh material={cableM()} position={[0, -0.5, 0.05]}><cylinderGeometry args={[0.006, 0.006, 1.0, 4]} /></mesh>
+        <Glow p={[0.03, -0.06, 0.04]} s={0.4} col="#FFB060" o={0.45} cam={[cam[0] - LAMP_B[0], cam[1] - LAMP_B[1], cam[2] - LAMP_B[2]]} />
+        <mesh material={cableM()} position={[0.25, 0.1, -0.02]} rotation={[0, 0, 1.3]}><cylinderGeometry args={[0.006, 0.006, 0.5, 4]} /></mesh>
       </group>
       {/* a footlocker, boots under the bunk, a shelf with a mess tin and a radio, a photo from home tucked in the frame */}
       <Box p={[BK.x0 + 1.2, 0.2, -0.6]} s={[0.8, 0.4, 0.45]} m={paintM('#4A5A3A', 1, 1, 0.2)} />
@@ -128,7 +128,8 @@ const Folder: React.FC<{ p: V3; open: number; k: number; stamp: number; r?: numb
     <mesh position={[0, 0.0095, 0]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[0.22, 0.29]} /><meshStandardMaterial map={mapTex(k)} roughness={0.8} /></mesh>
     {/* the cover hinges on its left edge and opens to the left */}
     <group position={[-0.12, 0.012, 0]} rotation={[0, 0, open * Math.PI * 0.98]}>
-      <mesh position={[0.12, 0, 0]} rotation={[-Math.PI / 2, 0, 0]} castShadow><planeGeometry args={[0.24, 0.31]} /><meshStandardMaterial map={folderTex(stamp)} roughness={0.85} side={THREE.DoubleSide} /></mesh>
+      <mesh position={[0.12, 0.001, 0]} rotation={[-Math.PI / 2, 0, 0]} castShadow><planeGeometry args={[0.24, 0.31]} /><meshStandardMaterial map={folderTex(stamp)} roughness={0.85} /></mesh>
+      <mesh position={[0.12, -0.001, 0]} rotation={[Math.PI / 2, 0, 0]}><planeGeometry args={[0.24, 0.31]} /><meshStandardMaterial color="#D2B070" roughness={0.85} /></mesh>
     </group>
   </group>
 );
@@ -146,7 +147,7 @@ export const Office: React.FC<{ t: number; cam: V3 }> = ({ t, cam }) => {
   const lift = old ? clamp((t - T.stays + 0.1) / 0.35) : 0, slam = old ? clamp((t - T.secret2 - 0.05) / 0.18) : 0;
   const drawerZ = old ? 0.42 * (1 - slam) : 0;
   const year = old ? Math.round(1967 + 30 * clamp((t - T.thirty + 0.05) / 0.9) ** 1.6) : 1960;
-  const fp: V3 = old ? [DESK[0] + lift * 1.15, DESK_TOP + 0.01 + lift * (1 - lift) * 1.2 + lift * 0.3, DESK[2] + 0.05 - lift * 0.55] : [DESK[0], DESK_TOP + 0.002, DESK[2] + 0.06];
+  const fp: V3 = old ? [DESK[0] + lift * 1.15, DESK_TOP + 0.01 + lift * (1 - lift) * 1.2 + lift * 0.3, DESK[2] + 0.05 - lift * 0.55] : [DESK[0] + 0.12, DESK_TOP + 0.002, DESK[2] + 0.06];
   const steel = paintM('#6A7268', 1, 1, 0.45), wall = hutM('#9AA088', 2, 1);
   return (
     <group>

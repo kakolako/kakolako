@@ -18,8 +18,8 @@ const CARS = [-12, -28, -44, -60, -76, -92];   // car centres (z)
 const CAR_L = 14.5, DECK = 1.05;
 
 // how far the rails have been pushed out of line (S14): grows with the shot, strongest deeper in
-const bendAt = (t: number) => (shotNo(t) === 14 ? 0.05 + 0.3 * clamp((t - cutOf(14)) / (T.bend + 0.6 - cutOf(14))) : 0);
-const railDx = (z: number, b: number) => b * Math.sin(z * 0.21 + 0.6) * clamp((2 - z) / 10) + b * 0.4 * Math.sin(z * 0.53) * clamp((-4 - z) / 10);
+const bendAt = (t: number) => (shotNo(t) === 14 ? 0.1 + 0.75 * clamp((t - cutOf(14)) / (T.bend + 0.6 - cutOf(14))) : 0);
+const railDx = (z: number, b: number) => b * Math.sin(z * 0.21 + 0.6) * clamp((3 - z) / 5) + b * 0.4 * Math.sin(z * 0.53) * clamp((-4 - z) / 10);
 const railDy = (z: number, b: number) => b * 0.25 * Math.max(0, Math.sin(z * 0.33 + 1.2)) * clamp((-2 - z) / 8);
 
 export const railFx = (t: number): Fx[] => {
@@ -34,7 +34,7 @@ export const railFx = (t: number): Fx[] => {
 const sleeperM = () => woodM('#4A3A2A');
 const Track: React.FC<{ b: number }> = ({ b }) => {
   const N = 110, z0 = RL.z0 - 0.5, dz = 0.62;
-  const railM = tm('railSteel', null, { color: '#6A5A50', rough: 0.4, metal: 0.8 });
+  const railM = tm('railSteel3', null, { color: '#D8D0C8', rough: 0.3, metal: 0.25 });
   return (
     <group>
       {[-1, 1].map((k) => Array.from({ length: 90 }, (_, i) => { const za = z0 - i, zb = za - 1, xa = CX + k * RAIL_G / 2 + railDx(za, b), xb = CX + k * RAIL_G / 2 + railDx(zb, b), ya = 0.2 + railDy(za, b), yb = 0.2 + railDy(zb, b);

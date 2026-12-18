@@ -19,7 +19,7 @@ import { snowM, iceM, corrM, hutM, boardsM, steelM, woodM, cableM, Box, Cyl, Glo
 const squeezeAt = (t: number) => (shotNo(t) === 22 ? 0.12 + 0.83 * smooth(clamp((t - T.weight) / (T.shut + 0.5 - T.weight))) : 0.1);
 // the tunnel's outline at squeeze k, counter-clockwise from the floor's left end (local x, y; floor at SEC.floor)
 const profile = (k: number): [number, number][] => {
-  const yf = SEC.floor + 0.6 * k, hw = (SEC.w / 2) * (1 - 0.52 * k), yw = yf + SEC.wallH * (1 - 0.62 * k), rv = SEC.r * (1 - 0.66 * k), bow = 0.45 * k;
+  const yf = SEC.floor + 0.6 * k, hw = (SEC.w / 2) * (1 - 0.52 * k), yw = yf + SEC.wallH * (1 - 0.62 * k), rv = SEC.r * (1 - 0.66 * k), bow = 0.12 * k;
   const pts: [number, number][] = [[-hw, yf], [hw, yf]];
   for (let i = 1; i <= 6; i++) { const u = i / 6; pts.push([hw - bow * Math.sin(u * Math.PI), yf + (yw - yf) * u]); }
   for (let i = 1; i < 24; i++) { const a = (i / 24) * Math.PI; pts.push([Math.cos(a) * hw, yw + Math.sin(a) * rv * (1 - 0.15 * k * Math.sin(a * 2) ** 2)]); }
@@ -29,19 +29,20 @@ const profile = (k: number): [number, number][] => {
 // the strata: layers of firn and blue ice, each sagging toward the tunnel by k
 const strataTex = (q: number) => liveTex('strata' + q, 1024, 512, (g) => {
   const k = q / 12, W = 1024, H = 512, sx = W / 120, sy = H / 60;   // canvas px per metre; x -60..60, y 0..-60
-  const grad = g.createLinearGradient(0, 0, 0, H); grad.addColorStop(0, '#F4F6FC'); grad.addColorStop(0.18, '#DCE6F4'); grad.addColorStop(0.55, '#9CC4EC'); grad.addColorStop(1, '#3A78C8');
+  const grad = g.createLinearGradient(0, 0, 0, H); grad.addColorStop(0, '#F2F4FA'); grad.addColorStop(0.06, '#D6E2F2'); grad.addColorStop(0.3, '#8EB4E2'); grad.addColorStop(0.65, '#4A82CC'); grad.addColorStop(1, '#1E4A9A');
   g.fillStyle = grad; g.fillRect(0, 0, W, H);
-  const sag = (x: number, d: number) => -k * 2.6 * Math.exp(-(x * x) / 30) * Math.exp(-Math.abs(d + 7) / 9);   // metres, toward the hole
-  for (let i = 0; i < 46; i++) {
-    const d = -0.6 - i * 1.25 - 0.3 * Math.sin(i * 2.3), th = 0.12 + 0.35 * rnd(i * 5);
+  // the layers sag toward the hole, more the closer they are to it
+  const sag = (x: number, d: number) => k * 2.4 * Math.exp(-(x * x) / (26 + 30 * k)) * Math.exp(-Math.abs(d + 7) / 7) * (d > -7 ? -1 : 0.5);
+  for (let i = 0; i < 40; i++) {
+    const d = -0.8 - i * 1.45 - 0.35 * Math.sin(i * 2.3), th = 0.18 + 0.5 * rnd(i * 5), dark = i % 3 === 1;
     g.beginPath();
-    for (let px = 0; px <= W; px += 8) { const x = px / sx - 60, y = d + sag(x, d) * (d > SEC.floor ? -1 : 1) * 0 + (d > SEC.floor + 2 ? sag(x, d) : -sag(x, d) * 0.4) + 0.15 * Math.sin(x * 0.3 + i); g.lineTo(px, -y * sy); }
-    g.strokeStyle = i % 3 === 0 ? `rgba(30,60,110,${0.18 + 0.2 * rnd(i)})` : `rgba(255,255,255,${0.3 + 0.3 * rnd(i + 9)})`; g.lineWidth = th * sy; g.stroke();
+    for (let px = 0; px <= W; px += 6) { const x = px / sx - 60, y = d + sag(x, d) + 0.18 * Math.sin(x * 0.27 + i); g.lineTo(px, -y * sy); }
+    g.strokeStyle = dark ? `rgba(20,44,100,${0.35 + 0.25 * rnd(i)})` : `rgba(240,248,255,${0.45 + 0.3 * rnd(i + 9)})`; g.lineWidth = th * sy; g.stroke();
+    if (i % 4 === 0) { g.strokeStyle = 'rgba(70,60,70,0.35)'; g.lineWidth = 0.08 * sy; g.stroke(); }   // a dust layer: a dark summer
   }
-  // dust layers (darker summers) and air bubbles
   for (let i = 0; i < 900; i++) { const x = rnd(i * 3 + 1) * W, y = rnd(i * 3 + 2) * H; g.fillStyle = `rgba(255,255,255,${0.2 + 0.4 * rnd(i)})`; g.beginPath(); g.arc(x, y, 0.6 + 1.6 * rnd(i * 7), 0, 7); g.fill(); }
-  // the squeeze shows as pressure ridges and cracks round the hole
-  if (k > 0.2) { g.strokeStyle = `rgba(20,40,90,${0.5 * k})`; g.lineWidth = 2; for (let i = 0; i < 18; i++) { const a = (i / 18) * Math.PI * 2, r0 = 5 + 1.5 * rnd(i), r1 = r0 + 3 + 5 * rnd(i + 3); g.beginPath(); g.moveTo((60 + Math.cos(a) * r0) * sx, (7 - Math.sin(a) * r0 * 0.8) * sy); g.lineTo((60 + Math.cos(a + 0.1) * r1) * sx, (7 - Math.sin(a + 0.1) * r1 * 0.8) * sy); g.stroke(); } }
+  // the squeeze: white fracture lines radiating from the hole's edge
+  if (k > 0.15) { g.strokeStyle = `rgba(250,252,255,${0.8 * k})`; g.lineWidth = 1.6; for (let i = 0; i < 22; i++) { const a = (i / 22) * Math.PI * 2 + rnd(i) * 0.2, r0 = 4.2 + 0.6 * rnd(i); let x = Math.cos(a) * r0, y = -6 + Math.sin(a) * r0 * 0.9; g.beginPath(); g.moveTo((60 + x) * sx, -y * sy); for (let j = 0; j < 5; j++) { x += Math.cos(a + (rnd(i * 7 + j) - 0.5)) * (0.5 + 0.8 * k); y += Math.sin(a + (rnd(i * 5 + j) - 0.5)) * (0.5 + 0.8 * k); g.lineTo((60 + x) * sx, -y * sy); } g.stroke(); } }
 });
 const Face: React.FC<{ k: number }> = ({ k }) => {
   const q = Math.round(k * 12);
@@ -50,11 +51,11 @@ const Face: React.FC<{ k: number }> = ({ k }) => {
     sh.holes.push(new THREE.Path(profile(q / 12).map(([x, y]) => new THREE.Vector2(x, y))));
     const g = new THREE.ShapeGeometry(sh, 24);
     const uv = g.attributes.uv as THREE.BufferAttribute, p = g.attributes.position as THREE.BufferAttribute;
-    for (let i = 0; i < uv.count; i++) uv.setXY(i, (p.getX(i) + 60) / 120, (p.getY(i) + 60) / 60);
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, (p.getX(i) + 60) / 120, -p.getY(i) / 60);
     return g;
   }, [q]);
   const tex = strataTex(q);
-  return <mesh geometry={geo} receiveShadow><meshStandardMaterial map={tex} bumpMap={tex} bumpScale={1.2} roughness={0.35} emissive="#2A5AA8" emissiveIntensity={0.18} /></mesh>;
+  return <mesh geometry={geo} receiveShadow><meshStandardMaterial map={tex} bumpMap={tex} bumpScale={1.2} roughness={0.35} emissive="#1E4AA8" emissiveIntensity={0.3} /></mesh>;
 };
 // the tunnel inside: the profile lofted 40 m back, corrugated steel, a plank floor, huts and bulbs, squeezing with k
 const Tunnel: React.FC<{ k: number; cam: V3 }> = ({ k, cam }) => {
@@ -89,7 +90,7 @@ const Tunnel: React.FC<{ k: number; cam: V3 }> = ({ k, cam }) => {
 export const cutFx = (t: number): Fx[] => {
   const k = squeezeAt(t);
   return [
-    { dir: [0.45, 0.62, 0.65], at: [CUT[0], -8, 0], box: 34, col: '#E8F0FF', i: 2.0, rim: 0, shadow: true },
+    { dir: [0.45, 0.62, 0.65], at: [CUT[0], -8, 0], box: 34, col: '#E8F0FF', i: 1.25, rim: 0, shadow: true },
     { pos: [CUT[0] + 0.8, SEC.floor + 2.6, -1.5], col: '#FFB860', i: 14 * (1 - 0.6 * k), rim: 2 },
     { pos: [CUT[0], -30, 8], col: '#3A80FF', i: 40 },
   ];

@@ -110,7 +110,7 @@ export const HUTS: [number, number, string][] = [
 ];
 export const doorZ = (name: string) => { const h = HUTS.find((x) => x[2] === name)!; return (h[0] + h[1]) / 2; };
 export const SHAFT = { x: 102.0, z: 6.4, w: 2.2, top: 16 };  // the access shaft at the north end, a ladder on its far wall
-export const CRACK: V3 = [ST.x1, 2.9, -3.6];                   // S2
+export const CRACK: V3 = [ST.x1, 2.15, -3.2];                   // S2
 export const BULGE_S: V3 = [ST.x1, 1.7, -40.4];                // S16 behind the sergeant
 export const TRIM: V3 = [ST.x1, 1.25, -30.2];                  // S15 the soldier cuts the wall back
 // the bunk room (a hut interior): 3.6 x 4, the ceiling bowing down over the upper bunk
@@ -205,9 +205,9 @@ const K = (): Key[] => {
     { t: T.humming, p: O(rx, [0.8, 1.65, 0.6]), l: O(rx, [3.0, 1.4, -3.6]), f: 52, ap: 11, fd: 4.6 },
     { t: end(6), p: O(rx, [1.15, 1.6, -0.25]), l: O(rx, [3.05, 1.38, -3.65]), f: 50, ap: 12, fd: 3.8 },
     // S7 "They call it a science station.": the camp's sign over the HQ door, tilting down to the engineer and his ice core
-    { t: c(7), p: O(st, [3.0, 2.0, 2.2]), l: O(st, [0.1, 2.75, 1.6]), f: 52, cut: true, ap: 10, fd: 3.0 },
-    { t: T.science, p: O(st, [2.95, 1.85, 1.95]), l: O(st, [0.3, 2.2, 1.5]), f: 52, ap: 10, fd: 2.8 },
-    { t: end(7), p: O(st, [2.7, 1.5, 1.7]), l: O(st, [0.7, 1.25, 1.2]), f: 50, ap: 12, fd: 2.05 },
+    { t: c(7), p: O(st, [3.0, 2.0, 2.2]), l: O(st, [0.1, 2.75, 2.4]), f: 52, cut: true, ap: 10, fd: 3.0 },
+    { t: T.science, p: O(st, [2.95, 1.85, 1.95]), l: O(st, [0.3, 2.2, 1.45]), f: 52, ap: 10, fd: 2.8 },
+    { t: end(7), p: O(st, [3.3, 1.5, 1.6]), l: O(st, [0.6, 1.3, 1.2]), f: 50, ap: 12, fd: 2.7 },
     // S8 "The real plan is secret: four thousand kilometres of tunnels,": over the desk, the folder opens, the grid lights up
     { t: c(8), p: O(of, [0.0, 1.85, 0.05]), l: O(of, [0.0, 0.76, -0.88]), f: 50, cut: true, ap: 12, fd: 1.4 },
     { t: T.four, p: O(of, [0.0, 1.62, -0.28]), l: O(of, [0.0, 0.76, -0.9]), f: 50, ap: 13, fd: 1.05 },
@@ -219,19 +219,19 @@ const K = (): Key[] => {
     { t: c(10), p: O(st, [1.55, 1.6, -11.2]), l: O(st, [3.4, 1.45, -14.3]), f: 52, cut: true, ap: 11, fd: 3.5 },
     { t: end(10), p: O(st, [1.85, 1.58, -12.0]), l: O(st, [3.4, 1.45, -14.3]), f: 50, ap: 12, fd: 2.75 },
     // S11 "Cold, solid, invisible from the sky.": from the snow, a crane up into the moonlit sky: nothing to see
-    { t: c(11), p: [3.0, 0.9, 6.0], l: [0, 1.4, -24], f: 58, cut: true, ap: 6, fd: 18 },
-    { t: T.invisible, p: [6, 8, 16], l: [0, 0, -22], f: 54, ap: 5, fd: 40 },
-    { t: end(11), p: [9, 22, 30], l: [0, 0, -20], f: 52, ap: 5, fd: 60 },
+    { t: c(11), p: [-1.5, 0.9, 6.0], l: [0, 1.4, -24], f: 58, cut: true, ap: 6, fd: 18 },
+    { t: T.invisible, p: [-4, 8, 16], l: [0, 0, -22], f: 54, ap: 5, fd: 40 },
+    { t: end(11), p: [-6, 22, 30], l: [0, 0, -20], f: 52, ap: 5, fd: 60 },
     // S12 "But something's wrong. The ceiling over your bunk is a little lower.": beside the upper bunk, the ceiling creeping down
-    { t: c(12), p: O(bk, [0.35, 1.72, 1.2]), l: O(bk, [-0.55, 1.78, -1.55]), f: 54, cut: true, ap: 12, fd: 3.0 },
-    { t: T.ceiling, p: O(bk, [0.25, 1.78, 0.6]), l: O(bk, [-0.6, 1.82, -1.55]), f: 52, ap: 13, fd: 2.4 },
-    { t: end(12), p: O(bk, [0.15, 1.8, 0.1]), l: O(bk, [-0.65, 1.86, -1.55]), f: 50, ap: 14, fd: 1.85 },
+    { t: c(12), p: O(bk, [0.45, 1.85, 1.6]), l: O(bk, [-0.6, 1.75, -1.55]), f: 70, cut: true, ap: 12, fd: 3.0 },
+    { t: T.ceiling, p: O(bk, [0.35, 1.85, 1.45]), l: O(bk, [-0.6, 1.8, -1.55]), f: 66, ap: 13, fd: 2.4 },
+    { t: end(12), p: O(bk, [0.25, 1.85, 1.3]), l: O(bk, [-0.65, 1.86, -1.55]), f: 62, ap: 14, fd: 3.0 },
     // S13 "The doorways are a little narrower.": square on the warped MESS door, the soldier squeezing out of it
     { t: c(13), p: O(st, [2.95, 1.5, dz.mess + 0.6]), l: O(st, [0.15, 1.35, dz.mess]), f: 52, cut: true, ap: 11, fd: 2.75 },
     { t: end(13), p: O(st, [2.6, 1.45, dz.mess + 0.45]), l: O(st, [0.15, 1.3, dz.mess]), f: 50, ap: 12, fd: 2.4 },
     // S14 "And the rails for the missile train start to bend.": down low on the sleepers, the rails snaking, a car tilting
-    { t: c(14), p: O(rl, [0.45, 0.42, 3.0]), l: O(rl, [0.2, 0.35, -14]), f: 52, cut: true, ap: 8, fd: 9 },
-    { t: end(14), p: O(rl, [0.4, 0.45, 1.6]), l: O(rl, [0.25, 0.4, -14]), f: 50, ap: 8, fd: 8 },
+    { t: c(14), p: O(rl, [0.0, 1.45, 3.0]), l: O(rl, [0.1, 0.2, -12]), f: 52, cut: true, ap: 8, fd: 9 },
+    { t: end(14), p: O(rl, [0.0, 1.3, 1.6]), l: O(rl, [0.15, 0.2, -12]), f: 50, ap: 8, fd: 8 },
     // S15 "So you cut the walls back, and a few weeks later, you cut them again.": along the wall, the soldier and his ice saw
     { t: c(15), p: O(st, [1.8, 1.55, -26.0]), l: O(st, [3.3, 1.2, -30.6]), f: 54, cut: true, ap: 11, fd: 4.2 },
     { t: T.weeks, p: O(st, [1.95, 1.55, -26.5]), l: O(st, [3.35, 1.2, -30.6]), f: 52, ap: 11, fd: 3.7 },

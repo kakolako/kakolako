@@ -203,23 +203,35 @@ const RadarFan: React.FC<{ p: V3; t: number }> = ({ p, t }) => {
 };
 
 // ---------------------------------------------------------------- the ice river (S21): flow bands and crevasses streaming to the coast
-const flowTex = () => ct('flowbands', 512, 2048, (g, r) => {
+const flowTex = () => ct('flowbands2', 512, 2048, (g, r) => {
   g.clearRect(0, 0, 512, 2048);
-  for (let i = 0; i < 70; i++) { const x = r() * 512, w = 1 + r() * 5; g.fillStyle = `rgba(${r() < 0.6 ? '60,80,150' : '255,255,255'},${0.12 + r() * 0.22})`; g.beginPath(); g.moveTo(x, 0); for (let y = 0; y <= 2048; y += 64) g.lineTo(x + 18 * Math.sin(y * 0.003 + i) + w, y); for (let y = 2048; y >= 0; y -= 64) g.lineTo(x + 18 * Math.sin(y * 0.003 + i), y); g.fill(); }
-  for (let i = 0; i < 26; i++) { const y = r() * 2048, x0 = r() < 0.5 ? r() * 90 : 420 + r() * 90; for (let k = 0; k < 9; k++) { g.strokeStyle = 'rgba(30,50,120,0.5)'; g.lineWidth = 2 + r() * 2; g.beginPath(); g.moveTo(x0 + k * 6, y + k * 10); g.quadraticCurveTo(x0 + 30, y + k * 10 - 20, x0 + 60 + r() * 30, y + k * 10 + 5); g.stroke(); } }
+  const X = (x0: number, y: number, i: number) => x0 + 26 * Math.sin(y * 0.0031 + i * 0.7) + 10 * Math.sin(y * 0.011 + i);
+  // fine flow foliation: long pale and blue streaks
+  for (let i = 0; i < 90; i++) { const x0 = r() * 512, w = 1 + r() * 3; g.strokeStyle = r() < 0.55 ? `rgba(70,100,180,${0.25 + r() * 0.25})` : `rgba(255,255,255,${0.35 + r() * 0.3})`; g.lineWidth = w; g.beginPath(); for (let y = 0; y <= 2048; y += 32) g.lineTo(X(x0, y, i), y); g.stroke(); }
+  // medial moraines: dark rock-dust stripes the ice carries down like silt in a river
+  [120, 205, 300, 392].forEach((x0, i) => { g.strokeStyle = `rgba(58,50,58,${0.7 - i * 0.06})`; g.lineWidth = 9 + (i % 2) * 7; g.lineCap = 'round'; g.beginPath(); for (let y = 0; y <= 2048; y += 32) g.lineTo(X(x0, y, i * 3), y); g.stroke(); g.strokeStyle = 'rgba(40,34,40,0.4)'; g.lineWidth = 3; g.stroke(); });
+  // crevasse fields near the edges, where the ice is stretched
+  for (let i = 0; i < 46; i++) { const y = r() * 2048, side = r() < 0.5, x0 = side ? 10 + r() * 80 : 420 + r() * 80; for (let k = 0; k < 6; k++) { g.strokeStyle = `rgba(20,40,110,${0.55 + r() * 0.3})`; g.lineWidth = 2 + r() * 2.5; g.beginPath(); const yy = y + k * 11; g.moveTo(x0, yy); g.quadraticCurveTo(x0 + 22, yy + (side ? -14 : 14), x0 + 48 + r() * 24, yy + 3); g.stroke(); } }
 }, { repeat: [1, 1] });
 const FlowBands: React.FC<{ k: number; t: number }> = ({ k, t }) => {
-  const tx = useMemo(() => { const x = flowTex().clone(); x.wrapS = x.wrapT = THREE.RepeatWrapping; x.repeat.set(1, 2); x.needsUpdate = true; return x; }, []);
+  const tx = useMemo(() => { const x = flowTex().clone(); x.wrapS = x.wrapT = THREE.RepeatWrapping; x.repeat.set(1, 1.2); x.needsUpdate = true; return x; }, []);
   tx.offset.y = (t * (0.05 + k * 0.03)) % 1;
-  return <mesh position={[0, 0.3 + k * 0.05, -900]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={3}><planeGeometry args={[440, 1800]} /><meshBasicMaterial map={tx} transparent depthWrite={false} opacity={0.8} /></mesh>;
+  return <mesh position={[0, 1.5 + k * 0.1, -900]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={3}><planeGeometry args={[250, 1800]} /><meshBasicMaterial map={tx} transparent depthWrite={false} opacity={k ? 0.45 : 1} fog={false} /></mesh>;
+};
+// the valley walls: ranges of dark rock with snow on every ledge that faces up (a jagged displaced mesh, not cones)
+const ridgeGeo = (seed: number) => {
+  const g = new THREE.IcosahedronGeometry(1, 4), p = g.attributes.position as THREE.BufferAttribute, v = new THREE.Vector3();
+  for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const n = fbm2(v.x * 2.2 + seed, v.z * 2.2 + v.y * 1.7 - seed, 4), k = 0.7 + 0.75 * n + 0.18 * Math.abs(Math.sin(v.x * 9 + seed) * Math.cos(v.z * 7)); v.multiplyScalar(k); if (v.y < 0) v.y *= 0.3; p.setXYZ(i, v.x, v.y, v.z); }
+  g.computeVertexNormals();
+  const nr = g.attributes.normal as THREE.BufferAttribute, col = new Float32Array(p.count * 3);
+  for (let i = 0; i < p.count; i++) { const up = nr.getY(i), y = p.getY(i), snow = up > 0.55 - 0.25 * y ? 1 : 0; const c = snow ? [0.93, 0.94, 0.99] : [0.2 + 0.05 * fbm2(i * 0.1, 1), 0.18, 0.21]; col.set(c, i * 3); }
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3)); return g;
 };
 const Ridges: React.FC = () => {
-  const rock = tm('nunatak', null, { color: '#3A3440', rough: 0.9, bump: 1 });
-  const peaks = useMemo(() => Array.from({ length: 34 }, (_, i) => { const side = i % 2 ? 1 : -1, z = -140 - Math.floor(i / 2) * 90 - rnd(i) * 50; return [side * (230 + rnd(i * 3) * 120), z, 60 + rnd(i * 7) * 140, 70 + rnd(i * 5) * 90] as [number, number, number, number]; }), []);
-  return <group>{peaks.map(([x, z, h, r], i) => <group key={i} position={[x, -4, z]}>
-    <mesh material={rock} castShadow receiveShadow><coneGeometry args={[r, h, 7, 3]} /></mesh>
-    <mesh material={snowM(4)} position={[0, h * 0.28, 0]}><coneGeometry args={[r * 0.55, h * 0.45, 7, 1]} /></mesh>
-  </group>)}</group>;
+  const geos = useMemo(() => [0, 1, 2, 3].map((k) => ridgeGeo(k * 3.7)), []);
+  const rock = tm('nunatak2', null, { color: '#FFFFFF', rough: 0.85, vc: true, bump: 1 });
+  const peaks = useMemo(() => Array.from({ length: 40 }, (_, i) => { const side = i % 2 ? 1 : -1, z = -60 - Math.floor(i / 2) * 85 - rnd(i) * 40; return [side * (150 + rnd(i * 3) * 40), z, 30 + rnd(i * 7) * 40, 30 + rnd(i * 5) * 25] as [number, number, number, number]; }), []);
+  return <group>{peaks.map(([x, z, h, r], i) => <mesh key={i} geometry={geos[i % 4]} material={rock} position={[x, -6, z]} scale={[r, h, r * 1.7]} rotation={[0, rnd(i * 11) * 3, 0]} castShadow receiveShadow />)}</group>;
 };
 
 // ---------------------------------------------------------------- summer melt (S26): streams of blue meltwater into a crack
@@ -231,34 +243,33 @@ const waterTex = () => ct('meltwater', 256, 1024, (g, r) => {
   const gr = g.createLinearGradient(0, 0, 256, 0); gr.addColorStop(0, '#3A8AD8'); gr.addColorStop(0.5, '#1E5EC0'); gr.addColorStop(1, '#3A8AD8'); g.fillStyle = gr; g.fillRect(0, 0, 256, 1024);
   for (let i = 0; i < 260; i++) { g.strokeStyle = `rgba(220,240,255,${0.15 + r() * 0.4})`; g.lineWidth = 1 + r() * 2; const x = r() * 256, y = r() * 1024; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 8, y + 10, x + (r() - 0.5) * 10, y + 24 + r() * 30); g.stroke(); }
 }, { repeat: [1, 1] });
+// a jagged slot: a long lens with ragged edges (w = its widest)
+const crackGeo = (w: number) => { const sh = new THREE.Shape(); const n = 18; for (let i = 0; i <= n; i++) { const u = i / n, x = (u - 0.5) * 2.6 * (0.8 + w * 0.2), y = w / 2 * Math.sin(Math.PI * u) ** 0.7 * (0.75 + 0.5 * rnd(i * 3 + w * 10)); if (i) sh.lineTo(x, y); else sh.moveTo(x, y); } for (let i = n - 1; i > 0; i--) { const u = i / n, x = (u - 0.5) * 2.6 * (0.8 + w * 0.2), y = -w / 2 * Math.sin(Math.PI * u) ** 0.7 * (0.75 + 0.5 * rnd(i * 7 + w * 10)); sh.lineTo(x, y); } sh.closePath(); return new THREE.ShapeGeometry(sh); };
 const Melt: React.FC<{ t: number; cam: V3 }> = ({ t, cam }) => {
   const N = 90;
   const ribbon = (w: (u: number) => number, y: number) => {
     const pos: number[] = [], uv: number[] = [], idx: number[] = [];
     for (let i = 0; i <= N; i++) { const u = i / N, [x, z] = streamAt(u), [x2, z2] = streamAt(Math.min(1, u + 0.01)); const dx = x2 - x, dz = z2 - z, L = Math.hypot(dx, dz) || 1, nx = -dz / L, nz = dx / L, ww = w(u);
-      pos.push(x + nx * ww, y, z + nz * ww, x - nx * ww, y, z - nz * ww); uv.push(0, u * 14, 1, u * 14); }
+      pos.push(x + nx * ww, y + height(x + nx * ww, z + nz * ww), z + nz * ww, x - nx * ww, y + height(x - nx * ww, z - nz * ww), z - nz * ww); uv.push(0, u * 14, 1, u * 14); }
     for (let i = 0; i < N; i++) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); return g;
   };
-  const geoW = useMemo(() => ribbon((u) => 0.25 + 0.5 * u * (1 - u) * 2.2, 0.03), []);
-  const geoB = useMemo(() => ribbon((u) => 0.55 + 0.7 * u * (1 - u) * 2.2, 0.025), []);
-  const wt = useMemo(() => { const x = waterTex().clone(); x.wrapS = x.wrapT = THREE.RepeatWrapping; x.needsUpdate = true; return x; }, []);
-  wt.offset.y = -t * 0.9;
-  const slush = tm('slush', snowTex(), { color: '#B8D4F4', rough: 0.25, rep: [4, 12] });
-  return (
+  const geoW = useMemo(() => ribbon((u) => 0.25 + 0.5 * u * (1 - u) * 2.2, 0.075), []);
+  const geoB = useMemo(() => ribbon((u) => 0.55 + 0.7 * u * (1 - u) * 2.2, 0.06), []);
+    return (
     <group>
-      <mesh geometry={geoB} material={slush} receiveShadow />
-      <mesh geometry={geoW} renderOrder={2}><meshStandardMaterial map={wt} roughness={0.05} metalness={0.1} emissive="#1E5ABE" emissiveIntensity={0.25} transparent opacity={0.92} envMapIntensity={2} /></mesh>
-      {/* the crack the water pours into: a dark-blue slot in the snow, its lips glazed */}
-      <mesh position={[0.15, 0.02, 0.35]} rotation={[-Math.PI / 2, 0, 0.5]}><planeGeometry args={[2.4, 0.5]} /><meshBasicMaterial color="#04122E" /></mesh>
-      {[-1, 1].map((k) => <mesh key={k} material={tm('crackLip', null, { color: '#7AB8F0', rough: 0.15, env: 2 })} position={[0.15 + k * 0.12 * Math.sin(0.5), 0.0, 0.35 + k * 0.27 * Math.cos(0.5)]} rotation={[-Math.PI / 2 + k * 0.6, 0, 0.5]}><planeGeometry args={[2.5, 0.35]} /></mesh>)}
+      <mesh geometry={geoB} receiveShadow><meshStandardMaterial map={snowTex()} color="#B8D4F4" roughness={0.25} side={THREE.DoubleSide} /></mesh>
+      <mesh geometry={geoW} renderOrder={2}><meshStandardMaterial color="#3A86E0" roughness={0.06} metalness={0.0} emissive="#2A6ADE" emissiveIntensity={0.5} transparent opacity={0.92} envMapIntensity={2} side={THREE.DoubleSide} /></mesh>
+      {/* the crack the water pours into: a dark-blue slot in the snow, its lips glazed blue ice */}
+      <mesh geometry={crackGeo(0.42)} position={[0.15, height(0.15, 0.35) + 0.09, 0.35]} rotation={[-Math.PI / 2, 0, 0.5]} renderOrder={3}><meshBasicMaterial color="#04122E" side={THREE.DoubleSide} /></mesh>
+      <mesh geometry={crackGeo(1.0)} position={[0.15, height(0.15, 0.35) + 0.085, 0.35]} rotation={[-Math.PI / 2, 0, 0.5]}><meshStandardMaterial color="#7AB8F0" roughness={0.15} side={THREE.DoubleSide} /></mesh>
       {/* water falling over the lip: drops in a little cascade */}
-      {Array.from({ length: 26 }, (_, i) => { const u = ((t * 1.6 + rnd(i)) % 1), x = 0.05 + (rnd(i * 3) - 0.5) * 0.4, z = 0.2 + (rnd(i * 5) - 0.5) * 0.15; return <Glow key={i} p={[x, -u * u * 0.8 + 0.02, z]} s={0.05 + 0.03 * rnd(i * 7)} col="#CFEFFF" o={0.85 * (1 - u)} cam={cam} />; })}
+      {Array.from({ length: 26 }, (_, i) => { const u = ((t * 1.6 + rnd(i)) % 1), x = 0.05 + (rnd(i * 3) - 0.5) * 0.4, z = 0.2 + (rnd(i * 5) - 0.5) * 0.15; return <Glow key={i} p={[x, height(0, 0) + 0.08 - u * u * 0.8, z]} s={0.05 + 0.03 * rnd(i * 7)} col="#CFEFFF" o={0.85 * (1 - u)} cam={cam} />; })}
       {/* puddles, sun glints */}
-      {[[-4.6, -10.5, 1.4], [-8.2, -19, 2.0], [-2.2, -5.4, 0.8], [2.6, -7, 1.1]].map(([x, z, r], i) => <mesh key={i} position={[x, 0.02, z]} rotation={[-Math.PI / 2, 0, 0]} scale={[1, 0.6, 1]}><circleGeometry args={[r, 32]} /><meshStandardMaterial color="#4A90E0" roughness={0.05} metalness={0.2} envMapIntensity={2} /></mesh>)}
-      {Array.from({ length: 18 }, (_, i) => { const [x, z] = streamAt(rnd(i * 2) * 0.95); return <Glow key={'g' + i} p={[x + (rnd(i) - 0.5) * 0.3, 0.06, z]} s={0.25 + 0.3 * Math.max(0, Math.sin(t * 6 + i * 2))} col="#FFFFFF" o={0.8} cam={cam} />; })}
+      {[[-4.6, -10.5, 1.4], [-8.2, -19, 2.0], [-2.2, -5.4, 0.8], [2.6, -7, 1.1]].map(([x, z, r], i) => <mesh key={i} position={[x, height(x, z) + 0.11, z]} rotation={[-Math.PI / 2, 0, 0]} scale={[1, 0.6, 1]}><circleGeometry args={[r, 32]} /><meshStandardMaterial color="#4A90E0" roughness={0.05} metalness={0.2} envMapIntensity={2} /></mesh>)}
+      {Array.from({ length: 8 }, (_, i) => { const [x, z] = streamAt(0.1 + rnd(i * 2) * 0.8); return <Glow key={'g' + i} p={[x, height(x, z) + 0.12, z]} s={0.12 + 0.2 * Math.max(0, Math.sin(t * 6 + i * 2))} col="#FFFFFF" o={0.8} cam={cam} />; })}
       {/* what is left of the camp up here: one rusted pipe, leaning */}
-      <group position={[-2.8, 0, -3.6]} rotation={[0.18, 0, -0.12]}>
+      <group position={[-2.8, height(-2.8, -3.6) - 0.1, -3.6]} rotation={[0.18, 0, -0.12]}>
         <Cyl p={[0, 0.5, 0]} r0={0.16} h={1.2} m={tm('rustPipe', null, { color: '#6A3A22', rough: 0.8, metal: 0.4 })} />
         <mesh material={tm('rustPipe', null, { color: '#6A3A22', rough: 0.8, metal: 0.4 })} position={[0, 1.1, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.16, 0.025, 6, 16]} /></mesh>
       </group>

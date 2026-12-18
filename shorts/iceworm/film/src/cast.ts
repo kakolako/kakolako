@@ -95,7 +95,7 @@ export function castAt(t: number, _cam: V3): Actor[] {
     }
     case 7: { // "They call it a science station.": the engineer shows off an ice core, both hands; proud on "science", smug on "station"
       const lift = act(t, T.science, 0.25, 0.16);
-      out.push({ id: id('eng'), pos: P(STREET, 0.78, 1.05), facing: 1, spec: mix(ENGINEER, beats(t, [[0, 'intent', { look: -0.3 }], [T.science, 'proud', { look: 0.25 }], [T.station, 'smug', { look: 0.4 }]]),
+      out.push({ id: id('eng'), pos: P(STREET, 0.6, 1.15), facing: 1, spec: mix(ENGINEER, beats(t, [[0, 'intent', { look: -0.3 }], [T.science, 'proud', { look: 0.25 }], [T.station, 'smug', { look: 0.4 }]]),
         { armL: lerp(1.0, 1.25, lift), armR: lerp(1.0, 1.25, lift), bendL: 30, bendR: 30 }, life(t, 0.6)) });
       break;
     }
@@ -107,7 +107,7 @@ export function castAt(t: number, _cam: V3): Actor[] {
       break;
     }
     case 12: { // "But something's wrong. The ceiling over your bunk is a little lower.": lying on the top bunk, eyes on the ceiling
-      out.push({ id: id('sol'), pos: P(BUNK, -0.55, -1.52, UPPER_Y + 0.06), facing: 1, s: 0.86, roll: Math.PI / 2, pivot: 0.36, noShadow: true, seated: true,
+      out.push({ id: id('sol'), pos: P(BUNK, -0.55, -1.52, UPPER_Y - 0.1), facing: 1, s: 0.86, roll: Math.PI / 2, pivot: 0.36, noShadow: true, seated: true,
         spec: mix({ ...SOLDIER, hat: undefined }, beats(t, [[0, 'bored', { look: 0.2 }], [T.wrong, 'suspicion', { look: 0.9, turn: 0.2 }], [T.lower, 'gulp', { look: 0.85 }]]),
           { armL: 0.12, armR: -0.45, bendR: 30, handFront: true, legL: 0.02, legR: -0.02 }, life(t, 0.2)) });
       break;

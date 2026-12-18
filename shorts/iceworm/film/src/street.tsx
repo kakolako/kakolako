@@ -152,7 +152,7 @@ const Crack: React.FC<{ p: V3; k: number; s?: number }> = ({ p, k, s = 1 }) => {
     <group position={p} rotation={[0, -Math.PI / 2, 0]} scale={[s, s, 1]}>
       {CRACK_PTS.slice(0, -1).map((a, i) => { if (i >= n) return null; const b = CRACK_PTS[i + 1], f = Math.min(1, n - i); const ex = a[0] + (b[0] - a[0]) * f, ey = a[1] + (b[1] - a[1]) * f, L = Math.hypot(ex - a[0], ey - a[1]);
         return <group key={i}>
-          <mesh material={m} position={[(a[0] + ex) / 2, (a[1] + ey) / 2, 0.01]} rotation={[0, 0, Math.atan2(ey - a[1], ex - a[0])]}><boxGeometry args={[L + 0.02, 0.035 + 0.02 * Math.sin(i * 2), 0.02]} /></mesh>
+          <mesh material={m} position={[(a[0] + ex) / 2, (a[1] + ey) / 2, 0.01]} rotation={[0, 0, Math.atan2(ey - a[1], ex - a[0])]}><boxGeometry args={[L + 0.03, 0.07 + 0.035 * Math.sin(i * 2), 0.03]} /></mesh>
           {i % 3 === 1 && <mesh material={m} position={[a[0] - 0.05, a[1] - 0.14, 0.01]} rotation={[0, 0, -1.2]}><boxGeometry args={[0.32 * f, 0.016, 0.02]} /></mesh>}
         </group>; })}
     </group>
@@ -236,7 +236,7 @@ export const Street: React.FC<{ t: number; cam: V3; actors?: Actor[] }> = ({ t, 
       <Cyl p={[101.55, archY(101.55) - 0.05, (zN + zF) / 2]} r0={0.015} h={L} rot={[Math.PI / 2, 0, 0]} m={cableM()} seg={6} />
       <Shaft t={t} cam={cam} day={pal === 'shaft'} />
       {/* S2's crack, its frost falling; S15's bulge and the saw; S16's bulge behind the sergeant */}
-      <Crack p={CRACK} k={crackK} />
+      <Crack p={CRACK} k={crackK} s={1.5} />
       {n === 2 && t > T.eating && <Flakes c={[CRACK[0] - 0.4, 2.0, CRACK[2] - 2]} r={[0.35, 1.0, 2.2]} n={70} t={t} cam={cam} fall={1.1} s={0.03} o={0.8} />}
       <Bulge p={TRIM} r={0.75} out={trimOut} cut={trimCut} />
       <Bulge p={BULGE_S} r={0.85} out={bulgeS} />
