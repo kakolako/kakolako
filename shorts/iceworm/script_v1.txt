@@ -6,4 +6,5 @@ Evidence|But something's wrong. The ceiling over your bunk is a little lower. Th
 Mockery|Your sergeant just laughs. "It's ice, kid. Ice doesn't move."
 Turn|Then, a few winters later, the Army gives up. They pull out the reactor and walk away, and the real plan stays secret for thirty years.
 Reveal|Here's what they missed. A glacier isn't rock. It's a river, flowing too slowly to see. Under its own weight, the ice creeps into every hole you dig, and slowly squeezes it shut.
+Found|Decades later, a NASA plane flew over with radar, and found the city still down there, a hundred feet under the ice.
 Closer|They left their waste in the ice, buried forever. But forever is melting.
