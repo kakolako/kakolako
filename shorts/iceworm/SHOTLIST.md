@@ -38,7 +38,7 @@
 | S19 | 45.93-48.14 | Here's what they missed. A glacier isn't rock. | cutaway of the glacier, the tunnel inside | dive into the section | cold daylight in section |
 | S20 | 48.14-50.58 | It's a river, flowing too slowly to see. | time-lapse aerial: the ice flows like a river, flow lines in the surface | aerial drift | low sun |
 | S21 | 50.58-55.57 | Under its own weight, the ice creeps into every hole you dig, and slowly squeezes it shut. | cutaway: the tunnel section closing, the steel arch crushed flat | slow push on the section | section glow |
-| S22 | 55.57-58.51 | Decades later, a NASA plane flew over with radar, | a four-engine survey plane low over the ice, a radar sweep below it (no logos) | chase from the side | bright Arctic day |
+| S22 | 55.57-58.51 | Decades later, a NASA plane flew over with radar, | a twin-jet (Gulfstream III type) survey plane low over the ice, a radar sweep below it (no logos) | chase from the side | bright Arctic day |
 | S23 | 58.51-61.56 | and found the city still down there, a hundred feet under the ice. | radar view: the tunnel grid glowing deep under the surface, a depth scale "100 ft" | down into the radar picture | radar glow |
 | S24 | 61.56-63.94 | They left their waste in the ice, buried forever. | barrels and debris in a crushed tunnel, ice all round | slow push | faint blue |
 | S25 | 63.94-66.47 | But forever is melting. | the summer surface: meltwater streams, a drip into a crack, blue water running down | tilt down along the stream | warm summer sun |
