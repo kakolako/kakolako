@@ -3,10 +3,9 @@ Rewind|Rewind to 1971.
 Setup|She was seventeen, on a plane over the Peruvian jungle, when a storm tore it apart.
 Fall|She fell still strapped to her seat, and woke up on the jungle floor. Everyone else was gone.
 Loop1|But that was the easy part.
-Alone|Hurt, alone, and no road in sight, she started walking.
-Days|Days passed. Rain, hunger, and a wound on her arm crawling with maggots.
+Days|Days passed. Rain, hunger, and a wound crawling with maggots.
 Loop2|Then she stopped, and remembered something.
-Payoff|Her father had told her: follow the water. A stream feeds a bigger stream, then a river, and rivers lead to people.
-Walk|So she followed it for days, wading and swimming, until she found an empty hut with a palm roof.
+Payoff|Her father had told her: follow the water. Streams feed rivers, and rivers lead to people.
+Walk|So she followed it, wading and swimming, until she found an empty hut.
 Rescue|The next day, men working in the forest found her. Eleven days after the fall.
 Closer|She fell three kilometres, and one sentence brought her home.
