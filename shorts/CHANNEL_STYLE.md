@@ -1,0 +1,48 @@
+# Fablo channel style: the owner's rules for every new short
+
+These rules apply to every new video for the Fablo channel. Where they disagree with the beat sheets of the
+`master-animated-shorts` skill, these rules win. The skill's other rules (look, light, voice, honesty, checks) still apply.
+
+## Story structure: flash-forward, rewind, open loops, payoff at the end
+
+The viewer must know from the first second what the video is about, and then keep asking "and now what?" until the
+last 10-15 seconds, where everything is finally explained.
+
+1. **Flash-forward (0-3 s).** The first line says what the video is about: the big outcome, as a headline. It never
+   says how or why. It ends with a bridge that promises the story.
+   - Example: "They robbed the biggest diamond vault in Europe, and it all went down like this."
+   - Other bridges: "...and this is how." / "Here's how it happened." / "...and nobody saw it coming."
+   - Under 20 words. One strangely specific detail if it fits (a number, a material, a place).
+   - Picture: the most dramatic moment from the end of the story, already moving on frame one.
+2. **Rewind (3-5 s).** Jump back to the start with a time cue: "It started in 2000." / "Rewind to 1943."
+   - Picture: the flash-forward shot runs backwards fast (a tape-rewind effect and sound) into the first scene.
+3. **The story, with open loops (5 s to about 33 s).** Tell it in order. Every 5-8 seconds, end a beat with a new
+   unanswered question or a cliffhanger:
+   - "But there was one problem." / "Then someone noticed." / "That's when it went wrong." / "Nobody knew why yet."
+     / "And that was the easy part."
+   - Open the next question before answering the previous one, so at least one question is always open.
+   - Never give away the ending, the trick or the answer that the flash-forward promised.
+   - The skill's rules still hold here: something goes the wrong way, a turn with a time cue, a rule of three.
+4. **Payoff (the last 10-15 s).** Only now explain fully what happened: how it was done, how it ended, the hidden
+   trick. Answer every question that was opened.
+5. **Closer (last line).** Under 15 words and quotable. It echoes the first line, so the end flows back into the start
+   when the short loops. No call to action.
+
+### Timing for a 47 s short (the default length for YouTube Shorts)
+
+| Time | Beat |
+|---:|---|
+| 0-3 s | Flash-forward: the outcome + "and it all went down like this" |
+| 3-5 s | Rewind: time cue back to the start |
+| 5-33 s | The story in order, an open loop every 5-8 s (4-5 loops) |
+| 33-45 s | Payoff: the full answer |
+| 45-47 s | Closer that echoes the opening |
+
+### Check before the voice is recorded
+- [ ] The first line says what the video is about, without the how or why, and ends with a bridge
+- [ ] A rewind with a time cue follows within 5 s
+- [ ] A new open question or cliffhanger at least every 8 s, and never zero open questions before the payoff
+- [ ] The ending is not given away before the last 15 s
+- [ ] Every opened question is answered in the payoff
+- [ ] The closer echoes the first line
+- [ ] Everything said in the flash-forward is true (the skill's honesty rules)
