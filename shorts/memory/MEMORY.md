@@ -1,0 +1,146 @@
+# Fablo shorts: memory of session 1 (17-19 Dec 2026)
+
+Read this first in every new session. It holds everything decided and learned in the first working session.
+The full word-for-word conversation is in `shorts/memory/SESSION_LOG.md` (90 owner messages and every reply).
+All work is on the git branch `claude/charming-cray-9gxdia` of `kakolako/kakolako`.
+
+---
+
+## 1. Who and how
+
+- The owner runs the YouTube channel **FABLO** (handle `@FAB_LO12`, link youtube.com/@fab_lo12), opened 5 Nov 2026.
+- **Reply in Croatian.** Scripts, narration, titles and descriptions are in **English**.
+- The owner likes short, clear answers, step by step ("korak po korak"), and says "ajmo dalje" / "kreni dalje" to
+  move on. When they say "kreni sam" (go on your own), work through the queue without asking.
+- Quality bar from the owner: scenes "like a multi-million animation and coding company".
+- The owner uploads from a **phone**. In the YouTube app the Shorts caption field becomes the title, so they asked for
+  descriptions of **at most 100 characters, hashtags included**.
+- Never put the owner's email or personal details into external requests, files or commits.
+- I cannot open the owner's YouTube Studio or computer. I can read public YouTube pages (www.youtube.com was added to
+  this environment's allowed hosts on 19 Dec 2026), including the player API at
+  `https://www.youtube.com/youtubei/v1/player` (gives length, views, publish date, isFamilySafe per video).
+
+## 2. Standing rules for every new video
+
+1. **The skill:** `master-animated-shorts` (copy in the repo at `.claude/skills/master-animated-shorts/`; its
+   `brand.json`: no channel name in videos, no host, voice ElevenLabs "Alex" `yl2ZDV1MzN4HbQJbMihG`, model
+   `eleven_v3`, English, American, commercial use confirmed; 1080x1920 at 30 fps; projects in `shorts/`, renders in
+   `shorts/renders/`).
+2. **Flash-forward structure (owner's rule from 19 Dec, see `shorts/CHANNEL_STYLE.md`):** the first line says what the
+   video is about (the outcome as a headline, never how or why) and ends with a bridge like "...and it all went down
+   like this." Then rewind with a time cue, tell the story with an open question or cliffhanger every 5-8 s, and
+   explain everything only in the **last 10-15 s**. The closer echoes the first line.
+   Owner's example: "They robbed the biggest diamond bank in Europe and it all went down like this."
+3. **Length: about 45-50 s** for YouTube. (Earlier the owner asked for at least 62 s; on 19 Dec we moved to 45-50 s
+   because viewers left around 36 s. YouTube Shorts have NO 60 s minimum for money; the over-1-minute rule is
+   TikTok's Creator Rewards. If TikTok is ever used, make a second 62 s+ version.)
+4. **Topics:** the owner wants gripping stories. War and history are fine, but they do not have to be: true
+   anecdotes from life and recent events are welcome (they liked the Antwerp heist). Ideas that felt "boring" to the
+   owner: the red paperclip trade, the Pepsi jet, McDonald's Monopoly fraud, the lottery couple, the Twitter hack, the
+   Louvre heist. Best performers so far were weird secret military projects (pigeon-guided bomb, Iceworm).
+5. **Music:** a new original score for every video, each in a different style from the last. The owner wants a
+   steady pulse that keeps the viewer hooked ("stalna doza dopamina"), under the voice but clearly there. They said
+   a score was "too happy" for a war topic and asked for "documentary type" instead; they asked twice to change a
+   score that sounded like earlier ones. For Spotify they insisted on their own uploaded song.
+   Mix: voice -14 LUFS, music ducked by the voice (sidechain 0.04 / 3:1 / 30 ms / 500 ms), music bed about
+   11-12 LU under the voice, final -14 LUFS, true peak under -1 dBTP.
+6. **Hashtags:** never #stickman (our characters are not stickmen). Use #history #truestory #ww2 #truecrime
+   #science #animation #shorts as the topic fits.
+7. **Upload advice given:** one Short per day at about the same time; a new upload only after the previous one has
+   had 24 h alone; judge a video after 24-48 h, not after 1 h; for a re-upload, set the old copy to private (never
+   delete); audience "not made for kids"; no age restriction.
+
+## 3. The channel's videos (as of 19 Dec 2026, evening)
+
+| Video | Project folder | v1 render | 45 s cut (upload file) | YouTube |
+|---|---|---|---|---|
+| Pigeon-guided bomb ("Birdbrain Bomb") | made in another chat, not in this repo | Birdbrain_Bomb_Alex_v1.mp4 | none | public, 1,389 views, published 17 Dec, title "Crazy story about pigeons and bombs!?!#story #stickman" |
+| The City the Ice Ate (Camp Century / Iceworm) | `shorts/iceworm` | The_City_the_Ice_Ate_Alex_v1.mp4 (66.5 s) | none, keep as is | public, 1,391 views, published 18 Dec, title "The US army hid a nuclear city inside a glacier. #stories #stickman #story". Studio: 70.6 % viewed vs 29.4 % swiped, average view 0:36 of 1:06 |
+| The Dead Spy (Operation Mincemeat) | `shorts/mincemeat` | The_Dead_Spy_Alex_v1.mp4 (66.5 s) | The_Dead_Spy_Alex_v2_45s.mp4 (46.8 s) | re-uploaded 19 Dec 17:52 UTC as video `wsvVjIUo4X0`, title "1943: Britain sent a dead man with fake secrets to fool Hitler. #history  #ww2 2 #truestory #shorts" (stray "2"). YouTube reports it as **67 s long**, i.e. the old v1 file; the owner says they uploaded the new one. Asked them to check the length in Studio (0:47 new, 1:07 old). 2 views after 1 h |
+| The Army Made of Balloons (Ghost Army) | `shorts/ghost` | The_Ghost_Army_Alex_v1.mp4 | The_Ghost_Army_Alex_v2_45s.mp4 (45.5 s) | old copy private; cut not yet uploaded (day 2) |
+| The Heist Ruined by a Sandwich (Antwerp 2003) | `shorts/heist` | The_Sandwich_Heist_Alex_v1.mp4 | The_Sandwich_Heist_Alex_v2_45s.mp4 (48.2 s) | old copy private; cut not yet uploaded (day 3) |
+| The Deadly Wave of Syrup (Boston molasses 1919) | `shorts/molasses` | The_Wave_Made_of_Syrup_Alex_v1.mp4 | The_Wave_Made_of_Syrup_Alex_v2_45s.mp4 (47.8 s) | old copy private; cut not yet uploaded (day 4) |
+| The Carpenter Who Beat the Stars (John Harrison) | `shorts/harrison` | The_Carpenter_Who_Beat_the_Stars_Alex_v1.mp4 | The_Carpenter_Who_Beat_the_Stars_Alex_v2_45s.mp4 (46.7 s) | old copy private; cut not yet uploaded (day 5) |
+| Spotify's Secret Pirate Engine | `shorts/spotify` | Pirate_Engine_Alex_v1.mp4 (had black blocks in shot 7, frames 399-475) | **Pirate_Engine_Alex_v3_45s_song.mp4** (46.8 s, the owner's own song, black blocks fixed). v2_45s has an original electro-pop score instead, kept as an option | old copy private; cut not yet uploaded (day 6) |
+
+Upload text for each cut is in `shorts/<project>/short/YOUTUBE.md`. The 100-character captions given to the owner:
+
+1. `1943: Britain sent a dead man with fake secrets to fool Hitler. #history #ww2 #truestory #shorts`
+2. `1944: US artists fooled the German army with rubber tanks. #history #ww2 #truestory #shorts`
+3. `Thieves robbed Antwerp's diamond vault. A sandwich gave them away. #truecrime #history #shorts`
+4. `1919: a wave of molasses flooded Boston and turned to glue. #history #truestory #shorts`
+5. `Astronomers looked to the Moon. A carpenter built a clock instead. #history #science #shorts`
+6. `Police raided a pirate site in 2006. Spotify was built just like it. #spotify #history #shorts`
+
+**What the numbers taught us (19 Dec):** on 17-19 Dec the owner uploaded several Shorts per day; on each day only the
+first one got the ~1,300-1,400 view test batch and the rest got 0-8. Both good videos stopped at ~1,390 because the
+test audience did not watch long enough (29 % swiped away at once, average 36 of 66 s). The channel is NOT age
+restricted (all public videos are isFamilySafe true, available in 249 countries, checked 19 Dec). The owner then
+wanted to open a new channel; I advised against it (the channel is not penalised; a new one starts from zero with the
+same retention problem) unless Studio shows a strike or a week of correct daily uploads all show 0 "shown in feed".
+
+## 4. Brand
+
+- Name FABLO, chosen by the owner after rejecting "Quirkory" (hard to say) and a list of 10 names.
+- Logo and banner: `shorts/brand/out/Fablo_logo_800.jpg` and `Fablo_banner_2560x1440.jpg` (PNG versions were too big
+  for the phone upload, JPGs worked). Sources: `shorts/brand/src`, `shorts/brand/tools/make.py`.
+- Channel bio (no video titles in it, at the owner's request):
+  "Weird true stories. Animated. / Fablo turns the strangest true stories from history into short animated films.
+  Every video starts with something that looks impossible, and ends with the hidden reason it really happened. /
+  Real facts, sourced, with a cartoon twist. / New Shorts every week."
+
+## 5. Open items when session 1 ended
+
+- **Next video:** the owner wants a new video in the flash-forward structure. Last ideas offered (owner had not
+  picked yet): 1) a man trapped 3 days at the bottom of the ocean in an air pocket (Nigeria 2013); 2) the Thai cave
+  rescue where divers sedated the boys (2018); 3) thieves with a fake lawn company tunnelling into Brazil's central
+  bank (Fortaleza 2005); 4) the bank robber with lemon juice on his face (Pittsburgh 1995, Dunning-Kruger);
+  5) a woman secretly living in a man's closet for a year (Japan 2008); 6) a 17-year-old who fell 3 km from a plane and
+  walked 11 days through the Amazon (Peru 1971). If none fits, ask which kind they like (survival, heist, funny,
+  creepy) and offer more of that kind.
+- **Connectors:** the owner wants me to research which Shorts perform best and to upload to their channel when told.
+  Recommended: **vidIQ** (research: trending, outliers, keywords, channel stats) and **Zapier** with the YouTube app
+  (Upload Video action; needs the video at a link, to be tested; free plan has a monthly task limit). Windsor.ai for
+  Social Media also claims YouTube posting (unverified for video files). Not recommended: uploading with an own YouTube
+  API project (Google locks such uploads as private until an audit). Connectors are added at
+  claude.ai/customize/connectors and are loaded only when a new session starts.
+- **Dead Spy upload:** confirm whether the public video is the 47 s cut or the old 67 s file.
+- **Upload plan:** one cut per day in the table's order (Dead Spy, Ghost Army, Heist, Syrup, Harrison, Spotify),
+  old copies private, Pigeons and Iceworm untouched. After two days, check Analytics > Reach ("shown in feed",
+  "viewed vs swiped away").
+
+## 6. How the work is done (technical)
+
+- Each film: `shorts/<name>/` with `script_v1.txt`, `voice/` (ElevenLabs take, `voice_tight_final.json` word timings),
+  `tools/` (`gen_take.mjs` voice, `tighten3.py` pause trim and speed, `score.py` the synthesised score in Python),
+  `audio/`, `film/` (Remotion 4 + three.js project copied from the previous film; `src/cues.ts` cuts and cameras,
+  `src/cast.ts` acting, sets in their own .tsx files; `tools/stills.mjs`, `audit.mjs`, `cam_check.ts`,
+  `overlap_check.ts`, `render_ranges.mjs`, `mix.py`), plus `<Title>_v1_NOTES.md` and `PRODUCTION_BRIEF.md`.
+- Voice: ElevenLabs is injected by the environment proxy (api.elevenlabs.io). Each project's gitignored `.env` holds
+  only `ELEVENLABS_API_KEY=proxy_injected` and the voice id. Run node with `NODE_USE_ENV_PROXY=1
+  NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt`. Speech-to-text does NOT work here (the key lacks the permission and
+  huggingface.co is blocked), so narration is not checked word by word; say so in deliveries.
+- Cutting a finished film shorter, without re-rendering 3D: `shorts/tools/shortcut.py` (`cut` drops whole shots from
+  picture, clean voice, effects and words; `picture`, `mix`, `mux`), `shorts/tools/capfix.py` (re-renders seam frames
+  so no caption shows a dropped word), `shorts/tools/cutsheet.py` (seam and mid-shot contact sheets). Each film's
+  `tools/score_short.py` rebuilds its score on the new timings.
+- Renders, wav, m4a and mp4 files are **not in git** (too big). They live only in the session container and in the
+  files sent to the owner in chat. In a new session, re-render from the film code, and fetch the voice take again from
+  ElevenLabs history (the skill's `fetch_history.mjs`) instead of paying for a new one.
+- Git: commit with `-c user.name=Claude -c user.email=noreply@anthropic.com`, end each message with the
+  Co-Authored-By and Claude-Session lines from the session, no model names in commits or files, push only to the
+  session's branch, no PR unless asked.
+- Honesty rules kept in every film: dramatised real people unnamed, no Hitler or Churchill on screen, no swastikas or
+  real logos, legends flagged ("the story goes"), invented details listed in the NOTES.
+
+## 7. Music made in session 1 (so the next score is different)
+
+| Film | Score style |
+|---|---|
+| Harrison | pizzicato and music-box chamber piece (harpsichord, glockenspiel, clock ticks) |
+| Iceworm | cold-war chamber piece: celesta, pizzicato pulse, low strings, radar pings |
+| Syrup | candy waltz turning to dread: music box, oom-pah-pah pizzicato |
+| Heist | modern heist hip-hop beat, E minor, 92 bpm (owner: "savršena") |
+| Ghost Army | documentary score, D minor, 95 bpm: spiccato strings, piano motif, horn (a happy march v1 was rejected) |
+| Dead Spy | 1940s spy-thriller score, F minor, 100 bpm |
+| Spotify (45 s v2) | Scandinavian electro-pop / house, A minor, 124 bpm (owner preferred their own song) |

@@ -93,6 +93,7 @@ Then state:
 - **B. Flat contradiction:** [Thing] is [illegal/impossible] in [place], yet [its opposite is everywhere]. Or: [bad thing] can't happen in [place], but [people] found something worse.
 - **C. Status mismatch:** [Person with almost nothing, exact number] + [demands the most expensive thing].
 - **D. Too-simple start (Build Chain only):** If you [one cheap physical act], you've got a [big result]. Line 2 is the first failure ("But the next morning…") instead of "You see".
+- **E. Flash-forward (default for this owner):** [The big outcome, as a headline] + "and it all went down like this." Line 2 rewinds with a time cue instead of "You see".
 
 **The hook must:**
 
@@ -109,6 +110,17 @@ Write three hooks. Pick the shortest one that still creates curiosity.
 ---
 
 ## 3. STORYLINE
+
+> **LOCKED: FLASH-FORWARD STRUCTURE (the owner's rule for every new video).** It wins over the beat sheets below where they disagree; their other rules (something goes wrong, the turn with a time cue, a rule of three) still apply inside the story. A copy lives in the workspace as `shorts/CHANNEL_STYLE.md`.
+>
+> 1. **Flash-forward (0-3 s):** the first line says what the video is about, the big outcome as a headline, never how or why, and ends with a bridge: "They robbed the biggest diamond vault in Europe, and it all went down like this." Under 20 words. The picture is the most dramatic moment from the end, already moving.
+> 2. **Rewind (3-5 s):** jump back with a time cue ("It started in 2000.") while the flash-forward shot runs backwards fast, with a tape-rewind sound.
+> 3. **Open loops (5 s to about 33 s):** tell the story in order, and end a beat every 5-8 s on a new unanswered question or cliffhanger ("But there was one problem." / "Then someone noticed."). Open the next question before answering the last one; never give away the ending.
+> 4. **Payoff (last 10-15 s):** only now explain fully what happened and answer every open question.
+> 5. **Closer:** under 15 words, echoing the first line so the loop flows back into the start.
+>
+> Default length 45-50 s (47 s: flash-forward 0-3, rewind 3-5, story 5-33, payoff 33-45, closer 45-47).
+
 
 Word counts assume 60 seconds at about 215 words per minute. Scale them for other lengths.
 
@@ -659,6 +671,7 @@ Report pass or fail for each. Fix any failure before finishing.
 - [ ] `brand.json` read; the voice, format, host and channel used come from it
 
 **Story**
+- [ ] Flash-forward structure: the outcome in the first 3 s with a bridge, a rewind by 5 s, an open question at least every 8 s, the full answer only in the last 10-15 s, and a closer that echoes the opening
 - [ ] Hook done by 6 s, with no intro and a specific odd detail
 - [ ] Something goes the wrong way before the turn
 - [ ] Turn lands at 50-70% with a time cue (Type D twist at 71-90%; Type E threat at 60-75%)
