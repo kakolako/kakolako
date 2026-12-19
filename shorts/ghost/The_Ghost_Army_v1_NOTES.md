@@ -74,7 +74,7 @@ Full production brief: `PRODUCTION_BRIEF.md`. Shot list: `SHOTLIST.md`.
 - **Still reviews:** a still of every shot was reviewed after the last fixes (six rounds, logged in `PRODUCTION_BRIEF.md`).
 - **Camera bounds:** `film/tools/gcam_check.ts` found no camera inside the ground, the water or a wall.
 - **Overlap audit:** `film/tools/audit.mjs` ran on every 3rd frame. The one real fault, feet sinking into the tent's duckboards, is fixed. The remaining flags are kept on purpose and listed in the brief.
-- **Final video:** see the delivery report.
+- **Final video:** h264 1080x1920 at 30 fps, 1966 frames, 65.53 s; AAC 256k. Loudness -14.2 LUFS, LRA 1.3 LU, peak -1.7 dBFS. 16 frames sampled across the film match the words spoken at those moments.
 - **Not verified:**
   - The narration word for word (no transcription available here).
   - How the voice, the score and the effects sound (checked only by measurement).
