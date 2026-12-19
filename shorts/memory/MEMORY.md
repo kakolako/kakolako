@@ -162,3 +162,14 @@ same retention problem) unless Studio shows a strike or a week of correct daily 
 - **Dead Spy resolved:** the public copy is now `X46URg9D1n0`, **47 s** (the new cut), published 19 Dec 19:11 UTC,
   title without the stray "2". Old 67 s copy `DPqJtOIcH40` is private; `wsvVjIUo4X0` is no longer on the channel.
   Public now: Pigeons, Iceworm, Dead Spy (47 s). All others private.
+
+## 9. Research on breakout Shorts (session 2, 19 Dec 2026)
+
+- vidIQ is connected (free plan: 150 credits/month, renews 19 Jan 2027). Spent 40 (4 outlier searches + 4
+  transcripts), 110 left. Findings are in `shorts/RESEARCH_VIRAL_SHORTS.md`: open on one strange concrete image plus a
+  question, one puzzle with the answer in the last 10 s, escalating checkpoints, short punch last line, clean titles of
+  4-10 words with a paradox and NO hashtag row, 33-60 s, 130-170 words.
+- Open proposal for the owner (not yet decided, CHANNEL_STYLE.md not changed): make line 1 a concrete image/action
+  instead of a headline + "and it all went down like this".
+- Honest note given to the owner: these are single hits; no channel showed "millions a day". Small channels can get
+  1-5M on one video, but it takes steady volume and judging at 28 days.
