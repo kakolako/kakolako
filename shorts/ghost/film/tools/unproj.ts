@@ -1,0 +1,12 @@
+import * as THREE from 'three';
+import { camAt } from '/home/user/kakolako/shorts/ghost/film/src/cues';
+const [t, px, py, ax, az] = process.argv.slice(2).map(Number);
+const c: any = camAt(t);
+const cam = new THREE.PerspectiveCamera(c.f, 1080 / 1920, 0.01, 5000);
+cam.position.set(...(c.p as [number, number, number])); cam.lookAt(...(c.l as [number, number, number])); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+const v = new THREE.Vector3(px / 540 - 1, 1 - py / 960, 0.5).unproject(cam).sub(cam.position).normalize();
+const fwd = new THREE.Vector3(c.l[0] - c.p[0], 0, c.l[2] - c.p[2]).normalize();
+const anchor = new THREE.Vector3(ax, 0, az);
+const s = anchor.clone().sub(cam.position).dot(fwd) / v.dot(fwd);
+const w = cam.position.clone().add(v.multiplyScalar(s));
+console.log(w.toArray().map((x) => x.toFixed(3)).join(','));
