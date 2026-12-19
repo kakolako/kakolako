@@ -31,3 +31,22 @@ first-line rule.
   graphic. No real airline logo.
 - Hook "lived because of one thing her father said" is a simplification: the fall itself she survived by luck;
   the rule is what got her out of the jungle. Say so in YOUTUBE.md description.
+
+## Production (19 Dec 2026)
+- Voice: ElevenLabs v3, one take (`voice/take_v1.mp3`), tightened (`voice/voice_tight.wav`, 39.0 s). Not checked word by word (no
+  speech-to-text in this environment); the words in `film/src/words.json` come from the take's own alignment.
+- Film: Remotion 4 + three.js, the locked flat-paint look (`film/`). 22 shots, three sets: open air (the turboprop, a storm, the
+  tumbling seat row), the cabin, the rainforest (crash clearing, creek widening to stream and river, palm hut, dugout canoe, village).
+  About 40.3 s, 1080x1920 at 30 fps.
+- Score: original, fully synthesised, A minor at 96 bpm: soft kick pulse from 0.3 s that stops only for the one-second hush on
+  "stopped", charango-style pluck arpeggio, strings, breathy pan-flute theme, storm toms, a rising major finish (`tools/score.py`).
+- Mix: voice -14 LUFS, bed ducked about 11 LU under the voice (`film/tools/kmix.py`), loudnorm -14 LUFS, peak under -1.2 dBTP.
+
+## Invented or dramatised in the picture (list for the delivery)
+- The yellow dress (colour marker), the blond ponytail, the cabin layout and the two other passengers beside her.
+- The day counters DAY 3 / 6 / 9 / 10 / 11 on screen (time passing, not documented dates).
+- The wound is a stylised red graze with flies, nothing graphic; the "maggots" in the narration are not shown.
+- Her father's memory scene (khaki clothes, slouch hat, by a creek) is imagined; the rule itself is from the sources.
+- The place: a lowland tributary, a palm hut on stilts, a dugout canoe and a village. Not a real location.
+- Rescuers are two unnamed men in simple clothes; sources differ on whether they were loggers or fishermen.
+- Narration says "eleven days after the fall"; the film compresses her trudging, wading, swimming and resting into seconds.

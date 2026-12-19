@@ -180,3 +180,32 @@ same retention problem) unless Studio shows a strike or a week of correct daily 
   batch) and then passed it; the first batch decides. Our pigeon Short asked its first question at 21 s and ended on a
   moral. Use the "concept card" at the end of that file before every script. CHANNEL_STYLE.md still unchanged until
   the owner agrees.
+
+## 10. The Koepcke short (session 2, 19-20 Dec 2026): first video made with the concept card
+- Idea: a 17-year-old falls 3 km strapped to her seat in 1971 and survives; what gets her out of the jungle after 11 days is
+  her father's rule, "follow the water". Real person unnamed in the film. Folder `shorts/koepcke/` (script, NOTES with the
+  checked sources and the list of invented details, `short/YOUTUBE.md`, `film/` engine, `tools/score.py`, `film/tools/kmix.py`).
+- Script `script_v1.txt`: 130 words, about 40 s (shorter than the 45-50 s style default but inside the researched 33-60 s).
+  Line 1 states the outcome and the open question ("lived because of one thing her father said"), "Rewind to 1971." replaces
+  the long bridge, the payoff "follow the water" lands at 22-27 s, the closer completes line 1. The owner has NOT yet agreed
+  to change `CHANNEL_STYLE.md`; this film is the trial of the new first-line rule.
+- Voice: ElevenLabs v3, voice id `yl2ZDV1MzN4HbQJbMihG`, one take. Not checked word by word (no speech-to-text).
+- Look: three sets (open air + turboprop + tumbling seat row; cabin; rainforest with creek-to-river, hut, canoe, village).
+  The hero's yellow dress is an invented colour marker. Day counters DAY 3/6/9/10/11 are dramatised (see NOTES).
+- Score: A minor 96 bpm, soft kick pulse that stops only on "stopped", charango-style plucks, pan-flute theme, storm toms.
+- Lessons for the engine (so they are not repeated): (1) every set object uses world x = origin + local x: the water ribbon
+  and the leaf were first drawn at x near 0 and the camera never saw them; (2) a terrain mesh moved with `position` must
+  get the same offset in its height/colour callbacks; (3) the `stills.mjs` render of a jungle frame takes 1-2 minutes
+  because trees and shadows are built per page; full render about 14 chunks of 90 frames, three processes in parallel,
+  about 30-40 min; (4) tools copied from another film (`cam_check`, `overlap_check`, other mixers) were deleted because
+  they import that film's names; (5) `pip install scipy` is needed in a fresh container for the score and the mix.
+- Status at the end of this session: see section 11 (render and upload status).
+
+## 11. Koepcke short: render and upload status (19 Dec 2026)
+- Film is rendered: `shorts/renders/Koepcke_v1_40s.mp4` (40.2 s, -14.2 LUFS). Not in git. Narration not checked word by word.
+- Uses the new first-line rule (outcome + open question, then "Rewind to 1971"). `CHANNEL_STYLE.md` is still unchanged until the owner decides.
+- Title and description are in `shorts/koepcke/short/YOUTUBE.md`. Private first.
+- Zapier test upload (private) NOT done yet: needs the owner's yes and a public https link to the mp4. Zapier connection id
+  `02332801-f1ca-842d-8367-2d6dbfcb37be`, tool `youtube_upload_video`.
+- Render lesson (black water seen from above) is in `shorts/koepcke/film/PRODUCTION_BRIEF.md`.
+- vidIQ credits left: 50 (reset 2027-01-19).
