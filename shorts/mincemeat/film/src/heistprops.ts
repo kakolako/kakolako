@@ -1,0 +1,67 @@
+// Hand props for the heist, painted on the card like every other prop: a torch with its beam, the hairspray can, the roll of
+// black tape, the jeweller's loupe, a 2003 mobile phone, a crisp packet, a DNA swab. Coordinates are card pixels at the mitten.
+type G = CanvasRenderingContext2D;
+export function heistProp(g: G, p: string, x: number, y: number, side: 1 | -1, L: string): boolean {
+  g.strokeStyle = L; g.lineJoin = 'round'; g.lineCap = 'round';
+  switch (p) {
+    case 'flashlight': { // a black Maglite-style torch held out level, lens toward the facing side
+      g.save(); g.translate(x, y - 6); g.rotate(-side * 0.12);
+      g.fillStyle = '#26262C'; g.lineWidth = 4; g.beginPath(); g.roundRect(-side * 30 - 9, -7, 60, 14, 4); g.fill(); g.stroke();
+      g.beginPath(); g.roundRect(side * 22 - 11, -11, 22, 22, 4); g.fill(); g.stroke();
+      g.fillStyle = '#FFF4C8'; g.beginPath(); g.ellipse(side * 33, 0, 4, 9, 0, 0, 7); g.fill();
+      g.strokeStyle = '#5A5A66'; g.lineWidth = 2; for (let k = -18; k < 10; k += 5) { g.beginPath(); g.moveTo(side * k, -6); g.lineTo(side * k, 6); g.stroke(); }
+      g.restore(); return true;
+    }
+    case 'spray': { // a tall hairspray can, gold cap, nozzle forward
+      g.save(); g.translate(x + side * 2, y - 36);
+      g.fillStyle = '#C8304A'; g.lineWidth = 4; g.beginPath(); g.roundRect(-12, -20, 24, 64, 5); g.fill(); g.stroke();
+      g.fillStyle = '#F2E6C8'; g.fillRect(-10, 2, 20, 16); g.strokeRect(-10, 2, 20, 16);
+      g.fillStyle = '#E8C060'; g.beginPath(); g.roundRect(-9, -34, 18, 15, 4); g.fill(); g.stroke();
+      g.fillStyle = L; g.fillRect(side > 0 ? 8 : -12, -30, 4, 4);
+      g.restore(); return true;
+    }
+    case 'tape': { // a roll of black gaffer tape with a strip pulled out
+      g.save(); g.translate(x + side * 4, y - 20);
+      g.fillStyle = '#1C1C22'; g.lineWidth = 4; g.beginPath(); g.arc(0, 0, 20, 0, 7); g.fill(); g.stroke();
+      g.fillStyle = '#C8B48A'; g.beginPath(); g.arc(0, 0, 10, 0, 7); g.fill(); g.stroke();
+      g.fillStyle = '#26262C'; g.beginPath(); g.moveTo(side * 18, -8); g.lineTo(side * 40, -34); g.lineTo(side * 50, -26); g.lineTo(side * 20, 6); g.closePath(); g.fill(); g.stroke();
+      g.restore(); return true;
+    }
+    case 'loupe': { // a jeweller's loupe held up to the eye: a black barrel with a glinting lens
+      g.save(); g.translate(x + side * 4, y - 22);
+      g.fillStyle = '#2A2A30'; g.lineWidth = 4; g.beginPath(); g.roundRect(-11, -14, 22, 26, 5); g.fill(); g.stroke();
+      g.fillStyle = '#BFE4FF'; g.beginPath(); g.ellipse(0, -15, 10, 4, 0, 0, 7); g.fill(); g.stroke();
+      g.fillStyle = '#FFFFFF'; g.beginPath(); g.arc(-3, -16, 2, 0, 7); g.fill();
+      g.restore(); return true;
+    }
+    case 'nokia': { // a 2003 candybar mobile, held to the ear side, small green screen
+      g.save(); g.translate(x + side * 2, y - 34); g.rotate(side * 0.15);
+      g.fillStyle = '#2E3A4E'; g.lineWidth = 4; g.beginPath(); g.roundRect(-12, -30, 24, 60, 9); g.fill(); g.stroke();
+      g.fillStyle = '#9ED08A'; g.fillRect(-8, -22, 16, 14);
+      g.fillStyle = '#C8D0DC'; for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) { g.beginPath(); g.arc(-6 + c * 6, 4 + r * 7, 2.2, 0, 7); g.fill(); }
+      g.restore(); return true;
+    }
+    case 'packet': { // a crisp packet pinched by its corner
+      g.save(); g.translate(x + side * 6, y - 8); g.rotate(side * 0.25);
+      g.fillStyle = '#E8B020'; g.lineWidth = 4; g.beginPath(); g.moveTo(-18, -4); g.lineTo(18, -4); g.lineTo(16, 44); g.lineTo(-16, 44); g.closePath(); g.fill(); g.stroke();
+      g.fillStyle = '#C8282E'; g.beginPath(); g.ellipse(0, 22, 10, 8, 0, 0, 7); g.fill();
+      g.strokeStyle = L; g.lineWidth = 2; for (let k = -16; k < 18; k += 5) { g.beginPath(); g.moveTo(k, -4); g.lineTo(k + 2, 2); g.stroke(); }
+      g.restore(); return true;
+    }
+    case 'swab': { // a long cotton swab, tip up
+      g.save(); g.translate(x, y - 10); g.rotate(side * 0.35);
+      g.strokeStyle = L; g.lineWidth = 7; g.beginPath(); g.moveTo(0, 10); g.lineTo(0, -60); g.stroke();
+      g.strokeStyle = '#F4F0E6'; g.lineWidth = 3.5; g.beginPath(); g.moveTo(0, 10); g.lineTo(0, -60); g.stroke();
+      g.fillStyle = '#FBF8F0'; g.lineWidth = 4; g.strokeStyle = L; g.beginPath(); g.ellipse(0, -66, 6, 10, 0, 0, 7); g.fill(); g.stroke();
+      g.restore(); return true;
+    }
+    case 'cuffs': { // a pair of steel handcuffs dangling
+      g.save(); g.translate(x + side * 4, y + 4);
+      g.strokeStyle = L; g.lineWidth = 9; for (const dx of [-12, 12]) { g.beginPath(); g.arc(dx, 18, 11, 0, 7); g.stroke(); }
+      g.strokeStyle = '#C8CCD8'; g.lineWidth = 4; for (const dx of [-12, 12]) { g.beginPath(); g.arc(dx, 18, 11, 0, 7); g.stroke(); }
+      g.strokeStyle = '#C8CCD8'; g.lineWidth = 3; g.beginPath(); g.moveTo(-2, 10); g.lineTo(2, 10); g.stroke();
+      g.restore(); return true;
+    }
+  }
+  return false;
+}
