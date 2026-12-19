@@ -1,5 +1,5 @@
 # Export a session transcript (.jsonl) into a readable Markdown log: python3 export_log.py <transcript.jsonl> <out.md>
-# Set EMAIL below to the address to redact; tool calls, tool output and hidden reasoning are left out.
+# Set the REDACT_EMAIL environment variable to the address to redact; tool calls, tool output and hidden reasoning are left out.
 import json,re,sys,os
 EMAIL=os.environ.get('REDACT_EMAIL', '[none]')
 out=[]; seen=set(); last=None
