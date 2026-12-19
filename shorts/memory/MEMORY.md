@@ -144,3 +144,14 @@ same retention problem) unless Studio shows a strike or a week of correct daily 
 | Ghost Army | documentary score, D minor, 95 bpm: spiccato strings, piano motif, horn (a happy march v1 was rejected) |
 | Dead Spy | 1940s spy-thriller score, F minor, 100 bpm |
 | Spotify (45 s v2) | Scandinavian electro-pop / house, A minor, 124 bpm (owner preferred their own song) |
+
+## 8. Zapier (session 2, 19 Dec 2026)
+
+- Zapier connector is attached. I enabled the **YouTube** app (`YouTubeV4CLIAPI`, 12 actions incl. `upload_video`
+  tool `youtube_upload_video`, `upload_video_thumbnail`, `find_channel`, `get_report`).
+- The owner's YouTube account still had to be connected in Zapier (link from `manage_zapier_connections`).
+- `upload_video` needs: title, description, video (a **file**: give a public https link to the mp4), optional
+  thumbnail, privacy_status (private/public/unlisted), tags, category, made_for_kids (always false),
+  notify_subscribers. Plan: first a test upload as **private**, then public only when the owner says so.
+- Renders are not in git, so a new session has no mp4: re-render, or the owner sends the file, and it needs a public
+  link for Zapier.
