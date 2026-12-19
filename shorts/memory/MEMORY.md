@@ -155,3 +155,10 @@ same retention problem) unless Studio shows a strike or a week of correct daily 
   notify_subscribers. Plan: first a test upload as **private**, then public only when the owner says so.
 - Renders are not in git, so a new session has no mp4: re-render, or the owner sends the file, and it needs a public
   link for Zapier.
+- **Done 19 Dec 20:33 UTC:** the owner connected YouTube in Zapier. Connection id
+  `02332801-f1ca-842d-8367-2d6dbfcb37be`, set as default. `find_channel` returns FABLO (`UCsYAFPq9KWkJIRA-VWHy8CA`,
+  uploads playlist `UUsYAFPq9KWkJIRA-VWHy8CA`, 2 subscribers, 2,792 views). List all videos incl. private with
+  `video_in_playlist` (tool `youtube_new_video_in_playlist`, playlist_id = uploads playlist, privacy_status all).
+- **Dead Spy resolved:** the public copy is now `X46URg9D1n0`, **47 s** (the new cut), published 19 Dec 19:11 UTC,
+  title without the stray "2". Old 67 s copy `DPqJtOIcH40` is private; `wsvVjIUo4X0` is no longer on the channel.
+  Public now: Pigeons, Iceworm, Dead Spy (47 s). All others private.
