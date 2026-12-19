@@ -127,6 +127,15 @@ def cmd_cut(a):
         # copy original audio [s0, s1) seconds. While the voice runs late, this stretch is played up to 3.5 % faster
         # (pitch kept) to win the time back; the picture is untouched.
         nonlocal lag
+        if lag > 0.01 and (s1 - s0) * 0.035 > lag + 0.3:
+            # long stretch: speed up only its start, up to the first pause after the time needed at 3.5 %
+            k = int((s0 + lag / 0.035) / hop)
+            while k < int(s1 / hop) - 8 and not all(r[k + m] < -40 for m in range(6)): k += 1
+            if k < int(s1 / hop) - 8:
+                mid = (k + 3) * hop
+                c = min(lag, 0.035 * (mid - s0)); out.append(('src', s0, mid, c)); lag -= c
+                if c: trims.append({'from': round(s0, 3), 'to': round(mid, 3), 'faster_pct': round(100 * c / (mid - s0 - c), 2), 'won_back': round(c, 3), 'late_after': round(lag, 3)})
+                s0 = mid
         c = min(lag, 0.035 * (s1 - s0)) if lag > 0.01 else 0.0
         out.append(('src', s0, s1, c)); lag -= c
         if c: trims.append({'from': round(s0, 3), 'to': round(s1, 3), 'faster_pct': round(100 * c / (s1 - s0 - c), 2), 'won_back': round(c, 3), 'late_after': round(lag, 3)})
