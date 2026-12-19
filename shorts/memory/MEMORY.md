@@ -173,3 +173,10 @@ same retention problem) unless Studio shows a strike or a week of correct daily 
   instead of a headline + "and it all went down like this".
 - Honest note given to the owner: these are single hits; no channel showed "millions a day". Small channels can get
   1-5M on one video, but it takes steady volume and judging at 28 days.
+- **Part 2 (same day, 60 more credits, 50 left until 19 Jan):** vidIQ watched 4 winners and our pigeon Short. Concept in
+  `shorts/RESEARCH_VIRAL_SHORTS.md` part 2: frame 1 is an absurd image = a question; the question is spoken by about
+  5 s; ONE mechanism answers it; obstacles with on-screen counters; a loop ending (last words finish the first
+  sentence) or a punch; title = same paradox. The winner pigeon Short sat at ~1,550 views after 5 h (same as our test
+  batch) and then passed it; the first batch decides. Our pigeon Short asked its first question at 21 s and ended on a
+  moral. Use the "concept card" at the end of that file before every script. CHANNEL_STYLE.md still unchanged until
+  the owner agrees.

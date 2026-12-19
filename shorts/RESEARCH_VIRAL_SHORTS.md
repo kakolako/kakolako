@@ -45,3 +45,54 @@ animated history) and 4 transcripts. 40 credits spent, 110 left (renew 19 Jan 20
 2. Brazil central bank tunnel behind a fake lawn company (same family as "rented the same bank" 607K).
 3. Habakkuk, the ice aircraft carrier (hot right now, but Voggle posted 18 Dec and PolySoldier earlier, so only with a
    new angle).
+
+---
+
+# Part 2: watched, not just read (19 Dec 2026, 60 more credits, 50 left)
+
+vidIQ "watched" 4 winners and our own pigeon Short, scene by scene (AI analysis: timestamps and cut counts are
+approximate). Plus the winner's top comments and its daily view curve.
+
+## Side by side
+| | Winner "Three pigeons vote" | Our pigeon Short (`cnawYhGUezQ`) |
+|---|---|---|
+| Length / shots / s per shot | 59 s / 21 / 2.8 | 66 s / 20 / 3.25 |
+| Frame 1 | the absurd image itself: 3 pigeons in coats and hats flying a bomb | workbench with a nose cone, a scientist leans in |
+| First question | **at 4-6 s**, "But why three?", with a green question-mark effect | at **21-26 s**, "chickens driving tanks?" |
+| Story shape | ONE puzzle (why three?) answered by ONE mechanism (they vote, 2 of 3 must agree) | a story: grant, mockery, test, cancelled, revived |
+| Ending | "And that's the reason..." completes line 1 into one sentence: **a seamless loop** | moral line "The pigeons were ready. The humans weren't." |
+
+## The concept (what the winners share)
+1. **Frame 1 is an absurd image that is a question the viewer cannot answer** (3 pigeons flying a bomb; a man
+   tattooing a servant's head; a man bricking up his own window).
+2. **The question is spoken early (by about 5 s) and shown** (visual cue on the word).
+3. **One mechanism answers it.** Not a biography. The answer arrives at the end in one clear picture.
+4. **Obstacles escalate with visible counters** (haircut: DAY 3, DAY 30, DAY 60, DAY 93; labels "1,600 MILES / 111
+   STATIONS / 90 DAYS"). The viewer always knows how far in the story is.
+5. **A new picture on every spoken beat** (2.7-3.2 s per shot in the three Shorts that are about 1 minute or less).
+6. **Ending = a loop or a punch.** Pigeons: the last words finish the first sentence. Haircut: "One haircut. Fifty
+   years of war."
+7. **The title is the same paradox as frame 1**, so the video is the answer to its own title.
+8. Costumed or characterful details (coats and hats on the pigeons) became the top jokes in the comments.
+
+## Numbers that matter
+- The winner's curve: 301 views at publish, **1,550 after about 5 hours (the same ~1,400 test batch our videos got)**,
+  117,929 by the next evening, 412K on day 3, 1.2M on day 4, 4.4M on day 22, still 2-10K views/hour after 3 weeks.
+  It stalled exactly where ours stalled, then passed the test batch. So the first batch decides everything, and the
+  first batch is judged by the first seconds and by how many stay to the end.
+- Cut speed is NOT our gap: 3.25 s per shot against 2.8 s. The gap is frame 1, when the question arrives, and the
+  ending.
+- Top comment (2.2K likes) added the outcome the video left out ("it was cancelled in 1944"). Inference, not
+  measured: an unanswered detail makes viewers write comments.
+
+## Inference, not proof
+The loop probably raises average watch time above 100 % because viewers see the ending flow into the start. We cannot
+see the winner's retention graph. Check our own: Studio, Analytics, Reach, "viewed vs swiped away", after each video.
+
+## Concept card (fill in before writing any script)
+1. Absurd image for frame 1 (one sentence, drawable):
+2. The question it raises (up to 6 words, spoken by 5 s, with a visual cue):
+3. The one mechanism that answers it (one picture):
+4. Three escalating obstacles, each with a counter or label on screen:
+5. Loop line: the last words must finish the first sentence:
+6. Title = the same paradox, 4-10 words, no hashtag row:
