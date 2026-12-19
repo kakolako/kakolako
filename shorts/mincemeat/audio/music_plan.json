@@ -1,0 +1,197 @@
+{
+ "model_id": "music_v1",
+ "composition_plan": {
+  "positive_global_styles": [
+   "instrumental",
+   "1940s British espionage thriller film score",
+   "tense and clever",
+   "pulsing low strings ostinato",
+   "ticking clock percussion",
+   "celesta secret motif",
+   "muted horn and bass clarinet",
+   "F minor",
+   "100 bpm",
+   "arrangement leaves room for a narrator"
+  ],
+  "negative_global_styles": [
+   "vocals",
+   "singing",
+   "choir",
+   "lyrics",
+   "hip-hop",
+   "808",
+   "electronic synth",
+   "rock drums",
+   "jazz swing",
+   "music box",
+   "glockenspiel",
+   "marching band"
+  ],
+  "sections": [
+   {
+    "section_name": "Hook",
+    "positive_local_styles": [
+     "starts instantly on beat one with no intro",
+     "a ticking pocket-watch percussion and a low pulsing staccato cello ostinato",
+     "a mysterious celesta motif of four notes",
+     "one sudden dark low brass stab at the very end"
+    ],
+    "negative_local_styles": [
+     "fade in",
+     "silence at start"
+    ],
+    "duration_ms": 3840,
+    "lines": []
+   },
+   {
+    "section_name": "Ridicule",
+    "positive_local_styles": [
+     "the pulse stops",
+     "sly comedic staccato bassoon and plucked double bass",
+     "a mocking muted trumpet wah-wah",
+     "light and cheeky"
+    ],
+    "negative_local_styles": [
+     "drums",
+     "big brass"
+    ],
+    "duration_ms": 5010,
+    "lines": []
+   },
+   {
+    "section_name": "The plan",
+    "positive_local_styles": [
+     "the spy theme begins",
+     "tense tremolo violins over a driving low string ostinato",
+     "bass clarinet plays a slinky minor melody",
+     "brushed snare and ticking clock"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 6800,
+    "lines": []
+   },
+   {
+    "section_name": "The body",
+    "positive_local_styles": [
+     "everything drops away",
+     "a sad, tender solo cello over soft sustained strings",
+     "quiet and respectful",
+     "then a hint of the celesta motif returns at the end, warmer"
+    ],
+    "negative_local_styles": [
+     "drums",
+     "brass"
+    ],
+    "duration_ms": 6330,
+    "lines": []
+   },
+   {
+    "section_name": "A fake life",
+    "positive_local_styles": [
+     "clever and playful espionage",
+     "plucked pizzicato strings and celesta trade the motif",
+     "light ticking clock",
+     "three small playful accents, one for each item"
+    ],
+    "negative_local_styles": [
+     "heavy drums"
+    ],
+    "duration_ms": 6250,
+    "lines": []
+   },
+   {
+    "section_name": "The briefcase",
+    "positive_local_styles": [
+     "low and secretive",
+     "tremolo low strings, a dark low piano note",
+     "a faint metallic chain clink",
+     "whisper-quiet tension"
+    ],
+    "negative_local_styles": [
+     "drums"
+    ],
+    "duration_ms": 6240,
+    "lines": []
+   },
+   {
+    "section_name": "The submarine",
+    "positive_local_styles": [
+     "night at sea",
+     "deep low drone and a distant sonar-like ping",
+     "slow timpani rumble",
+     "tension rising steadily"
+    ],
+    "negative_local_styles": [
+     "melody"
+    ],
+    "duration_ms": 5750,
+    "lines": []
+   },
+   {
+    "section_name": "Spain",
+    "positive_local_styles": [
+     "dawn, cautious",
+     "a hesitant solo oboe over the ostinato",
+     "worry grows",
+     "the music stops abruptly near the end, leaving almost silence"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 6010,
+    "lines": []
+   },
+   {
+    "section_name": "The letters were opened",
+    "positive_local_styles": [
+     "near silence",
+     "a single soft tick, then tremolo strings slowly creep upward",
+     "a quiet rising swell of suspense"
+    ],
+    "negative_local_styles": [
+     "drums",
+     "brass"
+    ],
+    "duration_ms": 4060,
+    "lines": []
+   },
+   {
+    "section_name": "Hitler fell for it",
+    "positive_local_styles": [
+     "the full spy theme returns, triumphant and driving",
+     "brass stabs, snare drum, racing strings",
+     "the celesta motif on top",
+     "a big orchestral hit at the end"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 5980,
+    "lines": []
+   },
+   {
+    "section_name": "Sicily",
+    "positive_local_styles": [
+     "proud warm brass chorale",
+     "timpani rolls",
+     "victorious but noble"
+    ],
+    "negative_local_styles": [
+     "drums kit"
+    ],
+    "duration_ms": 3790,
+    "lines": []
+   },
+   {
+    "section_name": "Closer",
+    "positive_local_styles": [
+     "quiet and moving",
+     "solo celesta plays the four-note motif slowly over soft strings",
+     "one last low cello note rings out and fades to silence"
+    ],
+    "negative_local_styles": [
+     "drums",
+     "brass"
+    ],
+    "duration_ms": 6420,
+    "lines": []
+   }
+  ]
+ }
+}
