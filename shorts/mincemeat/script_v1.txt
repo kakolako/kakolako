@@ -1,0 +1,12 @@
+Hook|In 1943, Britain's best spy was already dead.
+Ridicule|The plan sounded insane. A corpse? Carrying fake secrets? Hitler would never buy it.
+Setup|You see, the Allies were about to invade Sicily, and it was so obvious, anyone but a fool would guess it. So Britain needed Hitler looking somewhere else.
+Body|They found a homeless man who had died alone in London. Nobody claimed him. So they gave him a new name, a uniform, and a whole life.
+Life|Love letters from a fiancée who didn't exist. Used tickets from a London theatre. An angry letter from his bank about money he owed.
+Briefcase|And chained to his wrist, a briefcase with secret letters between generals: the real target was Greece. Sicily was just a trick.
+Drop|One night in April, a submarine slipped him into the sea off Spain. Spain was neutral, but full of German spies.
+Wrong|A fisherman found him at dawn. But two weeks later, Spain handed the briefcase back to the British, still sealed. Had nobody read it?
+Turn|Then the British checked the letters. They had been opened, read, and carefully sealed again.
+Reveal|Hitler fell for it. He sent tanks and troops to Greece and Sardinia. A message reached Churchill: the fish had swallowed the bait.
+Payoff|In July, the Allies landed in Sicily and took the island in thirty-eight days.
+Closer|He was buried in Spain under a name that wasn't his. Nobody noticed him alive. Dead, he fooled Hitler.
