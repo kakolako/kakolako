@@ -7,3 +7,7 @@ shorts/*/audio/*.m4a
 shorts/*/film/node_modules
 shorts/*/film/out/
 shorts/*/film/public/mix.wav
+shorts/*/short/*.mp4
+shorts/*/short/*.mp3
+shorts/*/short/patch/
+shorts/*/short/score_short_stems/
