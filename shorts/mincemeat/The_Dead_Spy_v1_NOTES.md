@@ -65,4 +65,8 @@ The wrong-way beat (the fisherman, then "still sealed. Had nobody read it?") run
 - **Still reviews:** eleven rounds, logged in `PRODUCTION_BRIEF.md`; a still of every shot was reviewed after the last fixes.
 - **Camera bounds:** `film/tools/mcam_check.ts` found no camera inside a floor, wall, desk, the map, the ground or the water (closest 0.12 m).
 - **Overlap checks:** `film/tools/overlap_check.ts` is clean; `film/tools/audit.mjs` ran on every third frame. The real faults (planners in the table end, the planners overlapping each other, the body against the boat, the officers at the desk corners) are fixed; the flags kept on purpose are listed in the brief.
-- **Final video:** (filled in after the render)
+- **Final video:** h264 1080x1920 at 30 fps, 1994 frames, 66.47 s; AAC 256k. Loudness -14.2 LUFS, LRA 2.0 LU, true peak -1.5 dBFS. 26 frames sampled across the film (one per shot) match the words spoken at those moments.
+- **Not verified:**
+  - The narration word for word (no transcription available here).
+  - How the voice, the score and the effects sound (checked only by measurement).
+  - Motion, seen only in stills and sampled frames.
