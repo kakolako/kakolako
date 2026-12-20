@@ -24,6 +24,7 @@ export type Mouth = 'line' | 'smirk' | 'o' | 'squiggle' | 'teeth' | 'grin' | 'sm
 export type Hat = 'kerchief' | 'bicorne' | 'crown' | 'bearskin' | 'shako' | 'mitre' | 'top' | 'bowler' | 'cap' | 'deer' | 'bonnet' | 'beanie' | 'peaked' | 'dixie' | 'nightcap' | 'chef' | 'hood' | 'coif' | 'visor' | 'adrian' | 'stahlhelm' | 'khan' | 'mongol' | 'helmM' | 'scarfM' | 'turban' | 'kimtop' | 'workcap' | 'kpacap' | 'porkpie' | 'pillbox' | 'fedora' | 'brodie' | 'forage' | 'slouch' | 'souwester' | 'tricorn' | 'monmouth' | 'pile' | 'watchcap' | 'parkahood' | 'none';
 export type Prop = 'plate' | 'globe' | 'net' | 'book' | 'cue' | 'cheques' | 'letter' | 'umbrella' | 'stick' | 'placard' | 'paper' | 'mug' | 'rope' | 'bucket' | 'pencil' | 'telescope' | 'cup' | 'cards' | 'ukulele' | 'gavel' | 'newspaper' | 'fork' | 'pointer' | 'pipe' | 'chalk' | 'finger' | 'tray' | 'trayEmpty' | 'paddle' | 'cash' | 'bill' | 'flask' | 'egg' | 'posy' | 'juniper' | 'towel' | 'candle' | 'loaf' | 'cabbage' | 'bottle' | 'coin' | 'coinCup' | 'coke' | 'phone' | 'sign' | 'planner' | 'scroll' | 'hoe' | 'wheat' | 'charcoal' | 'books' | 'toise' | 'quill' | 'snowball' | 'straw' | 'cushion' | 'cushionCrown' | 'crownHeld' | 'flag' | 'hanky' | 'bow' | 'flask' | 'spear' | 'torch' | 'scrollM' | 'aaruul' | 'silk' | 'ingot' | 'whip' | 'figure' | 'lamp' | 'watch' | 'three' | 'snap' | 'ladle' | 'bundles' | 'rifle' | 'spade' | 'sack' | 'grenade' | 'letterpad' | 'musket' | 'musketAim' | 'log' | 'shovel' | 'axe' | 'sword' | 'usflag' | 'csflag' | 'stone' | 'flashlight' | 'spray' | 'tape' | 'loupe' | 'nokia' | 'packet' | 'swab' | 'cuffs' | 'brush' | 'scraper' | 'keys' | 'camera' | 'film' | 'fivers' | 'fiver' | 'lantern' | 'jacket' | 'none';
 export type CharSpec = {
+  bare?: boolean;   // no clothes on the body (a bather): skin, a soft chest line and a navel instead of a shirt front
   coat: string; trousers: string; accent: string; hat?: Hat; hatCol?: string;
   beard?: string; specs?: boolean; chops?: boolean; mustache?: boolean;
   eyes: Eyes; mouth: Mouth; brow: number; look?: number;
@@ -1137,6 +1138,10 @@ function drawCharInner(g: CanvasRenderingContext2D, s: CharSpec) {
     kitBody(g, s, LINE);
   } else if (s.back) { // back of a coat: a centre seam
     g.strokeStyle = 'rgba(0,0,0,0.28)'; g.lineWidth = 3; g.beginPath(); g.moveTo(128, 192); g.lineTo(128, 292); g.stroke();
+  } else if (s.bare) { // a bare body: two soft chest arcs and a navel, no collar, buttons or seams
+    g.strokeStyle = 'rgba(120,70,50,0.45)'; g.lineWidth = 3; g.lineCap = 'round';
+    g.beginPath(); g.arc(104, 208, 20, 0.35, 2.6); g.stroke(); g.beginPath(); g.arc(152, 208, 20, 0.54, 2.8); g.stroke();
+    g.beginPath(); g.ellipse(128, 262, 3.5, 5, 0, 0, 7); g.stroke();
   } else {
     g.fillStyle = s.accent; g.beginPath(); g.moveTo(108, 188); g.lineTo(148, 188); g.lineTo(140, 286); g.lineTo(116, 286); g.closePath(); g.fill();
     g.fillStyle = '#FBF6EA'; g.beginPath(); g.moveTo(114, 186); g.lineTo(142, 186); g.lineTo(128, 214); g.closePath(); g.fill();
@@ -1144,7 +1149,7 @@ function drawCharInner(g: CanvasRenderingContext2D, s: CharSpec) {
     g.fillStyle = lk ? LINE : 'rgba(0,0,0,0.45)'; for (const yy of [234, 256, 278]) { g.beginPath(); g.arc(128, yy, lk ? 4 : 3.5, 0, 7); g.fill(); }
   }
   if (isDeel(s) && !s.back) mongolBody(g, s, LINE);
-  if (lk && !s.back) { // Locked-look pass: cloth that reads as cloth: a fine twill, a stitched hem, trim per outfit
+  if (lk && !s.back && !s.bare) { // Locked-look pass: cloth that reads as cloth: a fine twill, a stitched hem, trim per outfit
     g.strokeStyle = 'rgba(0,0,0,0.075)'; g.lineWidth = 1.5;
     for (let k = -150; k < 150; k += 5) { g.beginPath(); g.moveTo(60 + k, 178); g.lineTo(60 + k + 140, 318); g.stroke(); }
     g.strokeStyle = 'rgba(255,255,255,0.4)'; g.lineWidth = 1.6; g.setLineDash([5, 4]);

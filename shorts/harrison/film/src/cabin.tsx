@@ -3,6 +3,7 @@
 // bulkheads, a gun lashed under canvas, the chart table with the chart, dividers, parallel rule and the logbook, H4's box, a
 // tell-tale compass hanging from the beams, a swinging lantern. Out of the windows: the moonlit Atlantic, or Jamaica by day.
 import React, { useMemo } from 'react';
+import { boxGeo } from './bevel';
 import * as THREE from 'three';
 import { V3, CAB_W, CTABLE, CTABLE_TOP, LANTERN, LOGBOOK, WATCHBOX, T, palIdOf, shotNo, clamp, rnd } from './cues';
 import { tm } from './tex3';
@@ -120,7 +121,7 @@ const logTex = (k: number) => ct('cabLog' + k, 1024, 720, (g, r) => {
 });
 
 // ---------------------------------------------------------------- pieces
-const Box: React.FC<{ p: V3; s: V3; m: THREE.Material; r?: V3; cast?: boolean }> = ({ p, s, m, r = [0, 0, 0], cast = true }) => <mesh position={p} rotation={r} material={m} castShadow={cast} receiveShadow><boxGeometry args={s} /></mesh>;
+const Box: React.FC<{ p: V3; s: V3; m: THREE.Material; r?: V3; cast?: boolean }> = ({ p, s, m, r = [0, 0, 0], cast = true }) => <mesh position={p} rotation={r} material={m} castShadow={cast} receiveShadow geometry={boxGeo(s)} />;
 const oakM = () => tm('cabOak', null, { color: '#6A4A2E', rough: 0.5, bump: 0.6 });
 const beamM = () => tm('cabBeam', null, { color: '#4A3424', rough: 0.6 });
 const paintM = () => tm('cabPaint', plasterTex('#C8D2B0'), { rough: 0.6, rep: [2, 1], bump: 0.6 });

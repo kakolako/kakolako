@@ -3,6 +3,7 @@
 // pull-down screen for the pitch, three brass pendants over the table, a spinning CD tower in the corner that falls over.
 // Visible lights: the three pendants, the screen, the glass wall.
 import React, { useMemo } from 'react';
+import { boxGeo } from './bevel';
 import * as THREE from 'three';
 import { V3, BRD, BRD_W, TABLE, SCREEN, PENDANTS, CD_TOWER, CAKE, CASH, T, prog, rnd, shotNo, clamp, s as ws } from './cues';
 import { tm, gm } from './tex3';
@@ -26,7 +27,7 @@ export const brdFx = (t: number): { pos: V3; col: string; i: number; rim?: numbe
   ];
 };
 
-const Box: React.FC<{ p: V3; s: V3; m: THREE.Material; r?: V3; cast?: boolean }> = ({ p, s, m, r = [0, 0, 0], cast = true }) => <mesh position={p} rotation={r} material={m} castShadow={cast} receiveShadow><boxGeometry args={s} /></mesh>;
+const Box: React.FC<{ p: V3; s: V3; m: THREE.Material; r?: V3; cast?: boolean }> = ({ p, s, m, r = [0, 0, 0], cast = true }) => <mesh position={p} rotation={r} material={m} castShadow={cast} receiveShadow geometry={boxGeo(s)} />;
 
 // a high-back black leather executive chair, its back to +z (pulled out a little, turned)
 const Exec: React.FC<{ p: V3; ry: number }> = ({ p, ry }) => {

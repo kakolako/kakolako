@@ -8,8 +8,12 @@
 // Cuts, faces and camera moves are tied to words (words.json from the voice take), never to fixed seconds.
 import words from './words.json';
 
-export const FPS = 30;
-const WD = words as { w: string; s: number; e: number }[];
+export const FPS = 60;
+// v2: the acting, blinks and camera jolts keep their 30 fps timing in seconds
+export const BASE_FPS = 30;
+const WD = words as { w: string; s: number; e: number; cut?: boolean }[];
+// v2: words dropped from a cut sit on their seam; nothing is triggered by them
+const CUTW = new Set(WD.filter((w) => w.cut).flatMap((w) => [w.s, w.e]));
 export const s = (i: number) => WD[i].s, e = (i: number) => WD[i].e;
 export const DURATION = Math.round((e(WD.length - 1) + 1.15) * FPS) / FPS;   // the last word lands 1.15 s before the end
 
@@ -329,7 +333,7 @@ export const camAt = (t: number) => {
   const p: V3 = [gg((k) => k.p[0]), gg((k) => k.p[1]), gg((k) => k.p[2])];
   const l: V3 = [gg((k) => k.l[0]), gg((k) => k.l[1]), gg((k) => k.l[2])];
   let r = gg((k) => k.r ?? 0);
-  for (const [tj, a] of JOLTS) { const u = (t - tj - 0.1) * FPS; if (u >= 0 && u < 4) { const k = a * (1 - u / 4); l[0] += k * Math.sin(u * 2.7); l[1] += k * Math.cos(u * 3.1); r += k * 0.4 * Math.sin(u * 2.1); } }
+  for (const [tj, a] of JOLTS) { if (CUTW.has(tj)) continue; const u = (t - tj - 0.1) * BASE_FPS; if (u >= 0 && u < 4) { const k = a * (1 - u / 4); l[0] += k * Math.sin(u * 2.7); l[1] += k * Math.cos(u * 3.1); r += k * 0.4 * Math.sin(u * 2.1); } }
   // at sea the camera rides the swell a little (a boat-borne lens), more in the storm
   if (shotNo(t) === 26) { const a = shipWorld(p, t), b = shipWorld(l, t); p[0] = a[0]; p[1] = a[1]; p[2] = a[2]; l[0] = b[0]; l[1] = b[1]; l[2] = b[2]; }
   else if (setOf(t) === 'sea') { const k = palIdOf(t) === 'storm' ? 1 : 0.35; p[1] += k * 0.25 * Math.sin(t * 1.2 + 0.4); r += k * 0.025 * Math.sin(t * 0.8); }

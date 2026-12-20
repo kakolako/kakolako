@@ -2,8 +2,8 @@
 // dead still between accents; every action is a slow wind-up, a short fast move, then a hold (act()).
 // Ids carry the shot number, so the motion filter never blends poses across a cut. The narrator carries the story: nobody's mouth moves.
 import { CharSpec, FEET, PX } from './draw';
-import { VALET, VALET_SUIT, WATCHMAN, AMBASSADOR, HANDLER, OFFICIAL1, OFFICIAL2, SECRETARY, PRISONER1, PRISONER2, PRISONER3, CLERK } from './chars';
-import { T, V3, shotNo, clamp, lerp, cutOf, ROOM, WORKSHOP, RESIDENCE, OFFICE, CORRIDOR, BATH, K_, BED, DESK, SDESK, DOOR, TUB, STAND, PRESS, sprog } from './cues';
+import { VALET, VALET_SUIT, WATCHMAN, AMBASSADOR, AMB_BATH, HANDLER, OFFICIAL1, OFFICIAL2, SECRETARY, PRISONER1, PRISONER2, PRISONER3, CLERK } from './chars';
+import { T, V3, shotNo, takeOf, clamp, lerp, cutOf, ROOM, WORKSHOP, RESIDENCE, OFFICE, CORRIDOR, BATH, K_, BED, DESK, SDESK, DOOR, TUB, STAND, PRESS, sprog } from './cues';
 
 export type Actor = { id: string; spec: CharSpec; pos: V3; facing: 1 | -1; roll?: number; s?: number; noShadow?: boolean; lie?: boolean; air?: boolean; ground?: boolean; pivot?: number; seated?: boolean };
 
@@ -57,7 +57,7 @@ const fan = (t: number, ph = 0): F => ({ armR: 1.25 + 0.1 * Math.max(0, Math.sin
 export function castAt(t: number, _cam: V3): Actor[] {
   const n = shotNo(t);
   const out: Actor[] = [];
-  const id = (x: string) => x + '_' + n;
+  const id = (x: string) => x + '_' + takeOf(n);   // v2: one id per take, so a shot without a cut keeps its actors' motion
   const c0 = cutOf(n), c1 = cutOf(n + 1);
   const ro = (x: number, z: number, y = 0): V3 => K_(ROOM, x, y, z), ws = (x: number, z: number): V3 => K_(WORKSHOP, x, 0, z);
   const re = (x: number, z: number): V3 => K_(RESIDENCE, x, 0, z), of = (x: number, z: number): V3 => K_(OFFICE, x, 0, z);
@@ -67,14 +67,17 @@ export function castAt(t: number, _cam: V3): Actor[] {
   switch (n) {
     case 1: { onBed(VALET, beats(t, [[0, 'joy', { look: 0.3 }], [T.secrets, 'smug', { look: 0.4 }], [T.fortune, 'joy', { look: 0.2 }]]), fan(t)); break; }
     case 2: { onBed(VALET, beats(t, [[0, 'joy', { look: 0.3 }], [T.catch, 'stunned', { look: -0.2 }]]), t < T.catch + 0.3 ? fan(t) : { armR: 0.9, bendR: 45, propR: 'fivers' as const }); break; }
-    case 3: { // the ambassador by his fire, reading
-      out.push({ id: id('amb'), pos: re(-2.2, -0.1), facing: 1, spec: mix(AMBASSADOR, face('calm', { look: 0.5 }), { armR: 1.1, bendR: 60, propR: 'paper' }, life(t, 0.8, 0.5)) });
+    case 3: { // the ambassador in his study, reading, where he will stand for the hiring (v2: one take with S4)
+      out.push({ id: id('amb'), pos: re(-1.05, -0.55), facing: 1, spec: mix(AMBASSADOR, face('calm', { look: 0.5 }), { armR: 1.1, bendR: 60, propR: 'paper' }, life(t, 0.8, 0.5)) });
       break;
     }
     case 4: { // the hiring: the valet bows on "valet", the ambassador gives a small nod
       const bow = act(t, T.valet - 0.1, 0.35, 0.18);
-      out.push({ id: id('amb'), pos: re(-1.05, -0.55), facing: 1, spec: mix(AMBASSADOR, beats(t, [[0, 'calm', { look: 0.5 }], [T.hires, 'smug', { look: 0.5 }]]), { armL: 0.2, armR: 0.25 }, life(t, 0.8, 0.5)) });
-      out.push({ id: id('valet'), pos: re(0.05, -0.45), facing: -1, spec: mix(VALET, beats(t, [[0, 'calm', { look: -0.4 }], [T.valet, 'smug', { look: -0.6 }]]), { lean: -0.32 * clamp(bow) * (1 - sprog(t, T.valet + 0.6, T.valet + 0.9)), armL: 0.15, armR: 0.5, bendR: 90, propR: 'towel' }, life(t, 0.3, 0.5)) });
+      const lower = sprog(t, T.hires - 0.45, T.hires - 0.1);
+      out.push({ id: id('amb'), pos: re(-1.05, -0.55), facing: 1, spec: mix(AMBASSADOR, beats(t, [[0, 'calm', { look: 0.5 }], [T.hires, 'smug', { look: 0.5 }]]), { armL: 0.2, armR: lerp(1.1, 0.3, lower), bendR: lerp(60, 20, lower), propR: 'paper' }, life(t, 0.8, 0.5)) });
+      // v2: the valet walks in from the right (no cut from S3) and stops before the bow
+      const wu = sprog(t, c0 + 0.1, T.valet - 0.45), walking = wu > 0.01 && wu < 0.99;
+      out.push({ id: id('valet'), pos: re(lerp(1.15, 0.05, wu), lerp(0.35, -0.45, wu)), facing: -1, spec: mix(VALET, beats(t, [[0, 'calm', { look: -0.4 }], [T.valet, 'smug', { look: -0.6 }]]), { lean: -0.32 * clamp(bow) * (1 - sprog(t, T.valet + 0.6, T.valet + 0.9)), armL: 0.15, armR: 0.5, bendR: 90, propR: 'towel' }, walking ? (({ legL, legR, headDY }) => ({ legL, legR, headDY }))(walk(t, 0, 0.5)) : {}, life(t, 0.3, 0.5)) });
       break;
     }
     case 5: { // the valet turns on the taps, then stops and listens (the face turns toward the door)
@@ -83,7 +86,7 @@ export function castAt(t: number, _cam: V3): Actor[] {
       break;
     }
     case 6: { // the ambassador soaks (sunk in the tub, only head and shoulders over the rim); the valet presses the keys into wax
-      out.push({ id: id('amb'), pos: ba(TUB.x - 0.2, TUB.z - 0.05, -0.33), facing: 1, noShadow: true, spec: mix(AMBASSADOR, face('warm', { look: 0.3 }), { armL: 0.2, armR: 0.2 }, life(t, 0.8, 0.4)) });
+      out.push({ id: id('amb'), pos: ba(TUB.x - 0.2, TUB.z - 0.05, -0.33), facing: 1, noShadow: true, spec: mix(AMB_BATH, face('warm', { look: 0.3 }), { armL: 0.2, armR: 0.2 }, life(t, 0.8, 0.4)) });
       const press = act(t, T.presses, 0.3, 0.12);
       out.push({ id: id('valet'), pos: ba(STAND.x + 0.02, STAND.z - 0.5), facing: 1, spec: mix(VALET, beats(t, [[0, 'sly', { look: 0.6 }], [T.presses, 'focus', { look: 0.2, headDY: 5 }], [T.wax, 'smug', { look: -0.4 }]]), { armR: 0.95, bendR: 60, propR: 'keys', bodyY: 4 * clamp(press), lean: 0.08 }, life(t, 0.3, 0.4)) });
       break;
@@ -101,6 +104,11 @@ export function castAt(t: number, _cam: V3): Actor[] {
       const st = act(t, T.trap, 0.3, 0.1);
       out.push({ id: id('o1'), pos: of(DESK.x - 0.6, DESK.z - 0.8), facing: -1, spec: mix(OFFICIAL1, beats(t, [[0, 'think', { look: 0.6 }], [T.tooGood, 'stern', { look: 0.5 }], [T.trap, 'sneer', { look: 0.3 }]]), { armR: lerp(0.4, 0.95, clamp(st)), bendR: 40, armL: 0.3, lean: 0.12 }, life(t, 1.1, 0.5)) });
       out.push({ id: id('o2'), pos: of(DESK.x + 0.8, DESK.z - 0.6), facing: -1, spec: mix(OFFICIAL2, beats(t, [[0, 'stern', { look: -0.5 }], [T.tooGood, 'sneer', { look: -0.6 }]]), { armL: 0.9, bendL: 80, armR: 0.9, bendR: 80 }, life(t, 2.1, 0.5)) });
+      break;
+    }
+    case 10: { // v2: one take with S9: the officials stay over the desk while the camera cranes down onto the papers
+      out.push({ id: id('o1'), pos: of(DESK.x - 0.6, DESK.z - 0.8), facing: -1, spec: mix(OFFICIAL1, beats(t, [[0, 'sneer', { look: 0.3 }], [T.overlord, 'stunned', { look: 0.2, headDY: 6 }]]), { armR: 0.95, bendR: 40, armL: 0.3, lean: 0.12 }, life(t, 1.1, 0.5)) });
+      out.push({ id: id('o2'), pos: of(DESK.x + 0.8, DESK.z - 0.6), facing: -1, spec: mix(OFFICIAL2, beats(t, [[0, 'sneer', { look: -0.6 }], [T.overlord, 'think', { look: -0.5, headDY: 6 }]]), { armL: 0.9, bendL: 80, armR: 0.9, bendR: 80 }, life(t, 2.1, 0.5)) });
       break;
     }
     case 11: { // and Berlin ignores it: the file goes in the drawer, a yawn
@@ -125,18 +133,13 @@ export function castAt(t: number, _cam: V3): Actor[] {
       out.push({ id: id('valet'), pos: ro(BED.x + 0.2, BED.z + 0.85), facing: 1, spec: mix(VALET, beats(t, [[0, 'joy', { look: 0.3 }], [T.or, 'doubt', { look: -0.3 }]]), { lean: -0.12 * clamp(back), armL: lerp(0.5, 2.3, clamp(back)) - (t > T.or ? 1.0 * sprog(t, T.or, T.or + 0.4) : 0), armR: lerp(0.5, 2.3, clamp(back)) - (t > T.or ? 1.0 * sprog(t, T.or, T.or + 0.4) : 0), bendL: 30, bendR: 30, propR: 'fivers' }, life(t, 0.3, 0.6)) });
       break;
     }
-    case 15: { // the print shop: one prisoner works the press, one pegs sheets on the line, one counts at the table
+    case 15: case 16: { // v2: S16 is the same take as S15 (no cut to the bank) // the print shop: one prisoner works the press, one pegs sheets on the line, one counts at the table
       out.push({ id: id('p1'), pos: ws(PRESS.x - 0.45, PRESS.z + 0.75), facing: 1, spec: mix(PRISONER1, face('grave', { look: 0.4 }), { armR: 1.0 + 0.15 * Math.max(0, Math.sin(t * 3)), bendR: 40, armL: 0.9, bendL: 40, lean: 0.2 }, life(t, 0.3, 0.4)) });
       out.push({ id: id('p2'), pos: ws(1.5, 0.95), facing: -1, spec: mix(PRISONER2, face('tired', { look: 0.5 }), { armL: 2.25, bendL: 25, armR: 2.1, bendR: 25 }, life(t, 1.3, 0.4)) });
       out.push({ id: id('p3'), pos: ws(-2.4, -1.95), facing: 1, spec: mix(PRISONER3, face('focus', { look: 0.5, headDY: 6 }), { armR: 0.9, bendR: 60, armL: 0.8, bendL: 60, lean: 0.22 }, life(t, 2.3, 0.4)) });
       break;
     }
-    case 16: { // the bank: the clerk holds a fiver up to the lamp and shakes his head; the man across the counter is stunned
-      const shake = t > T.star ? 0.08 * Math.sin((t - T.star) * 14) * (1 - sprog(t, T.star + 0.5, T.star + 0.8)) : 0;
-      out.push({ id: id('clerk'), pos: of(DESK.x + 0.2, DESK.z - 0.78), facing: -1, spec: mix(CLERK, beats(t, [[0, 'focus', { look: 0.6 }], [T.star, 'stern', { look: -0.4 }]]), { armR: 1.65, bendR: 30, propR: 'fiver', armL: 0.3, headRot: shake }, life(t, 1.1, 0.4)) });
-      out.push({ id: id('valet'), pos: of(DESK.x - 0.4, DESK.z + 0.95), facing: 1, spec: mix(VALET_SUIT, beats(t, [[0, 'proud', { look: 0.4 }], [T.paid, 'stunned', { look: 0.4 }], [T.them, 'hurt', { look: 0.3 }]]), { armL: 0.25, armR: 0.25 }, life(t, 0.3, 0.4)) });
-      break;
-    }
+    // (v1's S16 at the bank counter was cut in v2: the print-shop take runs on instead)
     case 17: { // years later: the watchman, lantern in one hand, his letter in the other
       out.push({ id: id('watch'), pos: co(-0.4, 0.0), facing: 1, spec: mix(WATCHMAN, beats(t, [[0, 'tired', { look: 0.5 }], [T.asking, 'hurt', { look: 0.6 }]]), { armL: 0.55, bendL: 50, propL: 'lantern', armR: 1.1, bendR: 70, propR: 'letter' }, life(t, 0.3, 0.4)) });
       break;

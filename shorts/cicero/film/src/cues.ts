@@ -8,7 +8,9 @@
 //   bath       the ambassador's tiled bathroom: claw-foot tub, steam, a marble wash stand                        origin x = 3000
 import words from './words.json';
 
-export const FPS = 30;
+export const FPS = 60;
+// the acting, blinks and camera jolts were written on a 30 fps grid; they keep that timing in seconds whatever FPS is
+export const BASE_FPS = 30;
 const WD = words as { w: string; s: number; e: number }[];
 export const s = (i: number) => WD[i].s, e = (i: number) => WD[i].e;
 export const DURATION = Math.round((e(WD.length - 1) + 1.15) * FPS) / FPS;
@@ -43,7 +45,7 @@ export const SHOTS: [number, SetId, PalId, string][] = [
   [103, 'residence', 'study', 'S13 the valet hangs up the white jacket and walks out'],
   [108, 'room', 'roomNight', 'S14 rich: lying back on the notes; or so he thinks'],
   [114, 'workshop', 'workshop', 'S15 after the war, the truth: prisoners forging pounds on a press'],
-  [129, 'office', 'bank', 'S16 a bank clerk holds a fiver to the lamp; he is stunned'],
+  [129, 'workshop', 'workshop', 'S16 (v2: no cut) the print-shop dolly goes on past the press to the stacks of forged notes'],
   [136, 'corridor', 'watch', 'S17 years later: a night watchman with a lantern and a letter'],
   [148, 'room', 'roomNight', 'S18 closer: the same room; the fivers slide out of his hand'],
 ];
@@ -54,6 +56,11 @@ export const shotNo = (t: number) => { const c = CUTS(); let n = 1; for (let i =
 export const cutOf = (n: number) => (n > CUTS().length ? DURATION : CUTS()[n - 1]);
 export const setOf = (t: number): SetId => SHOTS[shotNo(t) - 1][1];
 export const palIdOf = (t: number): PalId => SHOTS[shotNo(t) - 1][2];
+// v2 (owner, 20 Dec 2026: fewer cuts): these shot starts are NOT cuts; the camera flows on from the shot before in one take.
+// The shot numbers stay (acting beats and set dressing are keyed to them), but the cast keeps one id per take.
+export const SOFT = new Set([2, 4, 10, 16]);
+export const takeOf = (n: number): number => (SOFT.has(n) ? takeOf(n - 1) : n);
+export const HARD_CUTS = () => CUTS().filter((_, i) => !SOFT.has(i + 1));
 
 export const T = {
   sold: s(1), nazis: s(3), secrets: s(6), fortune: s(9), then: s(10), catch: s(13), back: s(14), turkey: s(19), amb: s(22), hires: s(23),
@@ -109,16 +116,14 @@ const K = (): Key[] => {
   return [
     // S1 "He sold the Nazis Britain's biggest secrets for a fortune.": over the heaped bed to the valet fanning notes; a slow push
     { t: c(1), p: ro(0.6, 1.35, 3.1), l: ro(BED.x, 0.85, BED.z), f: 50, cut: true, ap: 8, fd: 3.3 },
-    { t: end(1), p: ro(0.25, 1.2, 2.1), l: ro(BED.x, 0.95, BED.z), f: 46, ap: 9, fd: 2.3 },
-    // S2 "Then came the catch.": close on his face; a slow creep in
-    { t: c(2), p: ro(BED.x + 0.75, 1.5, BED.z + 2.35), l: ro(BED.x + 0.15, 1.42, BED.z + 0.8), f: 44, cut: true, ap: 12, fd: 1.65 },
-    { t: end(2), p: ro(BED.x + 0.62, 1.5, BED.z + 2.1), l: ro(BED.x + 0.15, 1.42, BED.z + 0.8), f: 40, ap: 13, fd: 1.4 },
-    // S3 "Back in 1943.": the panelled study, fire lit; dolly forward past the desk
-    { t: c(3), p: re(1.8, 1.7, 4.4), l: re(-0.4, 1.3, -1.4), f: 54, cut: true, ap: 6, fd: 5 },
-    { t: end(3), p: re(1.4, 1.6, 3.6), l: re(-0.6, 1.25, -1.4), f: 52, ap: 7, fd: 4.4 },
-    // S4 "In Turkey, the British ambassador hires a new valet.": a two-shot, the valet bows
-    { t: c(4), p: re(-0.2, 1.4, 3.0), l: re(-0.5, 1.15, -0.4), f: 48, cut: true, ap: 8, fd: 3.3 },
-    { t: end(4), p: re(-0.1, 1.38, 2.5), l: re(-0.5, 1.15, -0.4), f: 46, ap: 9, fd: 2.8 },
+    // S2 (v2: same take) "Then came the catch.": the push goes on, rising, into the close on his face
+    { t: c(2), p: ro(0.3, 1.35, 1.85), l: ro(BED.x + 0.05, 1.15, BED.z + 0.35), f: 46, ap: 9, fd: 2.3 },
+    { t: end(2), p: ro(BED.x + 0.72, 1.5, BED.z + 2.55), l: ro(BED.x + 0.15, 1.3, BED.z + 0.8), f: 44, ap: 12, fd: 1.85 },   // v2: not so tight (owner: no over-zoom)
+    // S3 "Back in 1943.": the panelled study, fire lit, the ambassador reading; one long dolly forward that becomes...
+    { t: c(3), p: re(1.8, 1.7, 4.4), l: re(-0.6, 1.3, -1.2), f: 54, cut: true, ap: 6, fd: 5.5 },
+    // S4 (v2: same take) "In Turkey, the British ambassador hires a new valet.": ...the two-shot; the valet walks in and bows
+    { t: c(4), p: re(0.9, 1.55, 3.6), l: re(-0.5, 1.2, -0.6), f: 50, ap: 7, fd: 4.4 },
+    { t: end(4), p: re(-0.3, 1.42, 3.1), l: re(-0.5, 1.15, -0.5), f: 48, ap: 8, fd: 3.5 },   // v2: a two-shot that keeps both men whole
     // S5 "He runs the bath, and listens.": the tub and the steam, the valet at the taps; push in
     { t: c(5), p: ba(-0.4, 1.6, 2.9), l: ba(TUB.x + 0.4, 0.95, TUB.z + 0.2), f: 52, cut: true, ap: 8, fd: 3.2 },
     { t: end(5), p: ba(-0.1, 1.5, 2.4), l: ba(TUB.x + 0.5, 1.0, TUB.z + 0.2), f: 48, ap: 9, fd: 2.7 },
@@ -137,9 +142,10 @@ const K = (): Key[] => {
     { t: c(9), p: of(1.6, 1.55, 2.7), l: of(0.55, 1.2, -0.6), f: 52, cut: true, ap: 8, fd: 3.2 },
     { t: end(9), p: of(1.3, 1.5, 2.2), l: of(0.55, 1.15, -0.6), f: 50, ap: 9, fd: 2.8 },
     // S10 "Then one code word keeps showing up: Overlord. The plan for D-Day.": top-down on the papers, pushing to the word
-    { t: c(10), p: of(DESK.x - 0.45, 1.85, DESK.z + 0.6), l: of(DESK.x - 0.45, 0.78, DESK.z + 0.05), f: 50, cut: true, ap: 10, fd: 1.15 },
+    // (v2: same take as S9) the camera cranes up over the officials' shoulders and down onto the papers
+    { t: c(10) + 1.0, p: of(DESK.x - 0.45, 1.85, DESK.z + 0.6), l: of(DESK.x - 0.45, 0.78, DESK.z + 0.05), f: 50, ap: 10, fd: 1.15 },
     { t: T.overlord, p: of(DESK.x - 0.4, 1.4, DESK.z + 0.32), l: of(DESK.x - 0.4, 0.78, DESK.z + 0.06), f: 44, ap: 11, fd: 0.68 },
-    { t: end(10), p: of(DESK.x - 0.6, 1.6, DESK.z - 2.0), l: of(-0.3, 1.55, -2.5), f: 46, ap: 9, fd: 0.9 },
+    { t: end(10), p: of(DESK.x - 0.4, 1.3, DESK.z + 0.3), l: of(DESK.x - 0.4, 0.78, DESK.z + 0.06), f: 42, ap: 11, fd: 0.6 },
     // S11 "And Berlin ignores it.": the official shuts the file in the drawer, leans back
     { t: c(11), p: of(-1.2, 1.4, 2.2), l: of(DESK.x + 0.1, 1.0, DESK.z - 0.4), f: 48, cut: true, ap: 9, fd: 2.6 },
     { t: end(11), p: of(-1.05, 1.38, 2.0), l: of(DESK.x + 0.1, 1.0, DESK.z - 0.4), f: 46, ap: 9, fd: 2.4 },
@@ -157,9 +163,8 @@ const K = (): Key[] => {
     { t: c(15), p: ws(-2.2, 1.6, 3.4), l: ws(-0.4, 1.3, -1.6), f: 54, cut: true, ap: 7, fd: 4.3 },
     { t: T.prisoners, p: ws(-0.9, 1.45, 2.4), l: ws(PRESS.x, 1.0, PRESS.z), f: 50, ap: 8, fd: 4.3 },
     { t: end(15), p: ws(0.3, 1.35, 1.6), l: ws(PRESS.x + 0.2, 0.95, PRESS.z), f: 46, ap: 9, fd: 3.6 },
-    // S16 "They paid their star spy with them.": over the clerk's shoulder to the note against the lamp, the man beyond
-    { t: c(16), p: of(0.8, 1.6, 3.1), l: of(DESK.x - 0.15, 1.2, DESK.z + 0.1), f: 52, cut: true, ap: 8, fd: 3.0 },
-    { t: end(16), p: of(0.7, 1.55, 2.75), l: of(DESK.x - 0.15, 1.2, DESK.z + 0.1), f: 48, ap: 9, fd: 2.7 },
+    // S16 (v2: same take) "They paid their star spy with them.": the dolly goes on, closing on the press and its fresh sheets
+    { t: end(16), p: ws(0.2, 1.55, 2.3), l: ws(PRESS.x - 0.25, 1.2, PRESS.z), f: 50, ap: 8, fd: 4.2 },   // v2: a slow pull back that shows the whole forgery shop
     // S17 "He ended up a night watchman, still asking Germany for his pay.": the dark corridor, his lantern; a slow push
     { t: c(17), p: co(0.5, 1.45, 2.3), l: co(-0.4, 1.15, 0.0), f: 52, cut: true, ap: 8, fd: 2.5 },
     { t: end(17), p: co(0.25, 1.4, 1.9), l: co(-0.4, 1.2, 0.0), f: 48, ap: 9, fd: 2.0 },
@@ -195,7 +200,7 @@ export const camAt = (t: number) => {
   const p: V3 = [gg((k) => k.p[0]), gg((k) => k.p[1]), gg((k) => k.p[2])];
   const l: V3 = [gg((k) => k.l[0]), gg((k) => k.l[1]), gg((k) => k.l[2])];
   let r = gg((k) => k.r ?? 0);
-  for (const [tj, a] of JOLTS) { const u = (t - tj - 0.1) * FPS; if (u >= 0 && u < 4) { const k = a * (1 - u / 4); l[0] += k * Math.sin(u * 2.7); l[1] += k * Math.cos(u * 3.1); r += k * 0.4 * Math.sin(u * 2.1); } }
+  for (const [tj, a] of JOLTS) { const u = (t - tj - 0.1) * BASE_FPS; if (u >= 0 && u < 4) { const k = a * (1 - u / 4); l[0] += k * Math.sin(u * 2.7); l[1] += k * Math.cos(u * 3.1); r += k * 0.4 * Math.sin(u * 2.1); } }
   // the corridor chase: a hand-held drift
   const n = shotNo(t);
   if (n === 12) { p[1] += 0.012 * Math.sin(t * 2.3); r += 0.01 * Math.sin(t * 1.7); }

@@ -6,8 +6,12 @@
 // In the jungle the watercourse runs toward -z: a creek at z 40, a stream at z -40, a river at z -110 with a village below.
 import words from './words.json';
 
-export const FPS = 30;
-const WD = words as { w: string; s: number; e: number }[];
+export const FPS = 60;
+// v2: the acting, blinks and camera jolts keep their 30 fps timing in seconds
+export const BASE_FPS = 30;
+const WD = words as { w: string; s: number; e: number; cut?: boolean }[];
+// v2: words dropped from a cut sit on their seam; nothing is triggered by them
+const CUTW = new Set(WD.filter((w) => w.cut).flatMap((w) => [w.s, w.e]));
 export const s = (i: number) => WD[i].s, e = (i: number) => WD[i].e;
 export const DURATION = Math.round((e(WD.length - 1) + 1.15) * FPS) / FPS;
 
@@ -201,7 +205,7 @@ export const camAt = (t: number) => {
   const p: V3 = [gg((k) => k.p[0]), gg((k) => k.p[1]), gg((k) => k.p[2])];
   const l: V3 = [gg((k) => k.l[0]), gg((k) => k.l[1]), gg((k) => k.l[2])];
   let r = gg((k) => k.r ?? 0);
-  for (const [tj, a] of JOLTS) { const u = (t - tj - 0.1) * FPS; if (u >= 0 && u < 4) { const k = a * (1 - u / 4); l[0] += k * Math.sin(u * 2.7); l[1] += k * Math.cos(u * 3.1); r += k * 0.4 * Math.sin(u * 2.1); } }
+  for (const [tj, a] of JOLTS) { if (CUTW.has(tj)) continue; const u = (t - tj - 0.1) * BASE_FPS; if (u >= 0 && u < 4) { const k = a * (1 - u / 4); l[0] += k * Math.sin(u * 2.7); l[1] += k * Math.cos(u * 3.1); r += k * 0.4 * Math.sin(u * 2.1); } }
   // the falls: a hand-held tremble; the storm tumble rolls the lens
   const n = shotNo(t);
   if (n === 1 || n === 2) { p[1] += 0.015 * Math.sin(t * 9); r += 0.012 * Math.sin(t * 2.3); }

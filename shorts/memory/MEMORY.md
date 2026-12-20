@@ -290,3 +290,43 @@ same retention problem) unless Studio shows a strike or a week of correct daily 
   Not uploaded. Picture audit/cam_check were not run; stills of every shot were reviewed.
 - Local session: repo at Desktop\kakolako, python is `py -3.12`, ElevenLabs key from
   Desktop\animated-shorts\chess-turk\.env. Do not write repo files with PowerShell Get/Set-Content (it broke UTF-8).
+
+## 18. Engine v2: better picture quality (20 Dec 2026, owner's request)
+Owner: "better colours, a richer environment, more detail, better shapes, fewer cuts, 60 fps, best quality, no mistakes".
+Built and tested in `shorts/cicero/film` (copy this film folder as the template for every new short from now on):
+- **60 fps**: `FPS = 60` in `cues.ts`; acting, blinks and jolts stay on a 30 fps grid in seconds (`BASE_FPS`, used by
+  `lookmotion.ts` and the jolts). Render is ~2967 frames for 49 s.
+- **Fewer cuts**: `SOFT` shots in `cues.ts` are not cuts: the camera flows on from the shot before (keys without
+  `cut: true`), the cast keeps one id per take (`takeOf`), `dump_cues.mjs` writes `soft` and `sound.py` puts no whoosh
+  there. Cicero went from 18 shots to 14 takes (merged: bed push-in + "catch"; study + hiring with the valet walking
+  in; Berlin doubt + crane down to OVERLORD; print shop + "paid with them", the bank shot dropped).
+- **Colour**: new grade in `lightkit.tsx` FIN (+14 % light, vibrance, cool shadows / warm highlights, softer vignette).
+- **Depth**: screen-space ambient occlusion pass in `LightPost` (corners, contacts, under furniture).
+- **Shapes**: `Box` (icekit.tsx) uses bevelled RoundedBoxGeometry for anything under 2.5 m; wood has a grain texture.
+- **Detail**: `src/dress.tsx` dressing kit: wallpaper (damask / stripe / diamond), skirting, cornice, dado rail, folded
+  curtains, radiators, shelves with books and bottles, plants, clocks, mirrors, coat stand, telephone, typewriter,
+  book piles, pipes, paper reams, tins. Every set should use it; give each set its own wall colour so rooms differ.
+- Camera rule still holds: no over-zoom, check stills at start/mid/end of each take.
+- Render: `node tools/render_ranges.mjs v a-b ...` in 3 parallel processes on the RTX 4070 is fast (a few minutes).
+- Owner's fixes on Cicero v2 (20 Dec 2026): never show a bather clothed (`AMB_BATH`, `bare: true` in draw.ts); no character
+  may walk through a chair or a closed door: move props off every walk path and give doors a real opening with a hall.
+- **1 s voice lead (owner's rule)**: the narrator starts 1 s into every video so the hook is heard whole. Words +1.0 s in
+  `film/src/words.json`, the voice padded with `adelay=1000:all=1` (`voice/voice_tight_lead1s.wav`), the mixer pointed at it.
+
+## 19. All older films moved to engine v2 (20 Dec 2026, owner's request before leaving)
+Tools in `shorts/tools/v2/` (run from `shorts/`):
+- `rebuild_voice.py <p>`: rebuilds `voice/voice_tight.wav` from the ElevenLabs take (finds take + tempo whose timings match
+  `voice_tight_final.json`; all 9 matched within 1 ms: ghost take_v2 1.14, heist 1.11, molasses 1.06, harrison 1.16,
+  spotify 1.14, mincemeat 1.06, iceworm 1.03, koepcke 1.00, meegeren 1.08).
+- `upgrade_engine.cjs <p>`: 60 fps + BASE_FPS, Cicero's lightkit/icekit/lookmotion/dress, node_modules junction to cicero,
+  captions and jolts skip words flagged `cut`. Harrison and Spotify got `src/bevel.ts` for their own Box.
+- `audio_short.sh <p> <mixer>` (the six films uploaded as 45 s cuts: ghost heist molasses harrison spotify mincemeat):
+  cut voice + effects by `shortcut.py` (identical to the uploaded cut), score rebuilt on words +1 s, mixed with the lead.
+  `lead_words.cjs` writes the full words +1 s with the dropped words flagged `cut`. Spotify has no effects mixer (earshot not
+  installed) and the owner's song is not on this PC: its v2 uses the synthesised `score_short.py` and no effects.
+- `audio_full.sh <p> <mixer> <delay score>` for iceworm, koepcke, meegeren (full length).
+- `render_film.sh <p>` (full film, 3 browsers) then `finish.sh <p> <Name>` (cuts the dropped shots' 60 fps frames with
+  `keep60.cjs`, muxes) -> `shorts/renders/<Name>_v2_60fps.mp4` + `_phone.mp4`.
+- Dead Spy: the map's landing-ship models are now shaped hulls with bridge, funnel, ramp and cargo (`rooms.tsx`).
+- Not done for the older films (needs per-film camera and staging work): merging shots into fewer cuts and dressing
+  every set with `dress.tsx`; they got the grade, occlusion, bevels, wood grain, 60 fps and the 1 s lead.

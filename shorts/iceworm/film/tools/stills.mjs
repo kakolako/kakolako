@@ -7,9 +7,9 @@ const [prefix, ...frames] = process.argv.slice(2);
 const root = path.resolve(import.meta.dirname, '..');
 const serveUrl = await bundle({ entryPoint: path.join(root, 'src/index.ts') });
 const inputProps = { noAudio: true, noCaptions: process.env.CAPTIONS !== '1', dbg: process.env.DBG || '' };
-const composition = await selectComposition({ serveUrl, id: process.env.COMP || 'Film', inputProps, chromiumOptions: { gl: 'angle' }, browserExecutable: process.env.BROWSER || '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell' });
+const composition = await selectComposition({ serveUrl, id: process.env.COMP || 'Film', inputProps, chromiumOptions: { gl: 'angle' }, browserExecutable: (process.env.BROWSER || null) });
 for (const f of frames) {
   const output = path.join(root, 'out/stills', `${prefix}_${f}.jpg`);
-  await renderStill({ serveUrl, composition, frame: Number(f), output, inputProps, imageFormat: 'jpeg', jpegQuality: 88, chromiumOptions: { gl: 'angle' }, browserExecutable: process.env.BROWSER || '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell', timeoutInMilliseconds: 180000 });
+  await renderStill({ serveUrl, composition, frame: Number(f), output, inputProps, imageFormat: 'jpeg', jpegQuality: 88, chromiumOptions: { gl: 'angle' }, browserExecutable: (process.env.BROWSER || null), timeoutInMilliseconds: 180000 });
   console.log('wrote', output);
 }

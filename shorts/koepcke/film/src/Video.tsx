@@ -11,7 +11,7 @@ const inter = { fontFamily: 'Inter', waitUntilDone: () => Promise.resolve() };
 
 // one word at a time, just below the middle
 const Captions: React.FC<{ t: number }> = ({ t }) => {
-  const W = words as { w: string; s: number; e: number }[];
+  const W = (words as { w: string; s: number; e: number; cut?: boolean }[]).filter((w) => !w.cut);   // v2: no caption for a word dropped from the cut
   let i = -1;
   for (let k = 0; k < W.length; k++) { if (W[k].s <= t + 0.02) i = k; else break; }
   if (i < 0) return null;

@@ -122,7 +122,7 @@ def w(p, y):
     d = (np.clip(np.repeat(y[:, None], 2, 1), -1, 1) * 32767).astype(np.int16)
     with wave.open(p, 'wb') as f: f.setnchannels(2); f.setsampwidth(2); f.setframerate(SR); f.writeframes(d.tobytes())
 sfx = os.path.join(ROOT, 'voice/stems/sfx.wav'); w(sfx, bus)
-voice = os.path.join(ROOT, '../voice/voice_tight.wav'); score = os.path.join(ROOT, '../audio/score_v1.wav')
+voice = os.path.join(ROOT, '../voice/voice_tight_lead1s.wav'); score = os.path.join(ROOT, '../audio/score_v1.wav')
 out = os.path.join(ROOT, 'public/mix.wav')
 fc = (f"[0:a]aresample={SR},aformat=channel_layouts=stereo,loudnorm=I=-14:TP=-1.5:LRA=7,apad=whole_dur={DUR + 3:.3f},asplit=2[v][key];"
       f"[1:a]aresample={SR},aformat=channel_layouts=stereo,volume=4dB,apad=whole_dur={DUR + 3:.3f}[m];[2:a]aresample={SR},aformat=channel_layouts=stereo,apad=whole_dur={DUR + 3:.3f}[x];"

@@ -14,7 +14,7 @@ from scipy.signal import butter, sosfilt
 SR = 48000
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 C = json.load(open(os.path.join(ROOT, 'film/voice/cues.json')))
-DUR = C['duration']; A = C['anchors']; CUT = C['cuts']
+DUR = C['duration']; A = C['anchors']; CUT = C['cuts']; SOFT = set(C.get('soft', []))
 N = int((DUR + 0.5) * SR)
 rng = np.random.default_rng(1943)
 BT = 60 / 100; T0 = 0.05
@@ -113,7 +113,7 @@ def whoosh(d=0.3):
     n = int(d * SR); x = np.linspace(0, 1, n); y = bp(noise(d), 300, 900) * (1 - x) + bp(noise(d), 900, 3200) * x
     return norm(y * (x ** 2.2) * (1 - x ** 12), -26)
 for i, c in enumerate(CUT[1:], 2):
-    if i not in (3, 15): put(FX, c - 0.26, whoosh())
+    if i not in (3, 15) and i not in SOFT: put(FX, c - 0.26, whoosh())   # v2: no whoosh where the take runs on without a cut
 def riffle(d=0.5, g=1.0):   # notes flicked: a fast train of paper ticks
     y = np.zeros(int(d * SR))
     for j in range(int(d * 40)):
@@ -153,7 +153,7 @@ def wr(path, y):
 os.makedirs(os.path.join(ROOT, 'audio'), exist_ok=True)
 mus = os.path.join(ROOT, 'audio/score_v1.wav'); fx = os.path.join(ROOT, 'audio/sfx_v1.wav')
 wr(mus, norm(MUS, -3)); wr(fx, norm(FX, -3))
-voice = os.path.join(ROOT, 'voice/voice_tight.wav'); out = os.path.join(ROOT, 'film/public/mix.wav')
+voice = os.path.join(ROOT, 'voice/voice_tight_lead1s.wav'); out = os.path.join(ROOT, 'film/public/mix.wav')   # v2: 1 s of silence before the first word
 os.makedirs(os.path.dirname(out), exist_ok=True)
 MUSG = float(os.environ.get('MUSG', '-15')); FXG = float(os.environ.get('FXG', '-13'))
 fc = (f"[0:a]aresample=48000,apad=whole_dur={DUR + 0.2:.3f},loudnorm=I=-14:TP=-2:LRA=7,asplit=2[v][sc];"

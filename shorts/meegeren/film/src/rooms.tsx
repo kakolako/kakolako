@@ -10,6 +10,7 @@ import { Box, Cyl, Glow, Bulb, Crate, woodM } from './icekit';
 import { Beam } from './lookworld';
 import { paintingTex, paintingAspect } from './paintings';
 import type { Fx } from './fx';
+import { Skirting, Cornice, Radiator, WallShelf, Plant, Clock, BookPile, CoatStand, Rail } from './dress';
 
 const PI = Math.PI;
 // ---------------------------------------------------------------- materials
@@ -114,6 +115,14 @@ export const Studio: React.FC<{ t: number; cam: V3 }> = ({ t, cam }) => {
       {[[-3.1, -1.7], [-1.7, -1.7], [-3.1, -0.9], [-1.7, -0.9]].map(([a, z], i) => <Box key={i} p={x(a, 0.38, z)} s={[0.06, 0.76, 0.06]} m={woodM('#5A3E26')} />)}
       <Painting p={x(-2.4, 0.83, -1.3)} k="old" w={0.95} prog={n === 18 ? 0.15 + 0.6 * sprog(t, cutOf(18) + 0.3, cutOf(19) - 0.1) : 0} frame={false} tilt={-PI / 2} />
       <Oven p={x(OVEN.x, 0, OVEN.z)} t={t} cam={cam} hot={night ? 1 : 0.3} />
+      {/* v2 dressing: skirting, a shelf of books, a radiator under the window, plants, a clock, a pile of art books */}
+      <Skirting a={x(0, 0, -3.0)} len={9.4} dir="x" face={1} col="#4A3420" /><Skirting a={x(-4.55, 0, 0)} len={7.9} dir="z" face={1} col="#4A3420" /><Skirting a={x(4.55, 0, 0)} len={7.9} dir="z" face={-1} col="#4A3420" />
+      <WallShelf p={x(-1.5, 1.75, -3.0)} w={1.0} seed={7} />
+      <Radiator p={x(-4.5, 0, -0.8)} ry={PI / 2} n={10} col="#C8C0B0" />
+      <Plant p={x(-4.45, 0.89, -1.65)} s={0.42} seed={5} pot="#E8E4DC" leaf="#3E8A4A" />
+      <Plant p={x(4.15, 0, -1.9)} s={1.1} seed={12} />
+      <Clock p={x(0.2, 2.45, -2.99)} r={0.12} hh={4.3} />
+      <BookPile p={x(4.2, 0, -0.4)} n={4} seed={3} />
       {/* the hanging lamp */}
       <Bulb p={x(0.0, 2.55, 0.6)} drop={0.6} cam={cam} on={1} />
     </group>
@@ -253,6 +262,14 @@ export const Office: React.FC<{ t: number; cam: V3 }> = ({ t, cam }) => {
         <Box p={[0, 0.8, -0.23]} s={[0.5, 0.7, 0.05]} m={woodM('#5A3E26')} />
         {[[-0.22, -0.22], [0.22, -0.22], [-0.22, 0.22], [0.22, 0.22]].map(([a, z], i) => <Box key={i} p={[a, 0.22, z]} s={[0.04, 0.45, 0.04]} m={woodM('#4A3020')} />)}
       </group>
+      {/* v2 dressing: skirting, a radiator under the window, a clock, a filing shelf, a plant and a coat stand in the corners */}
+      <Skirting a={x(0, 0, -2.55)} len={6.9} dir="x" face={1} col="#2E241A" /><Skirting a={x(-3.15, 0, 0)} len={6.9} dir="z" face={1} col="#2E241A" /><Skirting a={x(3.15, 0, 0)} len={6.9} dir="z" face={-1} col="#2E241A" />
+      <Cornice a={x(0, 3.05, -2.55)} len={6.9} dir="x" face={1} col="#C8CCB8" />
+      <Radiator p={x(3.1, 0, -0.6)} ry={-PI / 2} n={9} col="#B8BCA8" />
+      <Clock p={x(-1.6, 2.35, -2.53)} r={0.13} hh={9.6} />
+      <WallShelf p={x(-2.0, 1.6, -2.55)} w={0.9} seed={31} />
+      <Plant p={x(-2.75, 0, -2.15)} s={1.0} seed={9} pot="#6A5A4A" />
+      <CoatStand p={x(2.7, 0, -2.15)} coat="#4A4A3A" />
       <Bulb p={x(-0.4, 2.6, 0.4)} drop={0.4} cam={cam} on={0.9} />
     </group>
   );

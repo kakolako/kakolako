@@ -135,7 +135,7 @@ float rLin(float d){ float z = d * 2.0 - 1.0; return 2.0 * uRN.x * uRN.y / (uRN.
 // ------------------------------------------------------------------ post
 const QV = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
 const DOFH = /* glsl */`
-uniform sampler2D tCol; uniform sampler2D tDep; uniform vec2 res; uniform float near, far, fd, ap; varying vec2 vUv; vec3 cap(vec3 c, float k){ float m = max(c.r, max(c.g, c.b)); return m > k ? c * k / m : c; }
+uniform sampler2D tCol; uniform sampler2D tDep; uniform vec2 res; uniform float near, far, fd, ap; varying vec2 vUv; vec3 cap(vec3 c, float k){ if (!(c.r < 1e5 && c.g < 1e5 && c.b < 1e5 && c.r > -1.0 && c.g > -1.0 && c.b > -1.0)) return vec3(0.0); float m = max(c.r, max(c.g, c.b)); return m > k ? c * k / m : c; }
 float lin(float d){ float z = d * 2.0 - 1.0; return 2.0 * near * far / (far + near - z * (far - near)); }
 float coc(float z){ return min(ap * abs(z - fd) / max(z, 1e-4), ap * 1.35); }
 void main(){
@@ -165,17 +165,61 @@ float lum(vec3 c){ return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
 void main(){
   vec3 c = texture2D(t, vUv).rgb * expo + texture2D(b, vUv).rgb * bk;
   // contrast round middle grey, then colour, then violet blacks
-  float l = max(lum(c), 1e-5); float l2 = 0.18 * pow(l / 0.18, 1.22); c *= l2 / l;
-  c = max(vec3(0.0), mix(vec3(l2), c, 1.28));
+  // v2 grade (owner, 20 Dec 2026: "better colours"): a little more light, then contrast, then vibrance (dull colours gain
+  // the most, skin and already-strong colours the least), then a split tone (cool shadows, warm light) so warm rooms stop
+  // reading as one muddy brown, then the violet blacks
+  c *= 1.14;
+  float l = max(lum(c), 1e-5); float l2 = 0.18 * pow(l / 0.18, 1.18); c *= l2 / l;
+  float mx = max(c.r, max(c.g, c.b)), mn = min(c.r, min(c.g, c.b)); float sat0 = (mx - mn) / max(mx, 1e-4);
+  c = max(vec3(0.0), mix(vec3(l2), c, 1.22 + 0.42 * (1.0 - sat0)));
+  float hl = smoothstep(0.015, 0.45, l2); c *= mix(vec3(0.93, 0.99, 1.10), vec3(1.05, 1.0, 0.94), hl);
   float sh = 1.0 - smoothstep(0.0, 0.16, l2); c += sh * vec3(0.0040, 0.0022, 0.0088);
   // hue-keeping shoulder: the brightest channel is compressed, the others follow it
   float p = max(c.r, max(c.g, c.b)); float s = 0.82;
   if (p > s) { float q = 1.0 - s; float np = 1.0 - q * q / (p + q - s); c *= np / p; float g = 1.0 - 1.0 / (0.045 * (p - np) + 1.0); c = mix(c, vec3(np), g); }
-  vec2 v = vUv - 0.5; c *= 1.0 - 0.22 * smoothstep(0.25, 0.75, length(v * vec2(0.9, 1.0)));
+  vec2 v = vUv - 0.5; c *= 1.0 - 0.15 * smoothstep(0.3, 0.8, length(v * vec2(0.9, 1.0)));
   c = mix(c * 12.92, 1.055 * pow(max(c, vec3(0.0)), vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c));
   c += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 255.0;
   gl_FragColor = vec4(c, 1.0);
 }`;
+// v2 look: ambient occlusion. Corners, the floor under furniture, the gap between a book and its shelf and the
+// contact under a foot darken the way they do in a real room, so the sets read as solid places instead of boxes.
+// Worked out from the depth buffer alone (half resolution), then blurred with depth-aware weights and multiplied into the frame.
+const AOS = /* glsl */`
+uniform sampler2D tDep; uniform mat4 pInv, proj; uniform vec2 dpx; uniform float rad, bias, k; varying vec2 vUv;
+vec3 vp(vec2 uv){ float d = texture2D(tDep, uv).x; vec4 v = pInv * vec4(uv * 2.0 - 1.0, d * 2.0 - 1.0, 1.0); return v.xyz / v.w; }
+float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+void main(){
+  float d0 = texture2D(tDep, vUv).x; if (d0 >= 0.99999) { gl_FragColor = vec4(1.0); return; }
+  vec3 P = vp(vUv);
+  vec3 r = vp(vUv + vec2(dpx.x, 0.0)) - P, l = P - vp(vUv - vec2(dpx.x, 0.0));
+  vec3 u = vp(vUv + vec2(0.0, dpx.y)) - P, b = P - vp(vUv - vec2(0.0, dpx.y));
+  vec3 dx = abs(r.z) < abs(l.z) ? r : l, dy = abs(u.z) < abs(b.z) ? u : b;
+  vec3 N = normalize(cross(dx, dy)); if (dot(N, P) > 0.0) N = -N;
+  float a0 = h(gl_FragCoord.xy) * 6.2832;
+  vec3 T = normalize(cross(N, abs(N.y) < 0.99 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0))); vec3 B = cross(N, T);
+  float R = rad * (0.6 + 0.4 * clamp(-P.z / 3.0, 0.0, 1.0)), occ = 0.0;
+  for (int i = 0; i < 16; i++) {
+    float fi = float(i) + 0.5; float s = fi / 16.0; float an = a0 + fi * 2.39996;
+    float ct = sqrt(1.0 - s * 0.85); float st = sqrt(1.0 - ct * ct);
+    vec3 dir = T * cos(an) * st + B * sin(an) * st + N * ct;
+    vec3 S = P + dir * R * (0.15 + 0.85 * s * s);
+    vec4 q = proj * vec4(S, 1.0); vec2 su = q.xy / q.w * 0.5 + 0.5;
+    if (su.x < 0.0 || su.x > 1.0 || su.y < 0.0 || su.y > 1.0) continue;
+    float sz = vp(su).z;
+    float range = smoothstep(0.0, 1.0, R / max(abs(P.z - sz), 1e-4));
+    occ += (sz >= S.z + bias ? 1.0 : 0.0) * range;
+  }
+  float ao = clamp(1.0 - occ / 16.0, 0.0, 1.0);
+  gl_FragColor = vec4(vec3(pow(ao, k)), 1.0);
+}`;
+const AOB = /* glsl */`
+uniform sampler2D t, tDep; uniform vec2 px; uniform float near, far; varying vec2 vUv;
+float lin(float d){ float z = d * 2.0 - 1.0; return 2.0 * near * far / (far + near - z * (far - near)); }
+void main(){ float z0 = lin(texture2D(tDep, vUv).x); float s = 0.0, w = 0.0;
+  for (int i = -4; i <= 4; i++) { vec2 o = vUv + px * float(i); float z = lin(texture2D(tDep, o).x); float k = exp(-float(i * i) / 10.0) * exp(-abs(z - z0) / (0.04 * z0)); s += texture2D(t, o).r * k; w += k; }
+  gl_FragColor = vec4(vec3(s / max(w, 1e-4)), 1.0); }`;
+const AOM = `uniform sampler2D t, a; varying vec2 vUv; void main(){ vec3 c = texture2D(t, vUv).rgb; float o = texture2D(a, vUv).r; float m = max(c.r, max(c.g, c.b)); gl_FragColor = vec4(c * mix(o, 1.0, smoothstep(1.5, 4.0, m)), 1.0); }`;
 const N = 6;
 // floors = material names of polished floors at height floorY; probe = a point near the metal, pkey = one key per set (or per lighting state)
 export const LightPost: React.FC<{ fd: number; ap: number; probe?: V3; pkey?: string; expo?: number; bloom?: number; floors?: string[]; floorY?: number; metal?: number }> = ({ fd, ap, probe, pkey, expo = 1, bloom = 0.42, floors: floorNames = [], floorY = 0, metal = 1.5 }) => {
@@ -193,6 +237,10 @@ export const LightPost: React.FC<{ fd: number; ap: number; probe?: V3; pkey?: st
       mDof: mk(DOFH, { tCol: tx(), tDep: tx(), res: { value: new THREE.Vector2(w, h) }, near: { value: 0 }, far: { value: 0 }, fd: { value: 1 }, ap: { value: 1 } }),
       mPre: mk(PRE, { t: tx() }), mDown: mk(DOWN, { t: tx(), px: v2() }), mUp: mk(UP, { t: tx(), b: tx(), px: v2(), w: { value: 1 } }), mBlur: mk(BLUR, { t: tx(), px: v2() }),
       mFin: mk(FIN, { t: tx(), b: tx(), bk: { value: 1 }, expo: { value: 1 } }),
+      ao: rt(w / 2, h / 2), aob: rt(w / 2, h / 2), aoc: rt(w / 2, h / 2), lit: rt(w, h),
+      mAo: mk(AOS, { tDep: tx(), pInv: { value: new THREE.Matrix4() }, proj: { value: new THREE.Matrix4() }, dpx: v2(), rad: { value: 0.32 }, bias: { value: 0.012 }, k: { value: 1.35 } }),
+      mAoB: mk(AOB, { t: tx(), tDep: tx(), px: v2(), near: { value: 0 }, far: { value: 0 } }),
+      mAoM: mk(AOM, { t: tx(), a: tx() }),
       quad: new THREE.Mesh(new THREE.PlaneGeometry(2, 2)), qs: new THREE.Scene(), qc: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), vc: new THREE.PerspectiveCamera(), probes: new Map<string, THREE.Texture>(),
     };
     o.quad.frustumCulled = false; o.qs.add(o.quad);
@@ -235,7 +283,12 @@ export const LightPost: React.FC<{ fd: number; ap: number; probe?: V3; pkey?: st
     }
     // the frame, linear and unclipped
     gl.setRenderTarget(R.main); gl.clear(); gl.render(scene, cam);
-    const u = R.mDof.uniforms; u.tCol.value = R.main.texture; u.tDep.value = R.main.depthTexture; u.near.value = cam.near; u.far.value = cam.far; u.fd.value = Math.max(0.02, fd); u.ap.value = ap; pass(R.mDof, R.dof);
+    // v2: ambient occlusion from the depth, blurred both ways, multiplied into the frame (lamps and bright glows are spared)
+    { const a = R.mAo.uniforms; a.tDep.value = R.main.depthTexture; a.pInv.value.copy(cam.projectionMatrixInverse); a.proj.value.copy(cam.projectionMatrix); a.dpx.value.set(2 / w, 2 / h); pass(R.mAo, R.ao);
+      const bb = R.mAoB.uniforms; bb.tDep.value = R.main.depthTexture; bb.near.value = cam.near; bb.far.value = cam.far;
+      bb.t.value = R.ao.texture; bb.px.value.set(2 / w, 0); pass(R.mAoB, R.aob); bb.t.value = R.aob.texture; bb.px.value.set(0, 2 / h); pass(R.mAoB, R.aoc);
+      R.mAoM.uniforms.t.value = R.main.texture; R.mAoM.uniforms.a.value = R.aoc.texture; pass(R.mAoM, R.lit); }
+    const u = R.mDof.uniforms; u.tCol.value = R.lit.texture; u.tDep.value = R.main.depthTexture; u.near.value = cam.near; u.far.value = cam.far; u.fd.value = Math.max(0.02, fd); u.ap.value = ap; pass(R.mDof, R.dof);
     // bloom
     R.mPre.uniforms.t.value = R.dof.texture; pass(R.mPre, R.d[0]);
     for (let i = 1; i < N; i++) { R.mDown.uniforms.t.value = R.d[i - 1].texture; R.mDown.uniforms.px.value.set(1 / R.d[i - 1].width, 1 / R.d[i - 1].height); pass(R.mDown, R.d[i]); }

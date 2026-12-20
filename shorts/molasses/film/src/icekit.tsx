@@ -6,6 +6,7 @@
 // - Firn: white, granular, in annual layers a few cm thick; deeper it turns to blue bubbly ice (NSIDC, NOAA ice-core photos).
 import React from 'react';
 import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { V3, rnd } from './cues';
 import { ct } from './tex2';
 import { tm, gm } from './tex3';
@@ -85,13 +86,32 @@ export const paintM = (base: string, rx = 1, ry = 1, metal = 0.25) => tm('paint'
 export const steelM = () => tm('ik_steel', null, { color: '#7A7E88', rough: 0.35, metal: 0.8 });
 export const blackM = () => tm('ik_black', null, { color: '#1A1A1E', rough: 0.5, metal: 0.3 });
 export const rubberM = () => tm('ik_rubber', null, { color: '#1E1E20', rough: 0.85 });
-export const woodM = (c = '#7A5A3A') => tm('ik_wood' + c, null, { color: c, rough: 0.7, bump: 0.5 });
+// v2 look: wood carries a real grain (long streaks, a few knots, varnish sheen) instead of a flat colour
+const woodGrain = () => ct('ik_grain', 512, 512, (g, r) => {
+  g.fillStyle = '#F2F2F2'; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 160; i++) { const y = r() * 512, a = 0.04 + r() * 0.1; g.strokeStyle = r() < 0.6 ? `rgba(40,25,10,${a})` : `rgba(255,240,220,${a * 0.8})`; g.lineWidth = 1 + r() * 4; g.beginPath(); g.moveTo(0, y); for (let x = 0; x <= 512; x += 32) g.lineTo(x, y + Math.sin(x * 0.02 + i) * 3 + (r() - 0.5) * 2); g.stroke(); }
+  for (let k = 0; k < 4; k++) { const cx = r() * 512, cy = r() * 512; for (let j = 6; j > 0; j--) { g.strokeStyle = `rgba(50,30,12,${0.06 + 0.03 * j})`; g.lineWidth = 2; g.beginPath(); g.ellipse(cx, cy, 6 + j * 7, 3 + j * 2.2, 0, 0, 7); g.stroke(); } }
+});
+export const woodM = (c = '#7A5A3A') => tm('ik_wood' + c, woodGrain(), { color: c, rough: 0.55, bump: 0.35 });
 export const cableM = () => tm('ik_cable', null, { color: '#1A1A1C', rough: 0.6 });
 export const glassM = (c: string, emi = 0) => tm('ik_glass' + c + emi, null, { color: c, rough: 0.1, emissive: c, emi, transparent: emi === 0, opacity: emi === 0 ? 0.45 : 1 });
 
 // ---------------------------------------------------------------- pieces
+// v2 look: furniture and props get softly bevelled edges, so every edge catches a thin line of light instead of reading as a
+// hard-cut cube. Walls, floors and ceilings (any side over 2.5 m) and paper-thin pieces stay plain boxes (no seams where they meet).
+const BOXG = new Map<string, THREE.BufferGeometry>();
+const boxGeo = (s: V3) => {
+  const k = s.map((v) => v.toFixed(4)).join(',');
+  let g = BOXG.get(k);
+  if (!g) {
+    const lo = Math.min(...s), hi = Math.max(...s), rad = Math.min(0.025, lo * 0.2);
+    g = hi > 2.5 || rad < 0.003 ? new THREE.BoxGeometry(...s) : new RoundedBoxGeometry(s[0], s[1], s[2], 3, rad);
+    BOXG.set(k, g);
+  }
+  return g;
+};
 export const Box: React.FC<{ p: V3; s: V3; m: THREE.Material; r?: V3; cast?: boolean; recv?: boolean }> = ({ p, s, m, r = [0, 0, 0], cast = true, recv = true }) => (
-  <mesh position={p} rotation={r} material={m} castShadow={cast} receiveShadow={recv}><boxGeometry args={s} /></mesh>
+  <mesh position={p} rotation={r} material={m} castShadow={cast} receiveShadow={recv} geometry={boxGeo(s)} />
 );
 export const Cyl: React.FC<{ p: V3; r0: number; r1?: number; h: number; m: THREE.Material; rot?: V3; seg?: number; cast?: boolean }> = ({ p, r0, r1, h, m, rot = [0, 0, 0], seg = 20, cast = true }) => (
   <mesh position={p} rotation={rot} material={m} castShadow={cast} receiveShadow><cylinderGeometry args={[r1 ?? r0, r0, h, seg]} /></mesh>

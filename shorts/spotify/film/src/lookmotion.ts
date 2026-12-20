@@ -7,7 +7,7 @@
 //  - walk: no lift of the actor (feet stay on the boards); legs scissor about 15 deg; head bob under 0.03 head heights
 // Expressions still swap on a single frame: the face enums are never filtered.
 import { castAt, Actor } from './cast';
-import { FPS, V3 } from './cues';
+import { BASE_FPS as FPS, V3 } from './cues';   // filter and blinks on the 30 fps grid in seconds; the film itself renders at 60
 
 // v2 (from the reference shorts at 30 fps, four 1-second windows): poses ease in and settle with NO
 // overshoot, then hold dead still. Critically damped: 1 - (1 + wn k) e^(-wn k).

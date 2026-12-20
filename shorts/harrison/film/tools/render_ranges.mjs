@@ -5,7 +5,7 @@ import { bundle } from '@remotion/bundler';
 import { selectComposition, renderMedia } from '@remotion/renderer';
 const [prefix, ...ranges] = process.argv.slice(2);
 const root = path.resolve(import.meta.dirname, '..');
-const browserExecutable = process.env.BROWSER || '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell';
+const browserExecutable = (process.env.BROWSER || null);
 const serveUrl = await bundle({ entryPoint: path.join(root, 'src/index.ts') });
 const inputProps = { noAudio: true };
 const composition = await selectComposition({ serveUrl, id: 'Film', inputProps, chromiumOptions: { gl: 'angle' }, browserExecutable });
