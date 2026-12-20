@@ -234,3 +234,11 @@ same retention problem) unless Studio shows a strike or a week of correct daily 
 ## 14. Google Drive "Master animation" (20 Dec 2026)
 - Owner asked to use the Drive folder "Master animation" as reference. Drive (connector "Shorts acc") has no such folder; its only file is `master-animated-shorts.zip` (id 1nLQwPE9hKFBtgVFhALnjwLTu1QWvLj1b).
 - The zip is the same skill as `.claude/skills/master-animated-shorts/`: all 128 files identical, except our repo copy adds the owner's flash-forward rule in SKILL.md and `brand.json`. Nothing new to adopt; the repo copy stays the one to follow.
+
+## 15. New channel (20 Dec 2026)
+- Owner is opening a fresh YouTube channel instead of FABLO (FABLO had GTA 6, then Roblox history). I said honestly the
+  history barely matters for Shorts reach, but a clean start now (before Koepcke/van Meegeren go up) costs nothing.
+- Name rounds: "Twistory" and "Twist Tales" rejected (no "twist" in the name, be more creative; logo not so close to
+  FABLO's). Current proposal: **Lantern Fox**, fox-with-lantern logo, FABLO-style tile banner in night teal.
+  Kit, description and generator: `shorts/channel/` (CHANNEL_KIT.md). Waiting for the owner's pick and new handle;
+  then reconnect Zapier and vidIQ to the new channel.
