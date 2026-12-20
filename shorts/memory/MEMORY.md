@@ -330,3 +330,20 @@ Tools in `shorts/tools/v2/` (run from `shorts/`):
 - Dead Spy: the map's landing-ship models are now shaped hulls with bridge, funnel, ramp and cargo (`rooms.tsx`).
 - Not done for the older films (needs per-film camera and staging work): merging shots into fewer cuts and dressing
   every set with `dress.tsx`; they got the grade, occlusion, bevels, wood grain, 60 fps and the 1 s lead.
+
+## 20. Daily 18:00 auto-upload LIVE (20 Dec 2026, evening)
+- Zapier workflow "Lantern Fox - dnevna objava u 18:00", id `01a2953c-9281-71f6-b70d-18a571c4ed1e`
+  (https://zapier.com/workflow/01a2953c-9281-71f6-b70d-18a571c4ed1e), private, ENABLED, Schedule everyDay 6:00 PM
+  Europe/Berlin (= Zagreb). Each run takes today's Zagreb date, looks it up in `lib/schedule.ts` (date -> Drive file id,
+  title, description, tags), gets the file from Drive (connection claudeshorts52) and uploads it PUBLIC, not for kids.
+  No entry for the date = skip. Manual test input: {testDate, testPrivacy}.
+- Plan (owner's order): 21 Dead Spy, 22 Ghost Army, 23 van Meegeren, 24 Sandwich Heist, 25 Molasses, 26 Harrison,
+  27 Cicero (all `*_v2_60fps.mp4`, full quality, in Drive folder "Lantern Fox - za objavu").
+- Test upload done as PRIVATE: Dead Spy v2 = `aXm3XAVkLxo`. Old public Dead Spy `X46URg9D1n0` should go private.
+- To add videos: owner drops mp4 in the Drive folder, I add dates to `lib/schedule.ts` (new draft, publish).
+- The old 9:00 sheet plan (section 15/16) is replaced by this.
+- Checked 20 Dec late evening: workflow enabled, trigger status active, no error. Nothing shows as "scheduled" in
+  YouTube Studio, and that is expected: Zapier uploads at 18:00, YouTube doesn't know about the video before then.
+- NEXT (21 Dec after 18:00): check the run with list_workflow_runs, then confirm Dead Spy is public on the channel.
+  Still open: make old Dead Spy `X46URg9D1n0` private, delete test `aXm3XAVkLxo`. Schedule ends 27 Dec, so new videos are needed.
+- Owner now writes and dictates in Croatian (Claude Code Language = croatian). Always reply in Croatian.
