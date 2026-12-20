@@ -222,3 +222,11 @@ same retention problem) unless Studio shows a strike or a week of correct daily 
 - Owner's wording rule (20 Dec 2026): the time cue after the first line is "Back in <year>." Never "Rewind to <year>."
 - Owner's rule: no technical words most viewers don't know (e.g. "Bakelite"). If a word needs an explanation, swap it
   for something plain or drop it.
+
+## 13. Van Meegeren short (20 Dec 2026)
+- The owner picked van Meegeren from the multi-twist ideas. Script v3 (Vermeer explained in the find line, no "Bakelite",
+  "Back in 1945"). Rendered `shorts/renders/Van_Meegeren_v1_52s.mp4` (51.8 s, -14.0 LUFS), project `shorts/meegeren`.
+- New engine pieces: `src/rooms.tsx` (studio, hoard, hall, office, museum), `src/paintings.ts`, props 'brush' and 'scraper'.
+- Score: D minor noir caper (pizzicato, harpsichord, celesta) - different from Koepcke's Andean survival score.
+- Not uploaded: Zapier needs a public file link; the container cannot host one (file hosts blocked, releases not allowed).
+  The owner uploads by hand. Upload text in `shorts/meegeren/short/YOUTUBE.md`.
