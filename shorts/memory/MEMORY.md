@@ -209,3 +209,13 @@ same retention problem) unless Studio shows a strike or a week of correct daily 
   `02332801-f1ca-842d-8367-2d6dbfcb37be`, tool `youtube_upload_video`.
 - Render lesson (black water seen from above) is in `shorts/koepcke/film/PRODUCTION_BRIEF.md`.
 - vidIQ credits left: 50 (reset 2027-01-19).
+
+## 12. Owner's rule for story choice (20 Dec 2026), applies to every future idea
+- The owner found Koepcke too simple ("she remembered what her father said and they found her"). From now on pick
+  stories with **several twists in a chain**: each step causes the next, at least 3 surprising turns, and an ending
+  that **explains a lot at once** (the last 10-15 s reveals how the pieces fit, ideally flipping what the viewer
+  believed). The test: can the story be told in one sentence without losing the surprise? If yes, it is too simple.
+- Facts must be right ("nemoj nigdje pogriješiti"): verify every claim in sources before the script, and flag legends.
+- Ideas offered on 20 Dec (owner to pick): Garbo the double agent who invented 27 fake spies; van Meegeren who sold a
+  fake Vermeer to Goering and had to forge one in custody to escape a treason charge; Victor Lustig who sold the
+  Eiffel Tower; Eddie Chapman (Agent Zigzag) and the faked factory explosion; the Cardiff Giant and Barnum's fake of a fake.
