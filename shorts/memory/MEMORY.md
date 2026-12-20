@@ -242,3 +242,8 @@ same retention problem) unless Studio shows a strike or a week of correct daily 
   FABLO's). Current proposal: **Lantern Fox**, fox-with-lantern logo, FABLO-style tile banner in night teal.
   Kit, description and generator: `shorts/channel/` (CHANNEL_KIT.md). Waiting for the owner's pick and new handle;
   then reconnect Zapier and vidIQ to the new channel.
+
+## 16. Owner preference: automation lives in Zapier (20 Dec 2026)
+- When the owner wants something to repeat or run on its own, build it in Zapier (a Zap workflow), not a cron job,
+  scheduled cloud task or script here.
+- The Zapier MCP was reconnected on 20 Dec with no apps yet (the earlier YouTube connection is gone); onboarding started.
