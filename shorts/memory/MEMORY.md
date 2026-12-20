@@ -247,3 +247,10 @@ same retention problem) unless Studio shows a strike or a week of correct daily 
 - When the owner wants something to repeat or run on its own, build it in Zapier (a Zap workflow), not a cron job,
   scheduled cloud task or script here.
 - The Zapier MCP was reconnected on 20 Dec with no apps yet (the earlier YouTube connection is gone); onboarding started.
+- New channel is live: **LanternFox** (@lantern_fox, id UCYQcjrBw7WYnMgz6Z0UETRw), connected to Zapier YouTube.
+- Daily auto-upload (owner said yes, 20 Dec): Zap workflow, every day 9:00 Europe/Zagreb, takes the first row with
+  status "ceka" in the Sheet "Lantern Fox - red objava" (id 1CAbjZPy7b4DLjF9IVPH5DJqdm5YUdc6wRex0I6n3-FA, columns
+  datoteka, naslov, opis, status, youtube_link, objavljeno), finds that file in the Drive folder "Lantern Fox - za objavu"
+  (id 1Q9QWDlw6e0lL9Q_ZkTu7ai_yqSbN_kQw), uploads it public (not for kids), marks the row "objavljeno" with the link.
+  Publishes at 9:00 directly because publish_at is Partner-only. The owner drops the mp4s in the folder by hand: the
+  Drive connector cannot upload 50 MB files from this container. Test first as private.
