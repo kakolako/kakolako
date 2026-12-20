@@ -18,3 +18,4 @@ Sources: en.wikipedia.org/wiki/Han_van_Meegeren; essentialvermeer.com/misc/van_m
 historyhit.com (Nazi Sympathiser or National Hero?); tweedewereldoorlog.nl (Christ and the Adulteress);
 paperspast.natlib.govt.nz (1947 trial reports); time.com archive (Art: The Price of Forgery).
 Added: Vermeer = Dutch master of Girl with a Pearl Earring; about 34-37 paintings attributed, so 'fewer than forty'.
+v3: Bakelite line replaced with: painted over real 17th-century canvases (he bought and scraped old paintings) and baked them in his oven (about 2-3 hours at roughly 100-120 C) to harden the paint like old paint.

@@ -219,3 +219,6 @@ same retention problem) unless Studio shows a strike or a week of correct daily 
 - Ideas offered on 20 Dec (owner to pick): Garbo the double agent who invented 27 fake spies; van Meegeren who sold a
   fake Vermeer to Goering and had to forge one in custody to escape a treason charge; Victor Lustig who sold the
   Eiffel Tower; Eddie Chapman (Agent Zigzag) and the faked factory explosion; the Cardiff Giant and Barnum's fake of a fake.
+- Owner's wording rule (20 Dec 2026): the time cue after the first line is "Back in <year>." Never "Rewind to <year>."
+- Owner's rule: no technical words most viewers don't know (e.g. "Bakelite"). If a word needs an explanation, swap it
+  for something plain or drop it.

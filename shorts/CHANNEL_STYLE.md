@@ -46,3 +46,7 @@ last 10-15 seconds, where everything is finally explained.
 - [ ] Every opened question is answered in the payoff
 - [ ] The closer echoes the first line
 - [ ] Everything said in the flash-forward is true (the skill's honesty rules)
+
+## Owner's wording rules (20 Dec 2026)
+- The time cue after the opening line is **"Back in <year>."**, never "Rewind to <year>."
+- No technical words the average viewer doesn't know; say it plainly or leave it out.
