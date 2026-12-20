@@ -230,3 +230,7 @@ same retention problem) unless Studio shows a strike or a week of correct daily 
 - Score: D minor noir caper (pizzicato, harpsichord, celesta) - different from Koepcke's Andean survival score.
 - Not uploaded: Zapier needs a public file link; the container cannot host one (file hosts blocked, releases not allowed).
   The owner uploads by hand. Upload text in `shorts/meegeren/short/YOUTUBE.md`.
+
+## 14. Google Drive "Master animation" (20 Dec 2026)
+- Owner asked to use the Drive folder "Master animation" as reference. Drive (connector "Shorts acc") has no such folder; its only file is `master-animated-shorts.zip` (id 1nLQwPE9hKFBtgVFhALnjwLTu1QWvLj1b).
+- The zip is the same skill as `.claude/skills/master-animated-shorts/`: all 128 files identical, except our repo copy adds the owner's flash-forward rule in SKILL.md and `brand.json`. Nothing new to adopt; the repo copy stays the one to follow.
