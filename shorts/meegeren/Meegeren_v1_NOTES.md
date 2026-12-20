@@ -17,3 +17,4 @@ sources disagree).
 Sources: en.wikipedia.org/wiki/Han_van_Meegeren; essentialvermeer.com/misc/van_meegeren.html;
 historyhit.com (Nazi Sympathiser or National Hero?); tweedewereldoorlog.nl (Christ and the Adulteress);
 paperspast.natlib.govt.nz (1947 trial reports); time.com archive (Art: The Price of Forgery).
+Added: Vermeer = Dutch master of Girl with a Pearl Earring; about 34-37 paintings attributed, so 'fewer than forty'.
