@@ -10,6 +10,8 @@ last 10-15 seconds, where everything is finally explained.
 
 1. **Flash-forward (0-3 s).** The first line says what the video is about: the big outcome, as a headline. It never
    says how or why. It ends with a bridge that promises the story.
+   - **Owner rule 20 Dec 2026, replaces the bridge examples below:** no "and it all went down like this" or similar
+     bridge. End line 1 with a short hook instead (e.g. "Then came the catch.") or with nothing.
    - Example: "They robbed the biggest diamond vault in Europe, and it all went down like this."
    - Other bridges: "...and this is how." / "Here's how it happened." / "...and nobody saw it coming."
    - Under 20 words. One strangely specific detail if it fits (a number, a material, a place).

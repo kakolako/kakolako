@@ -276,3 +276,17 @@ same retention problem) unless Studio shows a strike or a week of correct daily 
   (id 1Q9QWDlw6e0lL9Q_ZkTu7ai_yqSbN_kQw), uploads it public (not for kids), marks the row "objavljeno" with the link.
   Publishes at 9:00 directly because publish_at is Partner-only. The owner drops the mp4s in the folder by hand: the
   Drive connector cannot upload 50 MB files from this container. Test first as private.
+
+## 17. Cicero short (20 Dec 2026, session 3 on the owner's Windows PC)
+- Owner picked Cicero (Elyesa Bazna, valet-spy in Ankara 1943-44, paid in Nazi-forged pounds) from five multi-twist
+  ideas (others offered: Demara the fake navy surgeon, Garbo, Onoda, Piltdown). Project `shorts/cicero`, sources and
+  dramatised details in `Cicero_v1_NOTES.md`.
+- **Owner rule (20 Dec): no bridge "and it all went down like this" in line 1** (also in CHANNEL_STYLE.md). Line 1 is
+  the outcome plus a short hook ("He sold the Nazis Britain's biggest secrets for a fortune. Then came the catch.")
+  or nothing. Title approved: "He Sold the Nazis Britain's Secrets. They Paid in Fakes."
+- **Rendered 20 Dec:** `shorts/renders/The_Spy_Paid_in_Fakes_Alex_v1.mp4` (49.4 s, 1080x1920, -14.3 LUFS) and a
+  `_phone.mp4` copy (21.7 MB), on the owner's PC only (renders are not in git). Score: E hijaz spy thriller, 100 bpm
+  (frame drum, oud-like plucks) - different from every earlier score. Upload text in `shorts/cicero/short/YOUTUBE.md`.
+  Not uploaded. Picture audit/cam_check were not run; stills of every shot were reviewed.
+- Local session: repo at Desktop\kakolako, python is `py -3.12`, ElevenLabs key from
+  Desktop\animated-shorts\chess-turk\.env. Do not write repo files with PowerShell Get/Set-Content (it broke UTF-8).
