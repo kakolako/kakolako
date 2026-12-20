@@ -14,7 +14,7 @@ last 10-15 seconds, where everything is finally explained.
    - Other bridges: "...and this is how." / "Here's how it happened." / "...and nobody saw it coming."
    - Under 20 words. One strangely specific detail if it fits (a number, a material, a place).
    - Picture: the most dramatic moment from the end of the story, already moving on frame one.
-2. **Rewind (3-5 s).** Jump back to the start with a time cue: "It started in 2000." / "Rewind to 1943."
+2. **Rewind (3-5 s).** Jump back to the start with a time cue: "Back in 1943." (owner's wording; never "Rewind to")
    - Picture: the flash-forward shot runs backwards fast (a tape-rewind effect and sound) into the first scene.
 3. **The story, with open loops (5 s to about 33 s).** Tell it in order. Every 5-8 seconds, end a beat with a new
    unanswered question or a cliffhanger:
