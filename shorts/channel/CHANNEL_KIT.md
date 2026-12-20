@@ -1,21 +1,24 @@
-# New channel kit: Twistory (20 Dec 2026)
+# New channel kit: Twist Tales (20 Dec 2026)
 
-Name: **Twistory** (twist + history). Handle to try, in order: @Twistory, @TwistoryTales, @TwistoryShorts.
-A web search found no channel by this name (not a full trademark check).
+Owner is moving from FABLO to a fresh channel (old one had GTA 6 and Roblox history). Asked for a better name, with logo
+and banner like FABLO's. Earlier draft "Twistory" (plain question-mark logo) was rejected.
 
-Files:
-- `logo_800.png`: profile picture, 800x800 (YouTube crops it to a circle).
-- `banner_2560x1440.png`: banner; logo and text sit inside the 1546x423 safe area, so they show on phones too.
-- `src/`: the HTML/SVG sources; re-render with `node render.cjs <html> <out.png> <w> <h>`.
+Name: **Twist Tales**. Handles to try in order: @TwistTales, @TwistTalesShorts, @TheTwistTales.
+Web search (20 Dec) found no channel with this exact name; nearby: "TwistTheStories", "Twisted Read Horror" (ex
+"Twisted Little Fables"). Not a full check; YouTube shows if the handle is free.
 
-Colours: navy #151A30, cream #F4E9D4, gold #E8B04B, burgundy #8E2A3C. Font: Inter Display Black.
+Files (`out/`): `channel_logo_800.jpg`, `channel_banner_2560x1440.jpg` (upload the JPGs; PNGs were too big for the
+phone last time). Built with `python3 tools/make.py && node tools/shot.mjs` from this folder (a copy of
+`shorts/brand/tools`, with NAME_A/NAME_B/TAG_A/TAG_B at the top). Logo = the FABLO bean character with the gold loupe,
+a gold question mark instead of the diamond glint. Banner tiles: 4 from the FABLO banner + 4 from Koepcke and van
+Meegeren, cut so the burned-in captions sit behind the band.
 
-## Description (paste into YouTube Studio > Customisation > Basic info)
+## Description
 
 True stories so strange they sound made up.
 
-A forger who had to prove he was a fraud to escape a death sentence. A girl who fell three kilometres out of the sky and walked out of the jungle. Every Short starts with something that makes no sense, and by the end every twist is explained.
+Twist Tales turns real stories from history into short animated films, each with twist after twist. Every video starts with something that makes no sense, and by the end every twist is explained.
 
-Animated true stories from history, war, heists and survival. Facts checked; where a detail is a legend or dramatised, we say so.
+Real facts, sourced. Where a detail is a legend or dramatised, we say so.
 
-New stories every week. Subscribe so you don't miss the next twist.
+New Shorts every week.
