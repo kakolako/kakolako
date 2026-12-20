@@ -4194,3 +4194,1401 @@ Spremi sve iz ove sesije u svoju memoriju da kada te u novoj sesiji nesto pitam 
 
 Status: spremam cijelu sesiju u repozitorij, sve tvoje poruke i moje odgovore. Zatim pišem sažetak svega i upute za konektore.
 
+
+
+---
+
+# Session 2 (19-20 Dec 2026): Koepcke, van Meegeren, research, new channel LanternFox, Zapier
+
+Owner messages and Claude's replies (text only, tool calls left out).
+
+### Korisnik (2026-12-19 20:31 UTC)
+
+Zapier je spojen nastavi molim te
+
+---
+
+### Claude (2026-12-19 20:31 UTC)
+
+Zapier radi. YouTube app sam dodao, ali tvoj kanal još nije spojen. Provjeravam što upload traži.
+
+---
+
+### Claude (2026-12-19 20:31 UTC)
+
+Zapier je spojen i dodao sam mu YouTube app. Može objavljivati videe, mijenjati sličice i čitati statistiku kanala. Tvoj YouTube kanal još nije spojen s Zapierom. Dok to ne napraviš, ne mogu ništa objaviti.
+
+**Korak 1: poveži kanal (radiš ti)**
+1. Otvori ovaj link: https://mcp.zapier.com/api/v1/connect-auth/YouTubeV4CLIAPI?accountId=29717321
+2. Prijavi se Google računom na kojem je kanal **FABLO**.
+3. Odaberi kanal FABLO i dopusti sve što traži.
+4. Javi mi kad završiš.
+
+**Korak 2: provjera (radim ja)**
+- Provjerit ću da Zapier vidi baš kanal @FAB_LO12.
+- Zatim ću probno objaviti jedan video kao **privatni**, da vidimo radi li objava. Javno objavljujem samo kad mi ti kažeš.
+
+**Dvije stvari prije prve objave:**
+- **Video datoteke nisu ovdje.** Ovo je nova sesija, a gotovi videi se ne spremaju u repozitorij jer su preveliki. Ili ću ponovno izrenderirati video koji je sljedeći na redu (Ghost Army, 45 s), ili mi ti pošalji datoteku.
+- **Zapier treba video na javnoj poveznici.** To ću riješiti i isprobati kad dođemo do te probne objave.
+
+Zapisao sam ovo u memoriju i spremio na granu `claude/awesome-curie-4g9oml`, pa će iduća sesija znati dokle smo stigli.
+
+---
+
+### Korisnik (2026-12-19 20:33 UTC)
+
+Povezao sam kanal, provjeri
+
+---
+
+### Claude (2026-12-19 20:33 UTC)
+
+Kanal FABLO je spojen. Gledam još popis tvojih videa.
+
+---
+
+### Claude (2026-12-19 20:33 UTC)
+
+Radi. Zapier je spojen baš na tvoj kanal **FABLO** (@fab_lo12) i postavio sam ga kao glavni račun za sve YouTube radnje. Zapier sada vidi 2 pretplatnika i 2.792 pregleda.
+
+**Usput sam riješio staro pitanje o Dead Spy:**
+- Javni video je sada **nova verzija od 47 sekundi**, objavljena danas u 20:11 po našem vremenu, s ispravljenim naslovom bez one zalutale „2“.
+- Stara verzija od 1:07 je privatna. Onaj video od ranije (wsvVjIUo4X0) više nije na kanalu.
+- Javna su sada tri videa: Pigeons, Iceworm i Dead Spy. Svi ostali su privatni.
+
+**Upload još nisam isprobao.** Samo sam pročitao podatke kanala, ništa nisam objavio. Prije prve objave treba mi:
+1. **Video datoteka.** U ovoj sesiji nema gotovih videa. Sljedeći na redu je Ghost Army, koji po planu ide sutra, dan nakon Dead Spy. Mogu ga ponovno izrenderirati ovdje, ili mi ti pošalji datoteku.
+2. **Javna poveznica do videa.** Zapier preuzima video s poveznice, a to još nisam isprobao.
+
+Sve sam zapisao u memoriju i spremio na granu, pa će iduća sesija znati da je kanal spojen.
+
+Da sada izrenderiram Ghost Army i probno ga objavim kao privatni video, da vidimo radi li objava?
+
+---
+
+### Korisnik (2026-12-19 20:34 UTC)
+
+Nadi mi videje koje najbolje prolaze i nauci sa njih sto mozes da primjenimo to na nase kako mi skupljali milione pregleda dnevno na nasem kanalu
+
+---
+
+### Claude (2026-12-19 20:35 UTC)
+
+Za ovo trebam vidIQ. Imaš **150 besplatnih kredita** mjesečno, a obnavljaju se 19. siječnja. Svaka pretraga košta 5 kredita.
+
+**Plan istraživanja:**
+1. **4 pretrage Shortsa koji su probili prosjek svog kanala** (20 kredita). Teme: tajni vojni projekti i čudna povijest, pljačke i istiniti zločini, preživljavanje, animirane priče iz povijesti. Gledam samo Shortse s puno pregleda, i to s kanala koji su bili mali kad su probili.
+2. **Tekst 4 najboljih videa** (20 kredita). Iz njega vidim kako im ide prva rečenica, gdje stavljaju napetost i kako završavaju.
+3. Na kraju napišem što konkretno mijenjamo: naslove, prve 2 sekunde, dužinu, teme i ritam objava. Zapisat ću to u `shorts/CHANNEL_STYLE.md` da vrijedi za svaki novi video.
+
+Ukupno **40 kredita**, ostaje ti 110 za ostatak mjeseca.
+
+Jedna iskrena napomena: milijuni pregleda dnevno su moguć cilj, ali to ne dolazi preko noći. Kanali koji to imaju objavljuju svaki dan mjesecima. Ovo istraživanje će ti pokazati što oni rade drugačije od nas.
+
+Mogu li potrošiti 40 vidIQ kredita na ovo istraživanje?
+
+---
+
+### Korisnik (2026-12-19 20:36 UTC)
+
+Da
+
+---
+
+### Claude (2026-12-19 20:36 UTC)
+
+API Error: Opus 5.5's safeguards flagged this message (https://www.anthropic.com/legal/aup). This sometimes happens with safe, normal conversations. Claude Code can't respond to this message with Opus 5.5.
+
+Try rephrasing the request in a new session or change your model.
+
+Learn more: https://support.claude.com/en/articles/8106465
+
+Details: `[general_harms]`
+
+Request ID: req_011CiBj57vndcZqskiQ6HFUC
+
+Message ID: msg_011CiBj58BvA5hPyNtczDbHh
+
+---
+
+### Korisnik (2026-12-19 20:36 UTC)
+
+Nastavi
+
+---
+
+### Claude (2026-12-19 20:37 UTC)
+
+Spremam istraživanje u repozitorij da ga pamti i iduća sesija, a zatim ti ga sažimam.
+
+---
+
+### Claude (2026-12-19 20:37 UTC)
+
+Istraživanje je gotovo i spremljeno u `shorts/RESEARCH_VIRAL_SHORTS.md`. Potrošio sam 40 kredita, ostalo ti je 110.
+
+## Najvažnije otkriće
+Mali kanali mogu dobiti milijune pregleda s jednim videom. Pregledi ne ovise o broju pretplatnika.
+- **Sonus Works 3D** (3,4 tisuće pretplatnika): "Three pigeons vote on where this bomb goes" ima **4,6 milijuna** pregleda.
+- **Wobble Works** (930 pretplatnika): animirana priča "He Walked 1,600 Miles for a Haircut" ima **4,7 milijuna**.
+- **Carcajo Clips** (1,4 tisuće pretplatnika): "He Stole $60M and Rented the Same Bank to Hide It" ima 607 tisuća.
+
+Naše teme već prolaze kod drugih. Golubovi s bombom imaju 4,6 milijuna, Mincemeat 4,5 milijuna, a Ghost Army 1,5 milijuna. Tema dakle nije problem. Problem je pakiranje i izvedba.
+
+## Što pobjednici rade isto
+1. **Prva rečenica je jedna čudna slika, a ne naslov priče.** Primjeri: "Ova tri goluba upravljaju bombom. Ali zašto tri?" i "Tetovira tajnu na glavu sluge, pa čeka da mu kosa naraste." Pitanje ili opasnost dolaze unutar 3-5 sekundi.
+2. **Jedna zagonetka, jedan odgovor** u zadnjih 10 sekundi. Zašto tri goluba? Zato što glasaju, pa dva od tri odlučuju. Zašto frizura? Zato što kad ga obriju, na glavi se pojavi riječ "Revolt".
+3. **Prepreke koje se pojačavaju** svakih 5-8 sekundi. U priči o frizuri redom pretražuju torbu, režu sandale i vješaju ga naglavačke.
+4. **Posljedice su rečene jasno**: "ako ga pronađu, obojica gube glavu."
+5. **Zadnja rečenica je kratka** (5-8 riječi) i vraća se na početak. Primjer: "One haircut, 50 years of war."
+6. **Naslov ima 4-10 riječi i jedan paradoks.** Primjeri: "The Aircraft Carrier Made of Ice" i "Priests Told The Pope Satan Invented Coffee". Gotovo nitko nema niz hashtagova u naslovu.
+7. **Dužina je 33-60 sekundi**, odnosno 130-170 riječi.
+
+## Što mi radimo drugačije
+- **Naši naslovi** imaju "#stickman #story #stories", na primjer "Crazy story about pigeons and bombs!?!#story #stickman". Pobjednici imaju čistu rečenicu s paradoksom. Titlove ostalih videa već sam sveo na 100 znakova bez #stickman, ali tri javna videa još imaju stari stil.
+- **Naše otvaranje** ("naslov + and it all went down like this") troši oko 2 sekunde na most. Pobjednici otvaraju čudnom slikom, a pitanje služi kao most.
+
+## Odluka za tebe
+Jesmo li novo pravilo za prvu rečenicu: **prvo konkretna slika ili radnja, odmah iza nje pitanje "kako"**? Ostatak flash-forward strukture ostaje. Tvoje pravilo u `CHANNEL_STYLE.md` nisam mijenjao dok ne odlučiš.
+
+## Prijedlog za sljedeći video
+Najjači dokaz ima **tinejdžerica koja je pala 3 km iz aviona i 11 dana hodala kroz Amazonu**. Ista priča ima 7,4 milijuna pregleda na jednom kanalu i 767 tisuća na drugom. Nova perspektiva mogla bi biti zagonetka "kako je preživjela" i trik s vodom nizvodno kao odgovor. Druga opcija je pljačka banke u Brazilu s lažnom tvrtkom za travnjake.
+
+## Iskreno o milijunima dnevno
+Nijedan od ovih kanala nije pokazao milijune dnevno. To su pojedinačni pogodci s 500 tisuća i više pregleda. Pobjednike vidimo, a one koji nisu prošli ne vidimo. Realan put je jedan Short dnevno s popravljenim naslovom i prvom rečenicom, pa ocjena nakon 28 dana.
+
+Hoćeš li da napišem skriptu za Koepcke u novom stilu (slika, pitanje, prepreke, kratki završetak)?
+
+---
+
+### Korisnik (2026-12-19 20:41 UTC)
+
+Da li si stvarno istrazio ono sto je bitno ja zelim da shvatis taj koncept
+
+---
+
+### Claude (2026-12-19 20:41 UTC)
+
+Nisam. Pogledao sam samo naslove i tekst četiri videa. Nisam vidio sliku, ritam rezova, zvuk ni to što gledatelji rade, a baš tu je koncept. Provjeravam što vidIQ nudi i koliko košta, da ti predložim pravo istraživanje.
+
+---
+
+### Claude (2026-12-19 20:41 UTC)
+
+Ono što sam radio bila je samo površina. Nisam gledao nijedan od tih videa. Znam što govore, ali ne znam kako izgledaju, koliko često se slika mijenja, što se događa u prvoj sekundi, kakav je zvuk ni zašto ih ljudi gledaju do kraja. Zato moji savjeti o "prvoj rečenici" mogu biti točni, ali nisu provjereni.
+
+**Zašto je to važno:** Shorts se šire po tome jesu li ljudi ostali i jesu li pogledali ponovno, a ne po temi. Naša dva najbolja videa stala su na oko 1.390 pregleda jer ih je 29 % odmah preskočilo. Odgovor leži u prvim sekundama i ritmu, a to nisam vidio.
+
+**Pravo istraživanje (60 kredita, ostaje 50):**
+1. **Gledanje 4 pobjednika, scenu po scenu** (10 kredita svaki = 40). To su golubovi s bombom (4,6 milijuna), frizura (4,7 milijuna), porez na prozore (8,4 milijuna) i Mincemeat (4,5 milijuna). Bilježim koliko traje prva slika, koliko često se mijenja scena, što je na ekranu dok se čuje pitanje i kako izgleda kraj.
+2. **Gledanje našeg videa o golubovima** (10 kredita). To je ista tema kao pobjednik, pa ćemo vidjeti što točno rade drugačije.
+3. **Komentari golubova pobjednika** (5 kredita). Pokazuju što je gledatelje zaintrigiralo.
+4. **Rast pregleda golubova pobjednika kroz dane** (5 kredita). Vidimo je li pukao prvi dan ili polako.
+
+Na kraju ti napišem usporedbu "oni naspram nas", a tek onda skriptu.
+
+Smijem li potrošiti tih 60 vidIQ kredita?
+
+---
+
+### Korisnik (2026-12-19 20:42 UTC)
+
+Da, potroši 60 kredita
+
+---
+
+### Claude (2026-12-19 20:44 UTC)
+
+Sve je stiglo. Sada spremam zaključke u repozitorij da ih iduća sesija ne mora ponovno tražiti.
+
+---
+
+### Claude (2026-12-19 20:44 UTC)
+
+Sad sam gledao videe, scenu po scenu, i konačno razumijem što ih razlikuje od naših. Potrošio sam 60 kredita, ostalo ti je 50 do 19. siječnja.
+
+## Najvažnije otkriće: isti prag kao kod nas
+Pobjednik s golubovima imao je nakon oko 5 sati **1.550 pregleda**. Naši videi stali su na **1.390**. Dakle, isto probno stado gledatelja, a pobjednik je tu provjeru **prošao**. Idućeg dana imao je 118 tisuća, treći dan 412 tisuća, a nakon tri tjedna još uvijek ima 2-10 tisuća pregleda na sat. Sve se odlučuje u prvih nekoliko sekundi i na kraju videa. O temi to ne ovisi.
+
+## Usporedba: pobjednik i naš video o golubovima (ista tema)
+| | Pobjednik | Naš |
+|---|---|---|
+| Prva slika | **Tri goluba u kaputima i šeširima voze bombu.** Apsurd odmah. | Radni stol sa šiljkom bombe, ulazi znanstvenik |
+| Prvo pitanje | **Na 4. sekundi**: "Ali zašto tri?", uz zeleni upitnik na ekranu | Na **21. sekundi** |
+| Oblik | **Jedna zagonetka** (zašto tri?), **jedan odgovor** (glasaju, dva od tri odlučuju) | Cijela priča: novac, ruganje, test, otkazivanje |
+| Kraj | "And that's the reason..." dovršava prvu rečenicu pa se video **vrti u krug** | Poruka: "Golubovi su bili spremni. Ljudi nisu." |
+| Brzina rezova | 2,8 s po kadru | 3,25 s po kadru |
+
+Brzina rezova **nije** naš problem. Problem je što pobjednik odmah postavlja pitanje na koje gledatelj ne zna odgovor, a mi ispričamo priču.
+
+## Koncept u jednoj rečenici
+Prva slika je apsurd koji je ujedno pitanje. Cijeli video je odgovor na to pitanje, a zadnja rečenica vraća gledatelja na početak. Naslov je isti paradoks kao prva slika.
+
+Ostalo što pobjednici rade:
+- **Brojači na ekranu** u priči o frizuri: DAY 3, DAY 30, DAY 60, DAY 93 i oznaka "1,600 MILES / 111 STATIONS / 90 DAYS". Gledatelj uvijek zna dokle je priča stigla.
+- **Nova slika na svaku izgovorenu misao.**
+- **Kostimi i detalji su postali šale u komentarima.** Šešire i kapute na golubovima komentirali su najviše (4.700 lajkova). Komentar koji je dodao ono što je video izostavio ("projekt je otkazan 1944.") dobio je 2.267 lajkova.
+
+## Što nije dokazano
+- Petlja najvjerojatnije podiže prosječno gledanje iznad 100 %, ali graf zadržavanja pobjednika ne vidim. To je moj zaključak.
+- Analize slike je radio vidIQ, pa su vremena i brojevi rezova približni.
+- Pogledao sam samo naš stari video o golubovima. Novije videe (Ghost Army, Heist, Syrup…) nisam uspoređivao, pa ne znam jesu li oni ispravljeni.
+
+## Što mijenjamo
+Spremio sam **karticu koncepta** u `shorts/RESEARCH_VIRAL_SHORTS.md`. Ispunjava se prije svake skripte:
+1. apsurdna prva slika,
+2. pitanje do 5. sekunde,
+3. jedan mehanizam koji odgovara,
+4. tri prepreke s brojačem,
+5. zadnja rečenica koja dovršava prvu,
+6. naslov od 4-10 riječi bez niza hashtagova.
+
+Pravilo u `CHANNEL_STYLE.md` još nisam mijenjao jer to tvoje pravilo i trebaš odlučiti ti: kad prva slika postane apsurd, a "i sve se odvilo ovako" ostane samo kao mostić, ostaje li ti flash-forward struktura?
+
+Primjer za Koepcke: slika je tinejdžerica vezana za sjedalo koja pada kroz oblake, pitanje "Kako preživjeti pad s 3 km?", a kraj se vraća na prvu rečenicu. Mogu je napisati po kartici ako si za.
+
+---
+
+### Korisnik (2026-12-19 20:47 UTC)
+
+Daj malo bolje obajsni tu ideju
+
+---
+
+### Claude (2026-12-19 20:48 UTC)
+
+Idu najjednostavnije što mogu.
+
+## Problem koji rješavamo
+Gledatelj u Shortsu odlučuje u **1-2 sekunde** hoće li ostati ili prijeći na sljedeći video. Ostaje samo ako ga nešto *natjera da sazna odgovor*. Priča sama po sebi to ne radi, pitanje na koje ne zna odgovor radi.
+
+## Ideja u tri dijela
+
+**1. Prva slika je nešto što nema smisla, i to je pitanje.**
+Gledatelj vidi tri goluba u kaputima kako voze bombu. Odmah pomisli: *"Što? Zašto?"* Ne treba mu objašnjenje, pitanje mu se stvori samo od sebe. Mi ga samo izgovorimo naglas oko 4. sekunde: *"Ali zašto tri?"*
+
+**2. Cijeli video je odgovor na to jedno pitanje.**
+Ne ispričamo cijelu povijest projekta, samo jedan trik koji objašnjava prvu sliku: *golubovi glasaju, dva od tri odlučuju.* Sve usput (obuka, sjemenke, oblak) postoji samo da dovede do tog odgovora.
+
+**3. Kraj vraća na početak.**
+Zadnje riječi dovršavaju prvu rečenicu. Pobjednik počinje s "Ova tri goluba voze bombu…", a završava s "…and that's the reason." Spojeno glasi: *"I to je razlog zašto ova tri goluba voze bombu."* Video se ponovno pogleda sam od sebe, a YouTube to broji kao jako dobar znak.
+
+## Isti video, staro i novo
+
+**Naš sada** (priča):
+> "Godine 1943. jedan znanstvenik imao je ideju. Htio je da golubovi navode bombe. Dobio je 25.000 dolara…"
+> Završetak: "Golubovi su bili spremni. Ljudi nisu."
+
+**Po novom konceptu** (pitanje + odgovor):
+> "Ova tri goluba voze bombu, i to prilično dobro. **Ali zašto tri?**"
+> … obuka, oblak, glasanje …
+> Završetak: "…i to je razlog."
+
+Priča i činjenice su iste, mijenja se samo redoslijed i što stavimo na početak.
+
+## Primjer na novoj temi (Koepcke)
+- **Prva slika:** djevojka vezana za sjedalo pada kroz oblake, a lice joj je mirno.
+- **Pitanje:** *"Kako je preživjela pad s tri kilometra?"*
+- **Odgovor:** jedan trik koji objašnjava (točno koji, provjerit ću u izvorima prije pisanja, ne tvrdim ga napamet).
+- **Prepreke s brojačem:** DAN 1, DAN 4, DAN 8, DAN 11.
+- **Kraj:** zadnja rečenica dovršava prvu.
+
+## Što to znači za tebe
+Ne treba ti ništa novo snimati ni učiti. Prije svake skripte odgovorim na šest pitanja iz kartice koncepta. Ako ne mogu odgovoriti na prva dva (što je apsurdna slika i koje pitanje postavlja), tema nije dovoljno jaka i tražimo drugu.
+
+Je li ti sada jasno, ili da ti pokažem na tvom videu o Dead Spy kako bi izgledao u novom stilu?
+
+---
+
+### Korisnik (2026-12-19 20:50 UTC)
+
+Mislio sam da bolje objasnis tu ideju za novi video koju si imao
+
+---
+
+### Claude (2026-12-19 20:51 UTC)
+
+Mislio sam na Koepcke, a ne na golubove. Evo cijele ideje za taj video.
+
+## Priča, jednom rečenicom
+Godine 1971. avion se raspao iznad Perua, a **sedamnaestogodišnjakinja je pala s oko 3 km vezana za sjedalo i preživjela**. Zatim je **10-11 dana sama hodala kroz Amazonu** i izašla živa. Preživjela je jedina od svih u avionu. (Ovo je iz mog pamćenja, pa svaki broj provjeravam u izvorima prije nego što ga stavim u skriptu.)
+
+## Zašto baš ta priča
+Ista priča ima 7,4 milijuna pregleda na jednom kanalu i 767 tisuća na drugom. Gledatelji dakle žele tu priču. Ali oba videa naglašavaju **pad**. Mi bismo naglasili ono što većina preskoči: **jedno pravilo koje ju je izvelo iz džungle**.
+
+## Jedna zagonetka, jedan odgovor
+- **Zagonetka:** zašto je ona preživjela, a drugi nisu?
+- **Odgovor (zadnjih 10-15 s):** otac ju je naučio jedno pravilo: *prati vodu nizvodno*. Potok vodi do rijeke, a rijeka do ljudi.
+
+## Kako bi video tekao (oko 50 s)
+| Vrijeme | Što gledatelj vidi i čuje |
+|---|---|
+| 0-4 s | **Prva slika:** djevojka sjedi u zrakom vezana za red sjedala i pada kroz oblake. Mirno lice. *"Pala je tri kilometra s neba i živa je ustala. A spasila ju je jedna očeva rečenica."* |
+| 4-6 s | **Pitanje na ekranu:** *"Koja rečenica?"* |
+| 6-20 s | Pad, udar o šumu, ustaje s jednom cipelom bez naočala. Ozlijeđena je, a oko je zatvoreno. Brojač: **DAN 1** |
+| 20-38 s | Prepreke s brojačem: **DAN 3** (kiša, glad), **DAN 6** (rijeka, bez hrane), **DAN 9** (rane). Svaka je teža od prethodne. |
+| 38-48 s | **Odgovor:** sjeća se oca, biologa koji ju je učio džunglu: *"Ako se izgubiš, slijedi vodu."* Slijedi potok, pa rijeku. |
+| 48-52 s | Pronalaze je drvosječe. Kratka završna rečenica koja se vraća na prvu. |
+
+## Kraj koji se vraća na početak
+- Prva rečenica: *"Pala je tri kilometra s neba i preživjela zbog jedne očeve rečenice."*
+- Zadnja: *"…a ta rečenica glasila je: slijedi vodu."*
+
+Gledatelj čuje odgovor na pitanje s kojim je počeo, pa video lako pogleda još jednom.
+
+## Naslov (4-10 riječi, bez hashtagova)
+- *"She Fell 3 km. Her Father's One Rule Saved Her."*
+- *"The Rule That Brought Her Out of the Amazon."*
+
+## Što je drugačije od naših dosadašnjih
+1. Počinje slikom i pitanjem, a ne pričom.
+2. Ne govori se tko je odgovor dok ne dođe kraj.
+3. Brojač dana prikazuje napredak.
+4. Naslov je isti paradoks kao prva slika.
+
+## Što moram provjeriti prije skripte
+Godinu i broj putnika, visinu pada, točan broj dana hodanja (10 ili 11), točne ozljede i kako su je pronašli. Tuđe nesreće prikazujem pažljivo, bez uznemirujućih scena, i bez imena stvarne osobe, kao u našim dosadašnjim filmovima.
+
+Je li to ta ideja koju si htio da bolje objasnim? Ako ti odgovara, krećem s provjerom izvora, a onda pišem skriptu.
+
+---
+
+### Korisnik (2026-12-19 20:52 UTC)
+
+Ajde dalje
+
+---
+
+### Claude (2026-12-19 20:53 UTC)
+
+Skripta ima 155 riječi, što je oko 57 sekundi. To je predugo za naših 47-50 s, pa je skraćujem.
+
+---
+
+### Claude (2026-12-19 20:54 UTC)
+
+Skripta za Koepcke je napisana i spremljena. Izvore sam provjerio pretraživanjem i dodao ih u bilješke.
+
+## Skripta (130 riječi, oko 48 s)
+1. *She fell three kilometres out of the sky, and lived because of one thing her father said.*
+2. *Rewind to 1971.*
+3. *She was seventeen, on a plane over the Peruvian jungle, when a storm tore it apart.*
+4. *She fell still strapped to her seat, and woke up on the jungle floor. Everyone else was gone.*
+5. *But that was the easy part.*
+6. *Days passed. Rain, hunger, and a wound crawling with maggots.*
+7. *Then she stopped, and remembered something.*
+8. *Her father had told her: follow the water. Streams feed rivers, and rivers lead to people.*
+9. *So she followed it, wading and swimming, until she found an empty hut.*
+10. *The next day, men working in the forest found her. Eleven days after the fall.*
+11. *She fell three kilometres, and one sentence brought her home.*
+
+## Što je provjereno
+- Godina 1971., let LANSA 508 nad Peruom, imala je 17 godina i jedina je preživjela. Pala je oko 3 km vezana za red sjedala.
+- Hodala je **11 dana**. Jedan izvor kaže da je rijekom išla 10 dana, pa smo uzeli 11 od fraze "nakon pada".
+- Očeva savjet "slijedi vodu: potok vodi u veći potok, pa do pomoći" potvrđen je u više izvora.
+- Spasili su je ljudi koji rade u šumi. Izvori se razlikuju oko toga jesu li to bili drvosječe ili ribari, pa piše samo "men working in the forest".
+- Nisam našao "drvosječe" ni "Tournavista", pa to nije u videu.
+
+## Što je dramatizirano
+- Brojač "DAN 1, 4, 8, 11" služi da se vidi kako vrijeme prolazi, a nisu dokumentirani datumi.
+- Stvarna osoba nije imenovana. Ostali putnici samo su siluete, ništa grafično.
+- Rečenica "živa zbog očeva savjeta" pojednostavljuje priču: sam pad preživjela je srećom, a pravilo ju je izvelo iz džungle. To ću napisati i u opisu videa.
+
+## Moja odluka koju trebaš potvrditi
+Prvu rečenicu sam spojio s tvojim pravilom: ona kaže ishod (pala je i živa je) i ne govori kako ni zašto, a istodobno postavlja pitanje (što je otac rekao?). "Rewind to 1971" zamjenjuje dugi most "and it all went down like this". Ako ti taj oblik ne odgovara, vratim stari.
+
+## Što slijedi
+Slijedi proizvodnja: snimanje glasa, animacija, glazba i render. Snimanje glasa troši ElevenLabs kredite, a animacija traje dugo. Smijem li krenuti u proizvodnju, ili želiš prvo promijeniti nešto u skripti?
+
+---
+
+### Korisnik (2026-12-19 20:55 UTC)
+
+Napisi mi cineli scenarij mislim samo na tekst
+
+---
+
+### Claude (2026-12-19 20:55 UTC)
+
+## Cijeli tekst (narracija na engleskom, oko 48 s)
+
+> She fell three kilometres out of the sky, and lived because of one thing her father said.
+>
+> Rewind to 1971.
+>
+> She was seventeen, on a plane over the Peruvian jungle, when a storm tore it apart. She fell still strapped to her seat, and woke up on the jungle floor. Everyone else was gone.
+>
+> But that was the easy part.
+>
+> Days passed. Rain, hunger, and a wound crawling with maggots.
+>
+> Then she stopped, and remembered something.
+>
+> Her father had told her: follow the water. Streams feed rivers, and rivers lead to people.
+>
+> So she followed it, wading and swimming, until she found an empty hut.
+>
+> The next day, men working in the forest found her. Eleven days after the fall.
+>
+> She fell three kilometres, and one sentence brought her home.
+
+## Naslov i opis za objavu (do 100 znakova)
+`She fell 3 km from a plane. Her father's one rule saved her. #truestory #history #shorts`
+
+Ako želiš promjenu u tekstu, reci što, pa ažuriram skriptu u repozitoriju.
+
+---
+
+### Korisnik (2026-12-19 20:55 UTC)
+
+Kreni u proizvodnju
+
+---
+
+### Claude (2026-12-19 20:56 UTC)
+
+Počinjem s glasom. Pišem režirani tekst, a zatim snimam jedan ElevenLabs take.
+
+---
+
+### Claude (2026-12-19 20:56 UTC)
+
+Kopiram motor filma (rsync nema, pa koristim cp) i pokrećem instalaciju paketa.
+
+---
+
+### Claude (2026-12-19 20:58 UTC)
+
+Gledam kako je Ghost Army složio lisnato drveće, da ga prilagodim za džunglu.
+
+---
+
+### Claude (2026-12-19 20:59 UTC)
+
+Radim na produkciji Koepcke videa. Glas je snimljen, a sad čitam kod animacijskog motora da napišem scene (nebo, avion, džungla). Slijedi pisanje koda scena, pa probne slike.
+
+---
+
+### Claude (2026-12-19 21:01 UTC)
+
+Pišem kod za scene i kameru videa (cues, likovi, nebo i džungla); nakon toga idu probne slike svakog kadra.
+
+---
+
+### Claude (2026-12-19 21:04 UTC)
+
+Sad pišem svijet: nebo, avion, kabinu i džunglu u jedan fajl, pa probne slike.
+
+---
+
+### Claude (2026-12-19 21:06 UTC)
+
+Spajam scene u glavni `Scene.tsx` i provjeravam da se sve prevodi; zatim idu probne slike.
+
+---
+
+### Claude (2026-12-19 21:06 UTC)
+
+Type-check prolazi. Sad prva probna renderirana slika po kadru.
+
+---
+
+### Claude (2026-12-19 21:20 UTC)
+
+Renderiram probne slike jungle kadrova (traje nekoliko minuta); čim stignu, pregledavam ih i ispravljam.
+
+---
+
+### Claude (2026-12-19 21:28 UTC)
+
+Ispravljam kamere i likove prema probnim slikama (kadriranje, vidljivost, plivanje, rane); zatim ponovno rendam.
+
+---
+
+### Claude (2026-12-19 21:31 UTC)
+
+Zvuk je gotov (glazba, efekti, miks: −14,2 LUFS). Čekam još probne slike džungle da provjerim ispravke kadrova.
+
+---
+
+### Claude (2026-12-19 21:44 UTC)
+
+Izrenderirao sam ispravke dijela kadrova; dok se slike dovršavaju, pokrećem provjere kamere i lica (nema renderiranja).
+
+---
+
+### Claude (2026-12-19 21:51 UTC)
+
+Pišem opis za objavu i bilješke dok se zadnji probni kadrovi renderiraju.
+
+---
+
+### Claude (2026-12-19 22:01 UTC)
+
+Našao sam grešku: voda je bila nacrtana na krivom mjestu (bez pomaka džungle). Ispravljeno je i ponovno renderiram kadrove s vodom.
+
+---
+
+### Claude (2026-12-19 22:12 UTC)
+
+Render je u tijeku: sva tri procesa rade (prvi blok je gotov, ostali na 20-60 posto). Čekam i pratim napredak.
+
+---
+
+### Claude (2026-12-19 22:22 UTC)
+
+Render je na oko 40 posto; čekam zadnje blokove, a zatim spajam video sa zvukom.
+
+---
+
+### Claude (2026-12-19 22:50 UTC)
+
+Svi blokovi su renderirani; spajam ih sa zvukom i provjeravam gotov video.
+
+---
+
+### Claude (2026-12-19 22:53 UTC)
+
+Pokrećem probni render od nekoliko sličica videa, jer isti kadar kao still izgleda ispravno, a u videu je voda crna. Tako ću vidjeti je li razlika u načinu renderiranja.
+
+---
+
+### Claude (2026-12-19 23:18 UTC)
+
+r3 se srušio, vjerojatno na zadnjem rasponu koji je za jednu sličicu predug. Provjeravam.
+
+---
+
+### Claude (2026-12-19 23:25 UTC)
+
+Voda sad izgleda dobro. Renderiram sve dijelove s vodom (sličice 630 do kraja) u tri paralelna procesa. To traje oko 35 minuta.
+
+---
+
+### Claude (2026-12-19 23:52 UTC)
+
+Voda je sad ispravna u svim kadrovima. Spremam bilješke i šaljem na granu.
+
+---
+
+### Claude (2026-12-19 23:53 UTC)
+
+Koepcke video je gotov: `shorts/renders/Koepcke_v1_40s.mp4`, 40,2 sekunde, 1080×1920. Glasnoća je -14,2 LUFS. Datoteka nije u gitu jer su videi preveliki, pa je samo u ovom containeru. Izvorni kod, glas, glazba i bilješke su na grani `claude/awesome-curie-4g9oml`.
+
+**Što sam popravio:** u kadru iz zraka (oko 26 s) i u kadrovima s rijekom voda je bila potpuno crna s bijelim sjajem uz rub. Uzrok je bio preglatki odsjaj vode: kad kamera gleda ravno odozgo, daje neispravne piksele. Povećao sam hrapavost i vratio vodi boju. Provjerio sam kadrove u gotovom videu i voda je sada plavo-zelena u svima.
+
+**Što nisam mogao provjeriti:**
+- Nemam pretvaranje govora u tekst, pa ne mogu provjeriti izgovara li glas svaku riječ točno kao u skripti. Poslušaj video jednom prije objave.
+- Dvije stvari u slici još nisu savršene: povez na rani u kadru 12 izgleda kao mali bijeli pravokutnik, a zadnji nagib kamere prema nebu je malo brz.
+
+**Izmišljeno ili dramatizirano u slici:**
+- žuta haljina,
+- brojač dana (DAY 3, 6, 9, 10, 11),
+- scena sjećanja na oca,
+- selo, koliba i kanu,
+- dva ostala putnika.
+
+Stvarna osoba nije imenovana i ništa nije grafično. Cijeli popis je u `shorts/koepcke/Koepcke_v1_NOTES.md`.
+
+**Novi početak videa:** prva rečenica kaže ishod i postavlja pitanje ("She fell three kilometres out of the sky, and lived because of one thing her father said"), a zatim slijedi "Rewind to 1971". Pravilo u `CHANNEL_STYLE.md` nisam mijenjao dok ne odlučiš želiš li da to postane standard za sve nove videe.
+
+**Za YouTube** (iz `shorts/koepcke/short/YOUTUBE.md`):
+- Naslov: *She Fell 3 km. Her Father's One Rule Saved Her.*
+- Opis, prvi redak: *She fell 3 km from a plane. Her father's one rule saved her.* Hashtagovi su #truestory #history #shorts.
+
+Zapier upload još nisam probao. Treba mi tvoj pristanak i javna poveznica do videa, jer Zapier preuzima video s poveznice. Objava bi bila privatna, a javno je ne objavljujem bez tvog odobrenja.
+
+Smijem li probno objaviti Koepcke kao privatni video preko Zapiera?
+
+---
+
+### Korisnik (2026-12-19 23:53 UTC)
+
+Kad zavrsis uploaudaj video na moj kanal da izade sutra tocno u 20:00 navecer.
+Ako neces uspijeti samo ga napravi pa cu ja
+
+---
+
+### Claude (2026-12-19 23:53 UTC)
+
+Nisam uspio sam objaviti video, pa ga moraš ti. Video ti šaljem kao privitak u ovom razgovoru.
+
+**Zašto nisam uspio:** Zapier za objavu na YouTube traži video kao datoteku s javne poveznice. Ovaj container nema javno mjesto na koje bih mogao spremiti datoteku od 53 MB. Pokušaj provjere vanjskih servisa za dijeljenje datoteka je blokiran, pa ga nisam ponavljao.
+
+**Kako to napraviš u YouTube Studiju:**
+1. Klikni Create, pa Upload videos, i odaberi priloženi video.
+2. Naslov: `She Fell 3 km. Her Father's One Rule Saved Her.`
+3. Opis (prvi redak je ovaj, a ostatak je u `shorts/koepcke/short/YOUTUBE.md`): `She fell 3 km from a plane. Her father's one rule saved her.` Na kraj dodaj `#truestory #history #shorts`.
+4. Audience: **No, it's not made for kids**.
+5. Na zadnjem koraku odaberi **Schedule** i postavi **sutra u 20:00**. Provjeri da je vremenska zona tvoja (Zagreb).
+
+Zapier i YouTube Studio objavljuju na isti kanal, pa nije bitno kojim putem ide.
+
+Ako ti je jednostavnije da ja objavim, daj mi javnu poveznicu do videa (na primjer iz Google Drivea ili Dropboxa s uključenim javnim dijeljenjem). Onda ga objavljujem preko Zapiera s rasporedom za sutra u 20:00. Zapier ima polje "Publish At", ali piše da radi samo za YouTube Partner račune, a ti imaš 2 pretplatnika. Zato bi u tom slučaju video morao ostati privatan, a ti bi ga u Studiju samo prebacio na raspored.
+
+---
+
+### Claude (2026-12-20 06:10 UTC)
+
+Repozitorij je javan, pa mogu video privremeno staviti kao privitak GitHub izdanja i dati Zapieru tu poveznicu. Nakon uploada izdanje brišem.
+
+---
+
+### Claude (2026-12-20 06:11 UTC)
+
+Nisam uspio objaviti video, pa ga moraš postaviti ti. Video ti je već poslan kao privitak.
+
+- **Zašto ne ide:** Zapier traži javnu poveznicu do videa, a ovaj container nema gdje javno držati datoteku od 53 MB. Servisi za dijeljenje datoteka su blokirani (403), a GitHub izdanja (releases) nisu dopuštena u ovoj sesiji.
+- **Zaobilaznica koju nisam htio uzeti:** mogao bih video ubaciti u javni repozitorij na ovoj grani i dati Zapieru njegovu poveznicu. To bi trajno napuhalo povijest gita s 53 MB, a ti si rekao da gotovi videi ne idu u git. Reci ako ipak želiš tu opciju.
+- **Što trebaš napraviti:** u YouTube Studiju postavi naslov i opis iz `shorts/koepcke/short/YOUTUBE.md`, odaberi "not made for kids" i **Schedule** za danas u 20:00. Danas je 20. prosinca, a "sutra" iz tvoje poruke je bilo 20. prosinca. Provjeri da je zona Zagreb.
+- **Ako želiš da objavim ja:** stavi video na Google Drive ili Dropbox s javnom poveznicom pa mi je pošalji. Zapier ga onda prima. Samo još jedna napomena: "Publish At" u Zapieru radi samo za YouTube Partner račune, pa bi video ostao privatan, a raspored bi ti u Studiju postavio ti.
+
+---
+
+### Korisnik (2026-12-20 08:38 UTC)
+
+Zelim neku ideju u kojoj se desava vise stvari a ne kao u proslom da se ona sijetila sto joj je tata rekao i tako su je nasli nego da je prica kompliciranija i da se vise na kraju objasni i da je taj video toliko zanimljiv da jednostavno ne mozes ga ne pogledati nadi takve ideja uvijek ubuduce i daj mi ih sad par za novi video nemoj nigdje progjesiti molim te
+
+---
+
+### Claude (2026-12-20 08:39 UTC)
+
+Razumijem. Koepcke je imala jedan preokret, a ti želiš lanac preokreta: svaki korak vodi u sljedeći, a kraj odjednom objasni sve i okrene ono što je gledatelj mislio. To sam zapisao u memoriju kao stalno pravilo za sve buduće ideje. Provjera je jednostavna: ako se priča može ispričati jednom rečenicom bez gubitka iznenađenja, preslaba je.
+
+Evo pet ideja. Teme koje smo već radili (Mincemeat, Ghost Army, Antwerpen) nisam uzimao.
+
+---
+
+### 1. Špijun koji je izmislio 27 špijuna (Garbo, 1941-1944)
+**Prva rečenica:** *"Hitler je odlikovao špijuna koji mu nikad nije dao nijednu pravu informaciju."*
+- Španjolac želi špijunirati za Britance, a oni ga odbiju.
+- Zato se ponudi Nijemcima i iz Lisabona im šalje "izvještaje iz Londona", izmišljene uz turistički vodič.
+- Britanci primijete da Nijemci love lažne konvoje i shvate da netko izmišlja. Uzmu ga za sebe.
+- Izmisli mrežu od 27 agenata s imenima, obiteljima i svađama. Jednog čak "ubije" i Nijemci plaćaju mirovinu udovici.
+- **Kraj:** na Dan D Nijemce upozori na iskrcavanje u Normandiji, ali namjerno prekasno da bi im pomoglo. Tako mu povjeruju i u sljedeću laž: da je Normandija samo varka, a pravi napad dolazi kod Calaisa. Vojske čekaju na krivom mjestu tjednima. **Istina je bila njegova najveća laž.**
+
+### 2. Krivotvoritelj koji je morao krivotvoriti da spasi život (van Meegeren, 1945)
+**Prva rečenica:** *"Da izbjegne smrtnu kaznu, morao je dokazati da je prevarant."*
+- Nakon rata u Göringovoj zbirci nađu nepoznatu Vermeerovu sliku.
+- Trag vodi do nizozemskog slikara. Optuže ga za izdaju jer je nacionalno blago prodao nacistima.
+- On kaže: "Nisam prodao Vermeera. Ja sam ga naslikao." Nitko mu ne vjeruje.
+- Pod stražom pred svjedocima naslika novog "Vermeera".
+- **Kraj:** kako je umjetno starao slike (pečenje u pećnici, bakelit u boji) i zašto su ga stručnjaci godinama hvalili. Od izdajice postaje narodni junak koji je prevario Göringa. (Priča da je Göring platio lažnim novcem vjerojatno je legenda i provjerit ću je.)
+
+### 3. Čovjek koji je dvaput prodao Eiffelov toranj (Victor Lustig, 1925)
+**Prva rečenica:** *"Prodao je Eiffelov toranj, a kupac ga nije ni prijavio."*
+- Pročita u novinama da je održavanje tornja preskupo.
+- Krivotvori državne papire i pozove trgovce starim željezom na tajni sastanak.
+- Bira žrtvu po tome tko je najnesigurniji, a ne tko je najbogatiji.
+- "Službenik" traži mito, i upravo to uvjeri kupca da je posao stvaran.
+- **Kraj:** kupac je bio toliko posramljen da nije otišao na policiju, pa se Lustig vratio i pokušao isto ponovno. Kasnije prevari i Al Caponea, ali tako da mu vrati novac.
+
+### 4. Kriminalac kojeg su Nijemci poslali digniti tvornicu (Agent Zigzag, 1942)
+**Prva rečenica:** *"Britanci su sami digli svoju tvornicu u zrak, a nitko nije poginuo."*
+- Britanski provalnik sjedi u zatvoru na Jerseyju kad dođu Nijemci.
+- Ponudi im se kao špijun. Obuče ga, a zatim spusti padobranom u Englesku da digne tvornicu aviona.
+- Odmah se preda Britancima.
+- Britanci s mađioničarem lažiraju eksploziju: krov od papira i oslikano platno, a s neba izgleda kao ruševina. Članak u novinama "potvrdi" napad.
+- **Kraj:** Nijemci ga dočekaju kao junaka i odlikuju ga. Jedini je Britanac s Željeznim križem, a cijelo je vrijeme radio za drugu stranu.
+
+### 5. Lažni div i lažnjak lažnjaka (Cardiff Giant, 1869)
+**Prva rečenica:** *"Ljudi su plaćali da vide lažnog diva, a onda i lažnu kopiju lažnog diva."*
+- Ateist se posvađa s propovjednikom o divovima iz Biblije.
+- Da se naruga vjernicima, isklesati diva od gipsa i zakopa ga na farmi.
+- Radnici ga "slučajno" iskopaju. Tisuće ljudi plaćaju da ga vide.
+- P. T. Barnum ga želi kupiti. Kad ga odbiju, napravi svoju kopiju i proglasi original lažnim.
+- **Kraj:** vlasnik tuži Barnuma, a sudac kaže da ne može suditi nekome zato što je lažnog diva nazvao lažnim. Ova priča se pripisuje Barnumu, ali vjerojatno ju je rekao netko drugi, pa ću to provjeriti.
+
+---
+
+**Moja preporuka:** **Garbo** ili **van Meegeren**.
+- Oboje imaju najviše preokreta, a kraj potpuno okrene priču.
+- Garbo je rat i tajna operacija, što je dosad najbolje prolazilo na tvom kanalu.
+- Van Meegeren ima najjaču prvu rečenicu.
+
+Kad odabereš, prije skripte provjerim svaku činjenicu u izvorima i označim što je legenda.
+
+---
+
+### Korisnik (2026-12-20 08:40 UTC)
+
+Ajmo van meegeren
+
+---
+
+### Claude (2026-12-20 08:41 UTC)
+
+Činjenice sam provjerio, a skripta za van Meegerena je napisana i spremljena (`shorts/meegeren/script_v1.txt`).
+
+## Tekst (narracija na engleskom, 177 riječi, oko 52 s)
+
+> To escape a death sentence, he had to prove he was a fraud.
+>
+> Rewind to 1945.
+>
+> Among Hermann Göring's stolen art, the Allies find a Vermeer nobody has ever seen.
+>
+> The trail leads to a Dutch painter. Selling a national treasure to the Nazis? That could mean death.
+>
+> But he says: I didn't sell them a Vermeer. I painted it.
+>
+> And not just that one. The prized Vermeer in a Rotterdam museum? His too.
+>
+> Nobody believes him. So, under guard and in front of witnesses, he paints a brand-new Vermeer.
+>
+> Here's how he fooled everyone.
+>
+> Years earlier, critics had called his own paintings worthless.
+>
+> The top Vermeer expert believed Vermeer once painted Bible scenes, but nobody had ever found one. So he painted exactly that.
+>
+> He mixed his paint with Bakelite and baked it in an oven, until it was as hard as paint three hundred years old.
+>
+> The experts didn't see a fake. They saw proof they were right.
+>
+> Göring got a forgery. Holland got a hero.
+>
+> And proving he was a fraud saved his life.
+
+## Preokreti
+1. Kod Göringa pronađu nepoznatog Vermeera.
+2. Za prodaju nacionalnog blaga nacistima prijeti mu smrtna kazna.
+3. Kaže da je sliku sam naslikao.
+4. I najcjenjeniji Vermeer u muzeju je njegov.
+5. Da dokaže, pod stražom naslika novog.
+6. **Kraj objašnjava sve:** iz osvete kritičarima naslikao je baš ono što je vodeći stručnjak želio pronaći, a boju je pekao u pećnici da prođe test starosti. Varalica postaje junak, a kraj se vraća na prvu rečenicu.
+
+## Provjereno
+- Uhićen je 29. svibnja 1945. Göring je sliku kupio 1943. preko trgovca za 1,65 milijuna guldena.
+- Optužba je bila suradnja s neprijateljem, za koju je mogla prijetiti smrtna kazna.
+- U pritvoru je pred svjedocima koje je odredio sud naslikao "Isusa među učiteljima".
+- Boju je miješao s bakelitom i pekao je.
+- Muzej Boijmans u Rotterdamu kupio je "Večeru u Emausu", a hvalio ju je stručnjak Bredius.
+- Osuđen je 1947. na godinu dana zatvora i umro je prije nego što je otišao u zatvor.
+
+## Pojednostavljeno ili izostavljeno
+- Napisao sam "could mean death", a ne da je osuđen na smrt. Riječ "izdaja" nisam koristio jer izvori kažu "suradnja".
+- "Stručnjak je vjerovao da je Vermeer slikao biblijske scene" pojednostavljuje teoriju o izgubljenom ranom religioznom razdoblju.
+- Izostavio sam priču da je Göring platio lažnim novcem, jer to nije potvrđeno. Izostavio sam i broj slika u razmjeni, jer izvori kažu 137 ili 200.
+
+## Jedna stvar za odluku
+Uz istu brzinu govora kao u Koepcke, video bi trajao oko **52 s**. To je malo iznad tvojih 45-50 s, ali unutar 33-60 s koje su imali najuspješniji videi. Ako želiš točno 45-50 s, mogu izbaciti rečenicu "Here's how he fooled everyone." i skratiti dio o bakelitu.
+
+Ostavljam 52 s ili skraćujem, i mogu li onda krenuti u proizvodnju?
+
+Izvori:
+- [Han van Meegeren, Wikipedia](https://en.wikipedia.org/wiki/Han_van_Meegeren)
+- [Essential Vermeer: van Meegeren](https://www.essentialvermeer.com/misc/van_meegeren.html)
+- [History Hit](https://www.historyhit.com/nazi-sympathiser-or-national-hero-the-strange-story-of-han-van-meegeren/)
+- [Christ and the Adulteress, tweedewereldoorlog.nl](https://www.tweedewereldoorlog.nl/100voorwerpen/en/voorwerp/christ-and-the-adulteress/)
+- [Papers Past, izvještaj sa suđenja 1947.](https://paperspast.natlib.govt.nz/newspapers/GISH19471113.2.40)
+- [TIME arhiva](https://time.com/archive/6773737/art-the-price-of-forgery)
+
+---
+
+### Korisnik (2026-12-20 08:42 UTC)
+
+Dodaj recenicu koja ukratko objasni sto je to vermeer
+
+---
+
+### Claude (2026-12-20 08:42 UTC)
+
+Dodao sam rečenicu odmah iza one u kojoj Saveznici pronađu sliku. Tako gledatelj odmah zna o kome se radi i zašto je to velika stvar:
+
+> Among Hermann Göring's stolen art, the Allies find a Vermeer nobody has ever seen.
+> **Vermeer: the Dutch master behind Girl with a Pearl Earring. Fewer than forty of his paintings exist.**
+> The trail leads to a Dutch painter. …
+
+"Djevojku s bisernom naušnicom" prepoznaje većina ljudi. Podatak da postoji manje od 40 njegovih slika pokazuje koliko je otkriće nove slike golemo. Vermeeru se danas pripisuje oko 34-37 slika, pa je "manje od četrdeset" točno.
+
+Skripta sada ima 194 riječi, što je oko **57 sekundi**. To je iznad tvojih 45-50 s, ali još unutar 60 s. Ako želiš kraće, najlakše je izbaciti "Here's how he fooled everyone." i skratiti rečenicu o bakelitu. Tako bi bilo oko 52 s.
+
+Ostavljam ovako ili skraćujem, i mogu li krenuti u proizvodnju?
+
+---
+
+### Korisnik (2026-12-20 08:43 UTC)
+
+Okej sad napravi jedan scenarij koji sadrzi sto je vermer i sve informacije iz proslog scenarija mozes maknuti neke recenice ako su suvise ali nemoj uskratiti kvalitetu videa time
+
+---
+
+### Claude (2026-12-20 08:44 UTC)
+
+Evo nove verzije. Sve informacije su ostale, a Vermeer je objašnjen unutar rečenice u kojoj se slika pronalazi, pa ne usporava priču. Spremljeno je kao `shorts/meegeren/script_v2.txt`.
+
+> To escape a death sentence, he had to prove he was a fraud.
+>
+> Rewind to 1945.
+>
+> Among Hermann Göring's stolen art, the Allies find a lost Vermeer: a painting by the Dutch master behind Girl with a Pearl Earring. Fewer than forty exist.
+>
+> It's traced to a Dutch painter. Selling a national treasure to the Nazis could mean death.
+>
+> But he says: I didn't sell them a Vermeer. I painted it. And the prized Vermeer in a Rotterdam museum? Mine too.
+>
+> Nobody believes him. So, under guard and in front of witnesses, he paints a brand-new one.
+>
+> How did he fool everyone?
+>
+> Critics had once called his own paintings worthless.
+>
+> The top Vermeer expert believed Vermeer had painted Bible scenes, though none had ever been found. So he painted one.
+>
+> He mixed his paint with Bakelite and baked it, until it was as hard as paint three hundred years old.
+>
+> The experts didn't see a fake. They saw proof they were right.
+>
+> Göring got a forgery. Holland got a hero.
+>
+> And proving he was a fraud saved his life.
+
+**Što sam promijenio:**
+- Vermeer je sada dio rečenice o pronalasku, umjesto posebne rečenice.
+- "Here's how he fooled everyone" postalo je pitanje **"How did he fool everyone?"**. Gledatelj tako dobije otvoreno pitanje točno prije odgovora, što zadržava pažnju do kraja.
+- Rotterdamski Vermeer sada izgovara on sam ("Mine too"), kraće i jače.
+- Dio o tome što je stručnjak očekivao i kako je slikar to iskoristio stisnut je u jednu rečenicu.
+
+Skripta ima **179 riječi**, što je oko **53 sekunde**. Kraće ne ide bez gubitka nečeg od sadržaja koji si htio zadržati.
+
+Krećem li s proizvodnjom?
+
+---
+
+### Korisnik (2026-12-20 08:47 UTC)
+
+Makni dio sa bakeliteom jer vecina ljudi ukljucujuci mene ne znaju sto je to a ako dodam jos jednu recenicu koja obajsnjava sto je to opet je pre dugo mozes dodati nesto umjesto te recenice ako smislis nesto dobro ali ako ne onda je makni. I za ubudce nemoj stavljati "rewind to 1945" nego "back in 1945"
+
+---
+
+### Claude (2026-12-20 08:48 UTC)
+
+Bakelita više nema. Umjesto njega stavio sam rečenicu koju svatko razumije, a daje gledatelju sliku koju može zamisliti: **slikao je preko pravih starih slika i pekao ih u pećnici**. To je točno: kupovao je slike iz 17. stoljeća, strugao ih i slikao preko njih, a zatim ih pekao 2-3 sata. Spremljeno je kao `shorts/meegeren/script_v3.txt`.
+
+> To escape a death sentence, he had to prove he was a fraud.
+>
+> **Back in 1945.**
+>
+> Among Hermann Göring's stolen art, the Allies find a lost Vermeer: a painting by the Dutch master behind Girl with a Pearl Earring. Fewer than forty exist.
+>
+> It's traced to a Dutch painter. Selling a national treasure to the Nazis could mean death.
+>
+> But he says: I didn't sell them a Vermeer. I painted it. And the prized Vermeer in a Rotterdam museum? Mine too.
+>
+> Nobody believes him. So, under guard and in front of witnesses, he paints a brand-new one.
+>
+> How did he fool everyone?
+>
+> Critics had once called his own paintings worthless.
+>
+> The top Vermeer expert believed Vermeer had painted Bible scenes, though none had ever been found. So he painted one.
+>
+> **He painted over real three-hundred-year-old canvases, then baked them in his oven to age the paint in hours.**
+>
+> The experts didn't see a fake. They saw proof they were right.
+>
+> Göring got a forgery. Holland got a hero.
+>
+> And proving he was a fraud saved his life.
+
+Skripta ima 177 riječi, što je oko 52 sekunde.
+
+Oba pravila sam upisao u `CHANNEL_STYLE.md` i u memoriju, pa vrijede za sve buduće videe:
+- uvijek "Back in [godina]", nikad "Rewind to",
+- bez stručnih riječi koje prosječan gledatelj ne zna.
+
+Mogu li krenuti u proizvodnju?
+
+---
+
+### Claude (2026-12-20 08:51 UTC)
+
+Glas je snimljen (54,7 s sirovo). Sad skraćujem pauze i slažem vremena riječi.
+
+---
+
+### Claude (2026-12-20 08:53 UTC)
+
+Pišem kadrove filma (24 kadra, 51,8 s).
+
+---
+
+### Claude (2026-12-20 08:55 UTC)
+
+Slikam teksture slika (djevojka s biserom, večera u Emausu, krivotvorina kod Göringa i ostale) pa gradim prostore.
+
+---
+
+### Claude (2026-12-20 08:59 UTC)
+
+Kod je složen i prolazi provjeru tipova. Renderiram probne sličice svih 24 kadra da vidim kako izgledaju.
+
+---
+
+### Claude (2026-12-20 09:08 UTC)
+
+Popravljam tekst na novinama (stajao je naslov iz jednog starog videa) i osvjetljenje vojnika.
+
+---
+
+### Claude (2026-12-20 09:09 UTC)
+
+Kadrovi su sada dobri. Slijedi glazba, ovaj put u drugačijem stilu: pizzicato i čembalo, misteriozna "pljačka" atmosfera u d-molu.
+
+---
+
+### Claude (2026-12-20 09:10 UTC)
+
+Glazba je gotova. Sada slažem zvučne efekte (koraci, sanduk, fascikl, struganje, peć, pljesak) i miksam ih s glasom.
+
+---
+
+### Claude (2026-12-20 09:11 UTC)
+
+Zvuk je izmiješan (-13,9 LUFS). Pokrećem puni render (1553 sličice, tri paralelna procesa).
+
+---
+
+### Claude (2026-12-20 09:11 UTC)
+
+Dok se renderira, pišem bilješke i tekst za YouTube.
+
+---
+
+### Claude (2026-12-20 09:50 UTC)
+
+Video je gotov i provjeren. Spremam na granu i šaljem ti ga.
+
+---
+
+### Claude (2026-12-20 09:51 UTC)
+
+Video o van Meegerenu je gotov i poslan ti je kao privitak: 51,8 sekundi, 1080×1920, glasnoća -14 LUFS. Pregledao sam sličice iz svih 24 kadra u gotovom videu i nisam našao grešku u slici.
+
+**Kako teče:**
+- **Početak:** slikar slika pod stražom, a svjedok bilježi. Na "fraud" namigne.
+- **"Back in 1945":** vojnici s baterijama otvaraju sanduk u mračnom skladištu i nalaze sliku.
+- **Vermeer:** djevojka s bisernom naušnicom na zidu muzeja, s natpisom "FEWER THAN 40".
+- **Ispitivanje:** časnik lupi fasciklom o stol, slikar sjedi pod lampom. Na "I painted it" časnici ostanu zapanjeni, a na "Nobody believes him" se smiju.
+- **Rotterdam i nova slika:** "Večera u Emausu" u muzeju, zatim on pod stražom slika novu, koja se puni kako vrijeme prolazi.
+- **Odgovor:** natpis "HOW?". Kritičari se rugaju njegovoj slici s lanetom, a stručnjak stoji pred praznim okvirom. Noću slikar slika, struže staru sliku i peče platno u pećnici ("AGED IN HOURS").
+- **Kraj:** stručnjak sav sretan, Göring se smiješi svojoj krivotvorini, a gomila slavi slikara s novinama "HE FOOLED GOERING!". Na "saved his life" slikar namigne kameri.
+
+**Glazba:** nova, u drugačijem stilu od Koepcke. To je misteriozna "pljačka" u d-molu: pizzicato bas koji se šulja, čembalo i zvončić na svakom "Vermeer". Na pitanju "How did he fool everyone?" glazba utihne, a na kraju završi durskim akordom.
+
+**Što nisam mogao provjeriti:** glas nisam mogao provjeriti riječ po riječ (nemam pretvaranje govora u tekst), pa ga poslušaj prije objave. Titlovi pokazuju godinu kako je izgovorena ("nineteen", "forty-five"), a ne "1945".
+
+**Izmišljeno u slici:**
+- slikarov bordo sako, atelje, skladište, soba za ispitivanje i scena s kritičarima,
+- svjedok s bilježnicom (u stvarnosti ih je odredio sud i bilo ih je više),
+- prazni okvir kao slika stručnjakove teorije, novinski naslov i gomila koja slavi.
+
+Göring je nacrtan kao generička figura u svijetloj uniformi bez oznaka. Nigdje nema nacističkih simbola, a slike samo podsjećaju na prave. Cijeli popis je u `shorts/meegeren/Meegeren_v1_NOTES.md`.
+
+**Za objavu** (iz `shorts/meegeren/short/YOUTUBE.md`):
+- Naslov: `To Escape Death, He Had to Prove He Was a Fraud`
+- Prvi redak opisa: `To escape a death sentence, he had to prove he was a fraud.` Na kraju dodaj `#truestory #history #shorts`.
+
+Video moraš postaviti ručno, kao i Koepcke: Zapier traži javnu poveznicu do datoteke, a ja je odavde ne mogu napraviti. Sve je spremljeno na granu `claude/awesome-curie-4g9oml`, a u memoriju sam upisao odluke iz ove sesije.
+
+---
+
+### Korisnik (2026-12-20 09:55 UTC)
+
+Take a look at my Drive.
+Find the folder called
+Master animation and use it as reference.
+
+---
+
+### Claude (2026-12-20 09:56 UTC)
+
+U Driveu nema mape „Master animation“. Postoji samo jedna datoteka, `master-animated-shorts.zip` (8 MB), i to je najvjerojatnije ono što misliš. Sad je preuzimam i otvaram.
+
+---
+
+### Claude (2026-12-20 09:56 UTC)
+
+Mape „Master animation” u tvom Driveu nema. Na računu je samo jedna datoteka, **`master-animated-shorts.zip`** (8 MB, dodana danas), pa sam pretpostavio da si mislio na nju.
+
+**Što je u njoj:** to je skill „master animated shorts”, isti koji već koristimo. Kopija je u repozitoriju, u `.claude/skills/master-animated-shorts/`. Usporedio sam svih 128 datoteka i sve su identične, s dvije razlike u korist naše kopije:
+- naš `SKILL.md` ima tvoje pravilo o flash-forward otvaranju,
+- naša kopija ima i `brand.json`.
+
+**Što to znači:** iz zipa nema ništa novo za preuzeti. Van Meegeren i Koepcke napravljeni su upravo po tom skillu: isti izgled (ravno obojeni likovi u osvijetljenim 3D prostorima), ista pravila za glumu, svjetlo i strukturu. Ništa na Driveu nisam mijenjao, samo sam čitao.
+
+Zapisao sam to u memoriju, pa iduća sesija neće tražiti ponovno.
+
+Ako imaš negdje drugdje mapu s nečim drugim, recimo primjerima videa, slikama ili likovima, možda je na drugom Google računu ili još nije učitana. Pošalji mi točan naziv ili poveznicu pa je pogledam.
+
+---
+
+### Korisnik (2026-12-20 10:11 UTC)
+
+Mislim da bi trebao stvarno napraviti novi kanal jer sam na ovom prvo radio gta 6 sadrzaj pa to sve obrisao i oromjenio ime kanala pa onda isto tako za neki roblox story i sad radim ovo
+
+---
+
+### Claude (2026-12-20 10:11 UTC)
+
+Možeš, ali iskreno: novi kanal neće sam po sebi donijeti više pregleda.
+
+**Zašto stara povijest skoro ne smeta:**
+- YouTube svaki Short prvo pokaže maloj skupini ljudi. Ako ga oni pogledaju do kraja, širi ga dalje. To ovisi o videu, a ne o tome što je kanal radio prije.
+- Obrisani GTA i Roblox videi ne vuku kanal dolje.
+- Imaš samo 2 pretplatnika, pa nema stare publike koja bi gledala nove videe pa ih preskakala.
+
+**Kad novi kanal ipak ima smisla:**
+- Ako želiš čisto ime i handle koji od prvog dana odgovaraju povijesnim pričama.
+- Ako ne želiš da itko vidi stara imena kanala ili stare komentare.
+- Sad je najbolji trenutak za to: Koepcke i van Meegeren još nisu objavljeni, pa ništa ne gubiš osim 2.792 stara pregleda.
+
+**Moja preporuka:** ako ti je čišći početak važan za motivaciju, napravi ga sada, prije sljedeće objave. Ako nije, ostani na FABLO. Razlika u pregledima bit će mala, a najviše će odlučiti prvih par sekundi i redovite objave.
+
+**Ako odlučiš za novi kanal:**
+1. **Kanal moraš napraviti ti.** Ja ne mogu otvoriti kanal na tvom Google računu. Na YouTubeu klikni na svoju sliku, pa Switch account, pa Create a channel. Novi kanal može biti na istom Google računu.
+2. **Ime i handle:** mogu ti predložiti nekoliko imena koja odgovaraju pričama koje radimo.
+3. **Nakon toga ponovno spajam alate:** Zapier i vidIQ treba prebaciti na novi kanal. Za to ćeš morati jednom kliknuti „dopusti”.
+4. **Prvi videi na novom kanalu:** Koepcke i van Meegeren su spremni.
+
+Želiš li da ti predložim imena za novi kanal, ili ostajemo na FABLO?
+
+---
+
+### Korisnik (2026-12-20 10:12 UTC)
+
+Dok ja otvaram novi kanal napravi mi ime logo i banner te opis
+
+---
+
+### Claude (2026-12-20 10:12 UTC)
+
+Radim logo za predloženo ime **Twistory** (twist + history). Nacrt je gotov, sad ga provjeravam.
+
+---
+
+### Claude (2026-12-20 10:13 UTC)
+
+Ime, logo, banner i opis su gotovi. Logo i banner su ti stigli kao privitak.
+
+## Ime: **Twistory**
+To je spoj riječi *twist* (preokret) i *history* (povijest), a to je upravo ono što radimo: istinite priče s lancem preokreta.
+- Handle probaj ovim redom: **@Twistory**, ako je zauzet **@TwistoryTales**, pa **@TwistoryShorts**.
+- Pretragom nisam našao kanal s tim imenom, ali to nije potpuna provjera. YouTube će ti kod upisa handlea odmah reći je li slobodan.
+
+## Logo (800×800)
+Krem upitnik čiji se rep pretvara u strelicu prema dolje, sa zlatnom točkom, na tamnoplavoj podlozi. Pitanje vodi do odgovora, kao i svaki naš video. YouTube će ga sam izrezati u krug, a bordo rub ostaje vidljiv. Jednostavan je, pa ga je lako prepoznati i kad je sićušan u komentarima.
+
+## Banner (2560×1440)
+Logo i natpis **TWISTORY** s porukom *"True stories. Wild twists. Every one explained."* Sve važno je u sredini, unutar dijela koji YouTube prikazuje i na mobitelu.
+
+## Opis kanala (zalijepi ga u YouTube Studio, pod Customisation, pa Basic info)
+> True stories so strange they sound made up.
+>
+> A forger who had to prove he was a fraud to escape a death sentence. A girl who fell three kilometres out of the sky and walked out of the jungle. Every Short starts with something that makes no sense, and by the end every twist is explained.
+>
+> Animated true stories from history, war, heists and survival. Facts checked; where a detail is a legend or dramatised, we say so.
+>
+> New stories every week. Subscribe so you don't miss the next twist.
+
+Napisao sam „every week“ jer to sigurno možemo ispuniti. Ako ćemo objavljivati svaki dan, promijeni u „every day“.
+
+Sve je spremljeno u `shorts/channel/` (CHANNEL_KIT.md, slike i izvorne datoteke), pa logo i banner mogu brzo promijeniti ako želiš drugu boju ili ime.
+
+Kad otvoriš kanal, javi mi njegovo ime i handle. Tada ponovno spajam Zapier i vidIQ na njega i upisujem novi kanal u memoriju.
+
+---
+
+### Korisnik (2026-12-20 10:32 UTC)
+
+Neka bude slicno fablu po logu i banneru i bolje ime
+
+---
+
+### Claude (2026-12-20 10:32 UTC)
+
+Radim logo i banner u istom stilu kao FABLO (isti lik, boje i kadrovi iz videa), uz novo ime. Sad vadim kadrove iz Koepcke i van Meegeren videa za banner.
+
+---
+
+### Claude (2026-12-20 10:33 UTC)
+
+Banner je skoro gotov. Popravljam dvije sitnice: kroz pozadinu proviruju titlovi iz videa, a natpis je malo preširok.
+
+---
+
+### Claude (2026-12-20 10:34 UTC)
+
+Novo ime je **Twist Tales**, a logo i banner sam napravio u istom stilu kao FABLO. Oba su ti stigla kao privitak.
+
+## Ime: **Twist Tales**
+Na engleskom znači „priče s preokretom“, a izgovara se lako: tvist tejls. Odmah govori što gledatelj dobiva.
+- Handle probaj ovim redom: **@TwistTales**, pa **@TwistTalesShorts**, pa **@TheTwistTales**.
+- Kanal s točno tim imenom nisam našao. Postoje slični, na primjer „TwistTheStories“ i „Twisted Read Horror“, ali to su druga imena. Pretraga nije potpuna provjera, pa će ti YouTube kod upisa handlea reći je li slobodan.
+- Ako ti se ne sviđa, imam još dvije ideje: **The Twist Files** (jasno, ali zvuči slično velikom kanalu „The Why Files“) i **Plot Twist Past**.
+
+## Logo
+Isti lik kao na FABLO: glava u obliku graha sa zlatnom lupom, na ljubičastoj pozadini. Umjesto dijamantnog odsjaja sad je **zlatni upitnik**, kao znak za preokret.
+
+## Banner
+Isti raspored kao FABLO: likovi iz videa u stupcima, a u sredini logo i natpis **TWIST TALES** sa sloganom „True stories. Wild twists.“
+- Od osam stupaca četiri su nova, iz Koepcke i van Meegeren videa: djevojka u avionu, slikar, djevojka kad je pronađu i vojnici sa sanducima.
+- Ostala četiri su s FABLO bannera.
+- Na mobitelu se vidi samo srednji pojas, i to je sve što treba.
+
+## Opis kanala
+> True stories so strange they sound made up.
+>
+> Twist Tales turns real stories from history into short animated films, each with twist after twist. Every video starts with something that makes no sense, and by the end every twist is explained.
+>
+> Real facts, sourced. Where a detail is a legend or dramatised, we say so.
+>
+> New Shorts every week.
+
+Postavljanje je isto kao prije: u YouTube Studiju idi na **Prilagodba**, pa **Branding** i tamo postavi logo i banner. Ime, handle i opis upisuješ pod **Osnovni podaci**. Uploadaj JPG datoteke, jer su PNG prošli put bile prevelike za mobitel.
+
+Sve je spremljeno u `shorts/channel/`, pa ime mogu brzo zamijeniti ako izabereš drugo.
+
+Kad otvoriš kanal, javi mi ime i handle. Onda spajam Zapier i vidIQ na novi kanal.
+
+Izvori:
+- [TwistTheStories](https://substack.com/@twistthestories1)
+- [Twisted Little Fables / Twisted Read Horror](https://sites.google.com/view/twistedlittlefables/home)
+- [The Why Files](https://rumble.com/c/TheWhyFiles?sort=views)
+
+---
+
+### Claude (2026-12-20 10:34 UTC)
+
+Repozitorij je sada čist. Dvije velike PNG kopije logotipa i bannera (oko 4 MB) nisam stavio u git, nego sam ih dodao na popis datoteka koje git zanemaruje. U gitu su JPG verzije, a njih ionako uploadaš na YouTube. Sve je spremljeno na granu.
+
+Kad otvoriš kanal, javi mi ime i handle. Onda spajam Zapier i vidIQ na novi kanal.
+
+---
+
+### Korisnik (2026-12-20 10:34 UTC)
+
+Ali promjeni logo ne da je toliko slican i nemoj spominjati twist u imenu to nije bitno za naziv budi kreativniji
+
+---
+
+### Claude (2026-12-20 10:35 UTC)
+
+Lisica s fenjerom: smišljam novo ime i crtam novi lik za logo.
+
+---
+
+### Claude (2026-12-20 10:35 UTC)
+
+Predlažem novo ime **Lantern Fox**. Napravio sam i novi logo i banner, oba su ti stigla kao privitak.
+
+## Ime: **Lantern Fox**
+Lisica s fenjerom: lukava pripovjedačica koja s fenjerom ulazi u mračne kutke povijesti i izvlači priče koje nitko ne zna. Lisica je i znak za lukavost, a naše priče su pune varalica, špijuna i trikova (van Meegeren, Garbo, Lustig). Ime nema veze s riječi „twist“, lako se izgovara (lentern foks) i lako se pamti.
+- Handle probaj ovim redom: **@LanternFox**, pa **@LanternFoxStories**, pa **@TheLanternFox**.
+- Pretragom nisam našao kanal s tim imenom, ali to nije potpuna provjera. YouTube će ti kod upisa handlea reći je li slobodan.
+
+## Logo: potpuno novi lik
+- **Lisica** u istom stilu kao naši videi: ravne boje i debele crne linije.
+- Pogled joj je lukav: kapci su napola spušteni, a jedna obrva podignuta.
+- U ruci drži **fenjer koji svijetli** i obasjava je toplim svjetlom.
+- Pozadina je **noćno tirkizna**, a ne ljubičasta kao na FABLO, pa se kanali neće miješati.
+
+## Banner
+Raspored je isti kao na FABLO, jer ti se svidio: likovi iz videa u stupcima, a u sredini logo i natpis **LANTERN FOX**, s riječi FOX u narančastoj. Slogan je „Strange true stories. Animated.“ Pojas je u novoj tirkiznoj boji, a četiri stupca su iz Koepcke i van Meegeren videa.
+
+## Opis kanala
+> True stories so strange they sound made up.
+>
+> Lantern Fox turns real stories from history into short animated films, full of twists nobody sees coming. Every video starts with something that makes no sense, and by the end every twist is explained.
+>
+> Real facts, sourced. Where a detail is a legend or dramatised, we say so.
+>
+> New Shorts every week.
+
+Sve je spremljeno u `shorts/channel/`, a u memoriju sam upisao da otvaramo novi kanal.
+
+Kad otvoriš kanal, javi mi ime i handle. Onda spajam Zapier i vidIQ na novi kanal.
+
+Izvori pretrage imena:
+- [Lantern (Webtoons)](https://www.webtoons.com/en/canvas/lantern/list?title_no=1049446)
+- [foxiilantern- (Scratch)](https://scratch.mit.edu/users/foxiilantern-)
+
+---
+
+### Korisnik (2026-12-20 11:26 UTC)
+
+I just connected to Zapier. Use the list-zapier-skills tool from the Zapier MCP to find the onboarding or quickstart skill and follow it: tell me what Zapier MCP can do, then show me by putting a few of my apps to work together, live. If I'm already using another skill, then make sure this fits within that flow.
+
+Also remember this about me: when I want something to repeat or run on its own, I prefer to build it in Zapier.
+
+---
+
+### Claude (2026-12-20 11:27 UTC)
+
+**Prijavi se u YouTube i Gmail**
+
+Svaka poveznica otvara Zapier u novoj kartici. Prijava traje otprilike minutu.
+
+- YouTube: https://mcp.zapier.com/api/v1/connect-auth/YouTubeV4CLIAPI?accountId=29723040
+- Gmail: https://mcp.zapier.com/api/v1/connect-auth/GoogleMailV2CLIAPI?accountId=29723040
+
+Ako si već otvorio novi kanal, kod YouTubea odaberi njega, a ne FABLO.
+
+Kad spojiš obje aplikacije, odgovori „gotovo“.
+
+**Što slijedi**
+1. Pročitat ću podatke s tvog kanala i najnovije mailove, pa ti pokazati jednu stvar koju mogu napraviti umjesto tebe.
+2. Ako ti bude korisno, možemo to pretvoriti u Zap workflow koji radi sam, ili spremiti kao skill koji pokreneš kad god zatražiš.
+3. Kasnije možeš dodati i druge aplikacije koje koristiš.
+
+---
+
+### Korisnik (2026-12-20 11:29 UTC)
+
+jel mozes sada uploaodati video umjesto mene da naprimjer zakazujes video za svaki dan u 9:00
+
+---
+
+### Claude (2026-12-20 11:29 UTC)
+
+Kanal LanternFox je spojen. Sad stavljam oba gotova videa u mapu na tvom Driveu, da ih Zapier može uzeti za objavu.
+
+---
+
+### Claude (2026-12-20 11:30 UTC)
+
+Da, mogu, a Zapier je pravo mjesto za to jer se objava ponavlja svaki dan. Spojen je tvoj novi kanal **LanternFox** (@lantern_fox, još 0 videa). Na Driveu sam napravio mapu **Lantern Fox - za objavu**.
+
+**Jedna stvar ne ide:** gotove videe ne mogu sam prebaciti iz svog računala na tvoj Drive. Datoteke od 50 MB su prevelike za taj prijenos, pa ništa nije preneseno. Zato je jedini ručni korak tvoj: povuci gotov video u tu mapu. Oba videa već imaš od mene kao privitke. Sve ostalo napravi Zapier.
+
+**Kako bi radilo**
+1. Ti ubaciš video u mapu **Lantern Fox - za objavu**.
+2. Ja za svaki video upišem naslov i opis u tablicu na tvom Driveu.
+3. Svaki dan u **9:00 po zagrebačkom vremenu** Zapier uzme najstariji video iz mape i objavi ga javno na LanternFox s tim naslovom i opisom, označen kao „not made for kids“.
+4. Objavljeni video premjesti u mapu „Objavljeno“ i upiše poveznicu u tablicu, tako da se nijedan ne objavi dvaput.
+5. Ako je mapa prazna, taj dan se ništa ne objavljuje.
+
+**Zašto se video objavljuje točno u 9:00, a ne učitava unaprijed:** YouTube dopušta zakazivanje objave preko Zapiera samo partner kanalima, a novi kanal to još nije. Zato Zapier video učita i objavi u isto vrijeme, u 9:00.
+
+**Što trebaš znati prije nego krenemo**
+- Za ovo moram spojiti još dvije aplikacije u Zapieru: **Google Drive** i **Google Sheets**. Dobit ćeš poveznice za prijavu, kao za YouTube.
+- Za objavu svaki dan treba jedan video dnevno. Sad imamo dva: Koepcke i van Meegeren. Nakon toga moramo proizvoditi brže, ili ćeš za neke dane dobiti prazan dan.
+- Prije puštanja u rad pokazat ću ti plan i testirati ga s jednim videom kao **privatnim**, da vidiš da sve radi.
+
+Hoćeš li da napravim ovaj Zap workflow s objavom svaki dan u 9:00 po zagrebačkom vremenu?
+
+---
+
+### Korisnik (2026-12-20 11:31 UTC)
+
+da
+
+---
+
+### Claude (2026-12-20 11:31 UTC)
+
+Pravim tablicu s redom objava na tvom Driveu.
+
+---
+
+### Claude (2026-12-20 11:31 UTC)
+
+Pripremio sam sve što mogu sam, pa ti ostaju dva kratka koraka. Zatim gradim i testiram Zap workflow.
+
+**Što je spremno**
+- Kanal **LanternFox** (@lantern_fox) je spojen.
+- Na Driveu je mapa **Lantern Fox - za objavu**, a u njoj tablica **Lantern Fox - red objava**. Tablica već ima naslove i opise za Koepcke i van Meegerena, oba sa statusom „ceka“. Redoslijed u tablici je redoslijed objava: prvo Koepcke, onda van Meegeren.
+
+**Tvoj dio**
+
+1. **Prijavi se u Google Drive i Google Sheets u Zapieru.** Koristi isti Google račun na kojem je ta mapa.
+   - Google Drive: https://mcp.zapier.com/api/v1/connect-auth/GoogleDriveCLIAPI?accountId=29723040
+   - Google Sheets: https://mcp.zapier.com/api/v1/connect-auth/GoogleSheetsV2CLIAPI?accountId=29723040
+
+2. **Ubaci oba videa u mapu i preimenuj ih točno ovako:**
+   - `01_Koepcke.mp4`
+   - `02_Van_Meegeren.mp4`
+
+   Mapa: https://drive.google.com/drive/folders/1Q9QWDlw6e0lL9Q_ZkTu7ai_yqSbN_kQw
+
+   Zapier traži datoteku po imenu iz tablice, pa ime mora biti isto.
+
+Kad završiš, odgovori „gotovo“.
+
+**Što radim ja nakon toga**
+1. Sastavljam Zap workflow: svaki dan u 9:00 po zagrebačkom vremenu uzima prvi video sa statusom „ceka“, objavljuje ga javno i upisuje poveznicu u tablicu.
+2. Testiram ga s Koepcke videom kao **privatnim**, pa ti pokažem rezultat.
+3. Tek kad potvrdiš da je sve u redu, palim ga.
+
+---
+
+### Korisnik (2026-12-20 11:34 UTC)
+
+neda mi otovirit mapu
+
+---
+
+### Claude (2026-12-20 11:35 UTC)
+
+Mapa je na Google računu **the channel's Google account ("novi yt")**. Taj račun je spojen kao „novi yt“, pa pretpostavljam da je na njemu i novi kanal. Ako u pregledniku nisi prijavljen tim računom, Google ti ne da otvoriti mapu.
+
+**Najbrže rješenje:** u Google Driveu klikni na svoju sliku gore desno i prebaci se na **the channel's Google account ("novi yt")**, pa ponovno otvori poveznicu:
+https://drive.google.com/drive/folders/1Q9QWDlw6e0lL9Q_ZkTu7ai_yqSbN_kQw
+
+Ako te i dalje ne pusti, ili ti je lakše raditi sa svog glavnog računa, mogu mapu podijeliti s tvojim glavnim Google računom s pravom uređivanja. Tako ćeš je vidjeti pod „Shared with me“.
+
+Bitno je i da se u Zapieru za Google Drive i Google Sheets prijaviš računom **the channel's Google account ("novi yt")**, jer su mapa i tablica na njemu.
+
+Da podijelim mapu „Lantern Fox - za objavu“ s tvojim glavnim Google računom, ili ćeš se prebaciti na račun claudeshorts52?
+
+---
+
+### Korisnik (2026-12-20 11:38 UTC)
+
+ubacio sam svaki video
+
+---
+
+### Claude (2026-12-20 11:38 UTC)
+
+U mapi je 7 videa, ne 2, i nazivi im ne odgovaraju tablici. Preuzimam ih da vidim što je koji.
+
+---
+
+### Claude (2026-12-20 11:39 UTC)
+
+Prepoznao sam svih sedam videa. Sad slažem tablicu s njima.
+
+---
+
+### Korisnik (2026-12-20 11:40 UTC)
+
+ajmo ovak svaki video koji si mi napravio spremi mi u mapu na desktop
+
+---
+
+### Claude (2026-12-20 11:40 UTC)
+
+Ne mogu izravno spremati na tvoje računalo. Ovaj razgovor nema pristup tvom računalu, a na popisu nema nijedne mape koju bi mi računalo dijelilo. Zato ti videe šaljem kao privitke, a ti ih spremi u mapu na desktopu.
+
+**Poslao sam ti oba nova videa u punoj kvaliteti (1080×1920):**
+- Koepcke (40 s)
+- van Meegeren (52 s)
+
+**Starijih šest videa ovdje nemam:** Ghost Army, Heist, Syrup, Harrison, Spotify i Dead Spy. Izrađeni su u ranijim sesijama, a gotovi videi se ne spremaju u repozitorij jer su preveliki. Mogu ih ponovno izrenderirati iz spremljenog koda, ali to traje (otprilike pola sata po videu), pa ih ne pokrećem bez tvoje potvrde.
+
+**Važno za objavu:** videi koje si stavio na Drive prošli su kroz WhatsApp. Zato su smanjeni na 576×1024 i oko 8 MB, umjesto 1080×1920. Na YouTubeu će izgledati mutno. Za Drive je bolje koristiti originale:
+- Koepcke i van Meegeren su ovi koje sam ti sad poslao.
+- Za ostale koristi originale koje imaš, ili one koje ponovno izrenderiram.
+
+Automatsku objavu u 9:00 sam zaustavio dok ovo ne riješimo. Tablica s redom objava je pripremljena, ali je još nisam spremio na Drive.
+
+Da ponovno izrenderiram šest starijih videa u punoj kvaliteti?
+
+---
+
+### Korisnik (2026-12-20 11:41 UTC)
+
+kad otvorim tebe u windows powershell kazes da se ne sjecas svega ovoga neka se sve ovo zapamti negdje da kad te trazi nesto do toga da imas pristup

@@ -1,8 +1,30 @@
-# Fablo shorts: memory of session 1 (17-19 Dec 2026)
+# Shorts channel memory (sessions 1-2, 17-20 Dec 2026)
 
-Read this first in every new session. It holds everything decided and learned in the first working session.
-The full word-for-word conversation is in `shorts/memory/SESSION_LOG.md` (90 owner messages and every reply).
-All work is on the git branch `claude/charming-cray-9gxdia` of `kakolako/kakolako`.
+Read this first in every new session, on any computer (cloud or the owner's Windows PowerShell).
+Start with "0. Current state"; the numbered sections below are the history. The word-for-word conversations are in
+`shorts/memory/SESSION_LOG.md` (session 1, then session 2 at the end).
+All work is on the git branch `claude/awesome-curie-4g9oml` of `kakolako/kakolako` (it contains all of
+`claude/charming-cray-9gxdia` plus session 2).
+
+## 0. Current state (20 Dec 2026, end of session 2)
+
+- **Channel:** the owner moved to a NEW channel **LanternFox** (@lantern_fox, id UCYQcjrBw7WYnMgz6Z0UETRw), opened
+  20 Dec, 0 videos. Old channel FABLO (@fab_lo12) is abandoned. Branding kit: `shorts/channel/` (fox-with-lantern logo,
+  tile banner, description in CHANNEL_KIT.md).
+- **Videos ready:** Koepcke (`shorts/koepcke`, 40 s) and van Meegeren (`shorts/meegeren`, 52 s) are the newest, in
+  the new style; plus six older cuts (Ghost Army, Heist, Syrup, Harrison, Spotify, Dead Spy). Renders are NOT in git;
+  only Koepcke and van Meegeren renders existed in the cloud container (sent to the owner as attachments).
+- **Zapier (owner's preferred tool for anything recurring):** connected apps YouTube (LanternFox), Gmail, Google Drive
+  and Google Sheets, all on the channel's Google account ("novi yt").
+- **Drive:** folder "Lantern Fox - za objavu" (id 1Q9QWDlw6e0lL9Q_ZkTu7ai_yqSbN_kQw). The owner uploaded 7 videos into
+  its subfolder "VIdeo (1)", but as WhatsApp copies (576x1024, ~8 MB, blurry): van Meegeren, Spotify, Harrison, Syrup,
+  Heist, Ghost Army, Dead Spy (Koepcke missing). File IDs and the planned order are in `shorts/channel/upload_queue.csv`.
+  Advise re-uploading the full 1080x1920 originals.
+- **Daily auto-upload at 9:00 Europe/Zagreb:** owner said yes. PAUSED, nothing built yet. Old sheet "Lantern Fox - red
+  objava" (id 1CAbjZPy7b4DLjF9IVPH5DJqdm5YUdc6wRex0I6n3-FA) has outdated rows; replace it with upload_queue.csv
+  (rows keyed by Drive file ID). Then build the Zap workflow (Schedule everyDay 9:00 AM, timezone_override
+  Europe/Rome = same time as Zagreb) per section 15, test one upload as PRIVATE, show the owner, then enable.
+- **Open question to the owner:** re-render the six older videos in full quality (about 30 min each)?
 
 ---
 
