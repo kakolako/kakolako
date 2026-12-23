@@ -143,8 +143,9 @@ door; the opening seconds and the execution decide the rest.
    (64) runs to his small boat Himawari and drives over the waves. He returns: ferries wrecked, about 3,000 people cut off.
    His is the boat that is left; for about two weeks it is the only link, fuel money only, waived for those who can't pay.
    Ending: "I knew if I didn't save my boat, my island would be isolated and in trouble" (CNN, quoted second-hand).
-   The million-view versions tell only the wave physics with an invented fisherman; 6 of 48 versions mention the true second
-   half, the best of them got 76K at 60 subs. OPEN: did he run to the boat or was he already at sea (Reuters differs);
+   The 3.3M version tells only the wave physics with an invented fisherman (from its description; the 1.0M one has no
+   description, so its content is unknown). In their descriptions only 6 of 48 versions mention the true second half, the
+   best of them got 76K at 60 subs. OPEN: did he run to the boat or was he already at sea (Reuters differs);
    wave height (his estimate 20 m, media about 10 m). Must say: on land always go uphill. Over 18,000 died: respectful tone.
 2. **In this town, car keys stopped working** (North Olmsted, Ohio, 2019). Keys work at the shop, die at home. Phone and
    power companies find nothing. A councilman and a retired communications worker track the signal to one home: a homemade
