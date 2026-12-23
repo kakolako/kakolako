@@ -363,7 +363,9 @@ Tools in `shorts/tools/v2/` (run from `shorts/`):
   The typical small-channel version of any story still ends near 1,000-1,700 views, so never promise millions.
 - Check every future idea on channels under 10K subscribers, flops included, with
   `shorts/tools/research/story_check.py` (free, no vidIQ credits) before offering it.
-- Offered 23 Dec, waiting for the owner's pick: 1 captain who ran toward the tsunami (recommended), 2 town where car keys
+- **OWNER PICKED IDEA 1 (captain and the tsunami) on 23 Dec: start on it the next morning.** Order: settle the open
+  facts in Part 3, fill in the concept card, write the script, show it to the owner, produce only after their OK.
+- Offered 23 Dec: 1 captain who ran toward the tsunami (recommended, picked), 2 town where car keys
   stopped working, 3 Ken Allen the escaping orangutan, 4 Mole Man of Hackney, 5 eleven shells that didn't explode; reserve
   Lake Peigneur. Open fact points are listed in Part 3 and must be settled before a script.
 - The Zapier schedule ends on 27 Dec, so the next video is needed by 28 Dec.
