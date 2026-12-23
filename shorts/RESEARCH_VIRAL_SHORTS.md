@@ -96,3 +96,68 @@ see the winner's retention graph. Check our own: Studio, Analytics, Reach, "view
 4. Three escalating obstacles, each with a counter or label on screen:
 5. Loop line: the last words must finish the first sentence:
 6. Title = the same paradox, 4-10 words, no hashtag row:
+
+# Part 3: which STORIES win on small channels (23 Dec 2026)
+
+Why: the owner rejected five ideas (Alves dos Reis, Robert Smalls, Captain of Köpenick, Lazowski typhus, Mike Malloy)
+and asked for ideas that can reach millions. Earlier research looked only at winners; this one also counts the flops.
+
+Method (free, public YouTube pages, no vidIQ credits): titles and views of about 50,000 videos; full Shorts lists of 112
+channels (13,680 Shorts) compared with each channel's own median; then 22 shortlisted stories measured with the size and
+date of every channel that told them (2,227 videos). Only titles, descriptions and numbers were read: the videos
+themselves (frames, sound) were NOT watched.
+
+## Title patterns (share of videos that reach 10x their own channel's median; average 7.0%)
+trick / loophole 12.1% | "mad act" (why did he..., refused, on purpose, his own) 11.0% | house, building, city 10.0% |
+law, tax, rule 9.2% | trapped / rescue / escape 7.6% | heist, scam 5.9% | war 5.8% | what if 3.7%.
+A good pattern raises the odds about 1.5-1.7x. It guarantees nothing.
+
+## Core finding
+On channels under 10K subscribers the story that explodes is: **someone does the opposite of common sense, everyone
+thinks they are mad, and the end shows why they were right.** (Paint a plane's tires in mid-air 22M; sail into the
+tsunami 3.3M; let captains choose their own tax 3.0M; dig under your own house 664K at 296 subs.)
+
+## The shortlist, measured on channels under 10K subscribers
+| Story | videos | median views | over 20K | over 100K | best small-channel hits (subs) |
+|---|---|---|---|---|---|
+| Bomber hit by 11 shells, none explode | 9 | 1,700 | 44% | 22% | 1.0M in 2 days (251), 450K (4.4K) |
+| Captain sails into the tsunami | 40 | 1,350 | 18% | 5% | 3.3M in 9 days (2.5K), 1.0M in 6 days (3.9K), 76K in 2 days (60) |
+| Ken Allen, escaping orangutan | 53 | 1,300 | 15% | 1.9% | 1.9M (3.5K), 36K in 4 days (29) |
+| Krikalev, country vanished | 101 | 986 | 13% | 3% | 1.0M (9.7K), 854K (6K), 104K (456) |
+| Lake Peigneur | 210 | 1,000 | 9% | 2.9% | 1.3M in 5 days (687), 473K (303), 307K (410) |
+| Baboon shown salt leads to water | 47 | 1,600 | 9% | 2.1% | 2.4M (1.4K) |
+| Fudai mayor's wall | 50 | 1,200 | 8% | 2% | 288K (4.1K) |
+| Mole Man of Hackney | 43 | 1,200 | 7% | 4.7% | 664K (296), 102K (6.8K) |
+| Denmark's own-choice tax | 47 | 710 | 6% | 2.1% | 3.0M (2.5K), 27K (47) |
+| Eiffel Tower secret flat | 107 | 1,100 | 6% | 1.9% | 330K (959); 4.0M at 13.4K |
+Weak on small channels: medieval ordeal trick, secret mall flat, Chicago raised, Kalachi, Weinsberg wives, Onagawa.
+Key fobs that stop working (North Olmsted): only 3 videos tell it, one has 3.3M (49K subs).
+**Read this honestly: the typical small-channel version of EVERY story ends near 1,000-1,700 views.** The story opens the
+door; the opening seconds and the execution decide the rest.
+
+## "In This Town..." trend (Roblox fiction, 23 Dec)
+116 uploads found this week, 11 over 100K, best 36M; channels of 650-6.8K subs got 440K-1.9M. No TRUE-town version found.
+
+## Ideas offered to the owner on 23 Dec (facts checked by web search; open points marked)
+1. **The captain who ran toward the tsunami** (Oshima, Japan, 2011; recommended). Everyone runs uphill, Susumu Sugawara
+   (64) runs to his small boat Himawari and drives over the waves. He returns: ferries wrecked, about 3,000 people cut off.
+   His is the boat that is left; for about two weeks it is the only link, fuel money only, waived for those who can't pay.
+   Ending: "I knew if I didn't save my boat, my island would be isolated and in trouble" (CNN, quoted second-hand).
+   The million-view versions tell only the wave physics with an invented fisherman; 6 of 48 versions mention the true second
+   half, the best of them got 76K at 60 subs. OPEN: did he run to the boat or was he already at sea (Reuters differs);
+   wave height (his estimate 20 m, media about 10 m). Must say: on land always go uphill. Over 18,000 died: respectful tone.
+2. **In this town, car keys stopped working** (North Olmsted, Ohio, 2019). Keys work at the shop, die at home. Phone and
+   power companies find nothing. A councilman and a retired communications worker track the signal to one home: a homemade
+   gadget that tells its owner if someone moves in the house. He had no idea. They take the battery out. It was a few
+   streets, not the whole town. Do not mention the owner's health (one report does).
+3. **The zoo hired rock climbers because of this ape** (Ken Allen, San Diego, 1985-87). Walks among visitors; learns to
+   spot uniforms; keepers dress as tourists; tosses a crowbar to Vicki who pries a window; climbers find every hold, $40,000.
+4. **They moved him to the top floor so he'd stop digging** (William Lyttle, Hackney). Wine cellar, 40 years of tunnels,
+   pavement collapses, cars and a boat hauled out, tunnels filled with concrete, top-floor flat, and he knocks holes in
+   the walls. OPEN: number of cars (four) and "walls" rest on one local-history site; Londonist names one hole.
+5. **Eleven shells hit the fuel tank, none exploded** (B-17 Tondelayo, 1943). Shells empty, one holds a Czech note: "This
+   is all we can do for you now." ONLY source is the navigator's memoir (Bendiner, 1980): tell it as the crew's account.
+Reserve: Lake Peigneur (most proven, but 196 small versions in 60 days). Dropped: baboon and salt (no source shows it is
+a real practice).
+
+Tool for the next idea check: `shorts/tools/research/story_check.py` (see its header).

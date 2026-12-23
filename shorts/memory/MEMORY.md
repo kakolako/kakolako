@@ -1,7 +1,7 @@
 # Shorts channel memory (sessions 1-2, 17-20 Dec 2026)
 
 Read this first in every new session, on any computer (cloud or the owner's Windows PowerShell).
-Start with "0. Current state"; the numbered sections below are the history. The word-for-word conversations are in
+Start with "0. Current state", then the newest sections (20-22), which win where they differ; the rest is the history. The word-for-word conversations are in
 `shorts/memory/SESSION_LOG.md` (session 1, then session 2 at the end).
 All work is on the git branch `claude/awesome-curie-4g9oml` of `kakolako/kakolako` (it contains all of
 `claude/charming-cray-9gxdia` plus session 2).
@@ -354,3 +354,16 @@ Tools in `shorts/tools/v2/` (run from `shorts/`):
   test. Do not publish it for them. Best version: `Van_Meegeren_Alex_v2_60fps.mp4` in Drive "Lantern Fox - za objavu"
   (id 10vmkrpGBhjeOkYUX4H8_FGwVzE4eSOGk, 1080x1920, 52.7 s, 71 MB). Zapier continues on 24 Dec with Sandwich Heist.
 - The Drive connector cannot download files over 10 MB; Zapier's file link needs zapier.com in the allowed hosts.
+
+## 22. New story research and ideas (23 Dec 2026)
+- Owner rejected these ideas, do not offer again: Alves dos Reis banknotes, Robert Smalls, Captain of Köpenick, Lazowski
+  fake typhus, Mike Malloy. They want ideas that can reach millions, found by deep research.
+- Finding (details and numbers in `shorts/RESEARCH_VIRAL_SHORTS.md`, Part 3): on small channels the winner is "someone does
+  the opposite of common sense and the end shows why they were right". Heist and war titles do slightly below average.
+  The typical small-channel version of any story still ends near 1,000-1,700 views, so never promise millions.
+- Check every future idea on channels under 10K subscribers, flops included, with
+  `shorts/tools/research/story_check.py` (free, no vidIQ credits) before offering it.
+- Offered 23 Dec, waiting for the owner's pick: 1 captain who ran toward the tsunami (recommended), 2 town where car keys
+  stopped working, 3 Ken Allen the escaping orangutan, 4 Mole Man of Hackney, 5 eleven shells that didn't explode; reserve
+  Lake Peigneur. Open fact points are listed in Part 3 and must be settled before a script.
+- The Zapier schedule ends on 27 Dec, so the next video is needed by 28 Dec.
