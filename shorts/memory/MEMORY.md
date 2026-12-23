@@ -347,3 +347,10 @@ Tools in `shorts/tools/v2/` (run from `shorts/`):
 - NEXT (21 Dec after 18:00): check the run with list_workflow_runs, then confirm Dead Spy is public on the channel.
   Still open: make old Dead Spy `X46URg9D1n0` private, delete test `aXm3XAVkLxo`. Schedule ends 27 Dec, so new videos are needed.
 - Owner now writes and dictates in Croatian (Claude Code Language = croatian). Always reply in Croatian.
+
+## 21. State on 23 Dec 2026
+- Zapier published Dead Spy (21 Dec) and Ghost Army (22 Dec); both are public on LanternFox.
+- 23 Dec, van Meegeren: left out of `lib/schedule.ts` on purpose, the owner uploads it BY HAND from YouTube Studio as a
+  test. Do not publish it for them. Best version: `Van_Meegeren_Alex_v2_60fps.mp4` in Drive "Lantern Fox - za objavu"
+  (id 10vmkrpGBhjeOkYUX4H8_FGwVzE4eSOGk, 1080x1920, 52.7 s, 71 MB). Zapier continues on 24 Dec with Sandwich Heist.
+- The Drive connector cannot download files over 10 MB; Zapier's file link needs zapier.com in the allowed hosts.
