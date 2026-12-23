@@ -145,8 +145,11 @@ door; the opening seconds and the execution decide the rest.
    Ending: "I knew if I didn't save my boat, my island would be isolated and in trouble" (CNN, quoted second-hand).
    The 3.3M version tells only the wave physics with an invented fisherman (from its description; the 1.0M one has no
    description, so its content is unknown). In their descriptions only 6 of 48 versions mention the true second half, the
-   best of them got 76K at 60 subs. OPEN: did he run to the boat or was he already at sea (Reuters differs);
-   wave height (his estimate 20 m, media about 10 m). Must say: on land always go uphill. Over 18,000 died: respectful tone.
+   best of them got 76K at 60 subs. SETTLED 23 Dec: he was at HOME when the quake hit, heard the tsunami
+   warning on the radio, sent his daughter and grandchildren uphill, then ran to the boat (CNN; unniverse.in interview
+   piece; Komei blog on his own talk). Reuters' "in the middle of the sea" is where he was when the wave came. All the
+   regular ferries were swept away; a Japanese children's book (Kosei, 2012) says he then ran the crossing without a day
+   off. Wave height stays "by his own estimate up to 20 m" (media about 10 m). Must say: on land always go uphill. Over 18,000 died: respectful tone.
 2. **In this town, car keys stopped working** (North Olmsted, Ohio, 2019). Keys work at the shop, die at home. Phone and
    power companies find nothing. A councilman and a retired communications worker track the signal to one home: a homemade
    gadget that tells its owner if someone moves in the house. He had no idea. They take the battery out. It was a few
