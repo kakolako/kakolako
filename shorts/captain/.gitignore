@@ -1,0 +1,6 @@
+.env
+audio/
+voice/*.wav
+film/public/*.wav
+film/out/
+film/node_modules/
