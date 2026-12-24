@@ -197,3 +197,27 @@ months when the channel has 10M Shorts views over the last 90 days.
 - Self-check: median of the last 20 = your normal; mark 3x that; the next 5 use what those have in common.
 - First level of the Partner Program: 500 subscribers, 3 uploads in 90 days, and 3,000 watch hours or 3M Shorts views in 90 days.
 - Copied or mass-produced looking content is not paid: own characters, ideas, voice.
+
+# Part 5: "I Posted a Short Every Single Day for 30 Days" (Finnfluencer), from the transcript (24 Dec 2026)
+Source: full transcript pasted by the owner (youtu.be/QeqItIPN8KE). ONE channel, one month (November 2026), not new but dormant for months, niche
+found beforehand. An example, not proof. Studio graphs were not seen.
+
+| Short | Length | Stayed to watch | Average watched | Views |
+|---|---|---|---|---|
+| Day 8 | 38 s | 82.1% | about 30 s (80%) | 2.7M |
+| Day 10 | 47 s | not said | 36 s (about 77%) | over 1M |
+| Day 13 | 50 s | 78.2% | not said | 98K |
+| Day 18 | not said | 72.7% | 85% | 30K |
+| Day 30 | 57 s | 85.9% | about 45 s (80%) | 1.94M |
+
+- First 4 days all stopped at 24-29K, then day 5 made 455K, day 8 2.7M. Weeks: 2 = 4.2M, 3 = 1.3M, 4 = almost 2M. Day 17 only 2,165.
+- 4 of 30 passed 1M and brought about 2/3 of the views; 17 of 30 stayed under 100K, 10 under 50K. He could not tell which would hit.
+- His key number is STAYED TO WATCH: good retention among those who stay (85%) did not save a Short that 27% swiped away.
+- Length: his longer ones did better, but only when people stayed. First frame: is something already happening, is it clear without sound?
+- Retention graphs start above 100% (rewatches): an end that flows into the start gives more of that. Hits keep earning for weeks, partly
+  from browse features. He left working hooks alone and changed one thing at a time.
+
+## Where the two videos disagree or agree (Part 4 = 3,098 Shorts, Part 5 = one channel)
+- Length: Part 4 finds almost no effect, Part 5 says longer is better. Both allow: as long as the story holds. Our 55-60 s is fine if people stay.
+- Daily posting: Part 4 finds no gain or loss PER VIDEO; Part 5 says more videos are more chances to hit. These do not contradict each other.
+- Both: first second and idea decide; expect mostly average videos; do not stop after a few flops.

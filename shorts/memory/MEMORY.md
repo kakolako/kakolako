@@ -411,3 +411,5 @@ Tools in `shorts/tools/v2/` (run from `shorts/`):
   turns itself round); (2) flat layers need at least 1 cm between them or they flicker; (3) before a full render, render 3 frames in a
   row in every shot and look at the second difference: only edges may light up; (4) look at each model at full size, not only at
   contact sheets; (5) a name on an object must fit the frame whenever it is shown.
+- 24 Dec: second learning video (30 days of daily Shorts) is in RESEARCH Part 5; the rules from it are in CHANNEL_STYLE.md, Growth rules.
+  To read YouTube videos here: page access asks for a robot check and vidIQ is empty until 20 Jan, so the owner pastes the transcript.

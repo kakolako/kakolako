@@ -65,3 +65,8 @@ last 10-15 seconds, where everything is finally explained.
 - After a hit (3x the channel's median) the next 5 videos use the same kind of story and title.
 - Judge the format at 20-30 videos, not earlier. Posting hour is not worth optimising.
 - Before picking a story, count recent copies: if everyone is telling it, it needs a part nobody tells, or skip it.
+- After each upload ask the owner for two Studio numbers: "stayed to watch" and average percentage viewed. Rough guide from one channel
+  (RESEARCH Part 5): 82% and more stayed on its hits, 78% stopped at 98K, 73% stopped at 30K; about 80% watched on average.
+  Low "stayed" = fix frame 1 and line 1. Good "stayed" but low percentage = fix the middle or shorten.
+- Frame 1 must already be in motion, not setting up. The last picture leads back into the first (loop).
+- Change one thing per video, leave a working hook alone.
