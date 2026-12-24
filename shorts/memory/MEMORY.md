@@ -385,3 +385,6 @@ Tools in `shorts/tools/v2/` (run from `shorts/`):
   it in the Drive folder "Lantern Fox - za objavu", and it goes in the Zapier workflow for 28 Dec 18:00 (schedule ends 27 Dec).
 - LESSON (voice): never add a pause at the aligner's word start, it can be late and cuts the word. `captain/tools/tighten3.py`
   now puts it at the quietest point between the words. Check every edit in the voice on a spectrogram before sending a film.
+- **HIDDEN FOX + "Did you find the fox?" IN EVERY VIDEO** (owner's rule, see CHANNEL_STYLE.md). It was agreed in a session on the
+  owner's PC and was missing from this memory, so the captain short was first made without it. If the PC has another fox design,
+  ask for it. Captain v3 (57 s): fox behind the second house while the family leaves, about 9-11 s.

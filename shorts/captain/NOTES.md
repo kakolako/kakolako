@@ -27,3 +27,6 @@ Status 24 Dec 2026: script_v2 approved by the owner; voice take_v1 (one ElevenLa
 ## Checks
 - Every shot looked at near its start, middle and end; camera speed measured (tools/camspeed.mjs), one fast pan replaced by a cut.
 - Narration not checked word by word (no speech-to-text here).
+
+## Hidden fox
+- About 9-11.5 s, behind the corner of the second house, while the family runs uphill. Closing line at 54.9 s (voice/fox_v1).

@@ -52,3 +52,9 @@ last 10-15 seconds, where everything is finally explained.
 ## Owner's wording rules (20 Dec 2026)
 - The time cue after the opening line is **"Back in <year>."**, never "Rewind to <year>."
 - No technical words the average viewer doesn't know; say it plainly or leave it out.
+
+## The hidden fox (owner's rule, confirmed 24 Dec 2026: every video)
+- Hide the channel's fox (orange, white muzzle, small lantern, as in the logo) once in every film: small, half behind something,
+  on screen 2-4 s, never pointed at. Code: `shorts/captain/film/src/fox.tsx` (`<HiddenFox>`); a different hiding place each time.
+- The narrator's last line, after a beat of about 0.8 s, is "Did you find the fox?" (or a close variant). Write it into the script
+  from the start so it is recorded in the same take.

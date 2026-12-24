@@ -3,12 +3,13 @@
 // Everything is invented in the spirit of Oshima's harbour; no real building or company is shown. No people in the wreckage.
 import React, { useMemo } from 'react';
 import * as THREE from 'three';
-import { V3, HARBOR, PIER, HOUSE, QUAY_Y, landY, pathX, rnd, shotNo, clamp, smooth, seaY, palIdOf } from './cues';
+import { V3, HARBOR, PIER, HOUSE, QUAY_Y, landY, pathX, rnd, shotNo, clamp, smooth, seaY } from './cues';
 import { tm } from './tex3';
 import { ct } from './tex2';
 import { Box, Cyl, woodM } from './icekit';
 import { Gulls } from './lookworld';
 import { loft } from './sea';
+import { HiddenFox } from './fox';
 
 const PI = Math.PI;
 export const wrecked = (t: number) => shotNo(t) >= 13;
@@ -119,7 +120,7 @@ export const Harbor: React.FC<{ t: number; cam: V3 }> = ({ t, cam }) => {
   const w = wrecked(t), n = shotNo(t), clean = n >= 18;   // the quay is swept clear by the time the boat is working
   const land = useMemo(() => [landGeo(false), landGeo(true)], []);
   const fy = (x: number, z: number) => seaY(HARBOR[0] + x, z, t) * 0.7;
-  const night = palIdOf(t) === 'wreckNight';
+  
   return (
     <group position={HARBOR}>
       <mesh geometry={land[w ? 1 : 0]} material={tm('hbLand', null, { rough: 0.98, vc: true })} receiveShadow />
@@ -161,7 +162,8 @@ export const Harbor: React.FC<{ t: number; cam: V3 }> = ({ t, cam }) => {
         <Debris keep={(x, z) => !(clean && z < 7.4) && !(x > 2.6 && x < 6.4 && z < 2) && !(x > -4.6 && x < 4 && z < 4.6) && !(Math.abs(x - pathX(z)) < 1.7 && z > 6) && !(Math.abs(x - HOUSE.x) < 3 && Math.abs(z - HOUSE.z) < 3.2) && !(x > -7 && x < -5 && z < 6.6)} />
         {clean && <>{[[-3.8, 1.6], [-4.6, 1.8], [-4.2, 2.3], [7.4, 2.2], [8.1, 2.0]].map(([x, z], i) => <Box key={'sp' + i} p={[x, QUAY_Y + 0.22, z]} s={[0.62, 0.42, 0.5]} r={[0, i * 0.3, 0]} m={tm('capBox#C89A5E', null, { color: '#C89A5E', rough: 0.9 })} />)}<Box p={[-4.3, QUAY_Y + 0.62, 1.95]} s={[0.6, 0.36, 0.5]} r={[0, 0.5, 0]} m={tm('capBox#C89A5E', null, { color: '#D0A668', rough: 0.9 })} /></>}
       </>}
-      {night && null}
+      {/* the channel's hidden fox: peeks round the corner of the second house while the family leaves (S4-S5) */}
+      {(n === 4 || n === 5) && <HiddenFox p={[5.62, landY(5.62, 20.8) - 0.02, 20.8]} cam={[cam[0] - HARBOR[0], cam[1], cam[2]]} h={1.15} />}
       {/* the gangway to the boat */}
       {(n === 18 || n === 20) && <Box p={[PIER.x - 1.45, 1.08, -5.9]} s={[1.5, 0.06, 0.6]} r={[0, 0, 0.16]} m={woodM('#B08A58')} />}
     </group>
