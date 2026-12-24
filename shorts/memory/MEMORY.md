@@ -388,3 +388,7 @@ Tools in `shorts/tools/v2/` (run from `shorts/`):
 - **HIDDEN FOX + "Did you find the fox?" IN EVERY VIDEO** (owner's rule, see CHANNEL_STYLE.md). It was agreed in a session on the
   owner's PC and was missing from this memory, so the captain short was first made without it. If the PC has another fox design,
   ask for it. Captain v3 (57 s): fox behind the second house while the family leaves, about 9-11 s.
+
+## 24. Plane with the painted tires (24 Dec 2026)
+- Owner picked it from five ideas (others offered: Krikalev, Danish own-choice tax, Lake Peigneur, Ohio car keys; still open).
+  `shorts/hacienda/`: script_v1 + NOTES sent, waiting for the OK. The topic is trending now, so finish it quickly.
