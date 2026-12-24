@@ -394,3 +394,10 @@ Tools in `shorts/tools/v2/` (run from `shorts/`):
   `shorts/hacienda/`: script_v1 + NOTES sent, waiting for the OK. The topic is trending now, so finish it quickly.
 - 24 Dec: owner sent the video "Why Your Shorts Get Stuck at 1K Views" to learn from; findings checked on our own data are in
   RESEARCH Part 4. Transcript received too; the rules drawn from it are in CHANNEL_STYLE.md (Growth rules). vidIQ has 0 credits until 20 Jan.
+- Painted tires short: DONE 24 Dec, sent as `Painted_Tires_v1_60s_upload.mp4` (52 MB, 59.6 s). Fox: behind the yellow drum under the
+  record board, 13-17.5 s. Score: E blues swing, 132 bpm. Waiting for the owner's verdict; then Drive + Zapier (first free day 28 Dec,
+  captain short is waiting for a date too; the painted tires topic is hot, so it may go first).
+- New reusable kit in `shorts/hacienda/film/src/`: plane.tsx (plane, convertible, truck, wheel with paint states), world.tsx (desert
+  road, canyon, casino outside and inside, airfield).
+- LESSON (voice): ElevenLabs can stop the file in the middle of the LAST sound. Always measure the last 0.3 s of a new take; a clean
+  "Did you find the fox?" in the channel voice is `shorts/captain/voice/fox_v1.mp3`, reuse it.
