@@ -24,7 +24,7 @@ import type { Fx } from './fx';
 
 const PROBE: Partial<Record<string, V3>> = { floor: [7000.2, 1.6, 2.4] };
 // how much of the wheel is painted at time t
-const paintAt = (t: number): Paint => { const n = shotNo(t); if (n < 8 && n !== 1) return 'none'; if (n === 1 || n === 26 || n === 27) return 'p4'; if (n === 8) return 'none'; if (n === 9) return t < T.paints + 0.35 ? 'none' : t < T.stripes + 0.1 ? 'p1' : 'p2'; if (n === 22) return t > T.scraped ? 'scraped' : 'full'; return 'full'; };
+const paintAt = (t: number): Paint => { const n = shotNo(t); if (n < 8 && n !== 1) return 'none'; if (n === 1 || n === 26 || n === 27) return 'p4'; if (n === 8) return 'none'; if (n === 9) return t < T.paints + 0.35 ? 'none' : t < T.stripes + 0.1 ? 'p1' : t < T.stripes + 0.42 ? 'p2' : t < T.stripes + 0.68 ? 'p3' : t < T.stripes + 0.9 ? 'p4' : t < T.stripes + 1.08 ? 'p5' : 'full'; if (n === 22) return t > T.scraped ? 'scraped' : 'full'; return 'full'; };
 // the cabin lamp: on at night, dies on day 39
 const lampAt = (t: number) => { const n = shotNo(t); if (n === 13 || n === 14) return 1; if (n === 15) return 0.4; if (n === 16) return t < T.power ? 1 : t < T.dies ? (Math.sin(t * 47) * Math.sin(t * 19) > -0.2 ? 0.9 : 0.15) : 0; return 0; };
 

@@ -35,10 +35,10 @@ const tailTex = () => ct('plTail', 2048, 1024, (g, r) => {
 const cowlTex = () => ct('plCowl', 1024, 512, (g) => { g.fillStyle = CREAM; g.fillRect(0, 0, 1024, 512); g.fillStyle = RED; for (const v of [-0.075, 0.925, 0.575]) g.fillRect(0, 512 * (1 - v) - 19, 1024, 38); g.fillStyle = '#E8B030'; for (const v of [-0.125, 0.875, 0.625]) g.fillRect(0, 512 * (1 - v) - 4, 1024, 8); g.fillStyle = '#4A5060'; for (const v of [0.05, 0.45]) for (let i = 0; i < 5; i++) g.fillRect(300 + i * 60, 512 * (1 - v) - 26, 34, 10); g.strokeStyle = 'rgba(60,60,70,0.35)'; g.lineWidth = 3; g.strokeRect(120, -4, 700, 520); });
 const wingTex = () => ct('plWing', 1024, 256, (g) => { g.fillStyle = CREAM; g.fillRect(0, 0, 1024, 256); g.fillStyle = RED; g.fillRect(0, 0, 90, 256); g.fillRect(934, 0, 90, 256); g.strokeStyle = 'rgba(60,60,70,0.2)'; g.lineWidth = 2; for (let x = 90; x < 940; x += 64) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 256); g.stroke(); } });
 // the tyre: u round the wheel, v across it. paint 0 none .. 1 all four stripes; scraped: the tread worn through
-export type Paint = 'none' | 'p1' | 'p2' | 'p4' | 'full' | 'scraped';
+export type Paint = 'none' | 'p1' | 'p2' | 'p3' | 'p4' | 'p5' | 'full' | 'scraped';
 const tyreTex = (k: Paint) => ct('plTyre' + k, 2048, 256, (g, r) => {
   g.fillStyle = '#26262A'; g.fillRect(0, 0, 2048, 256); g.fillStyle = '#17171A'; for (let x = 0; x < 2048; x += 32) g.fillRect(x, 96, 8, 64); for (const y of [90, 126, 162]) g.fillRect(0, y, 2048, 5);
-  const n = k === 'none' ? 0 : k === 'p1' ? 1 : k === 'p2' ? 2 : k === 'p4' ? 4 : 6;
+  const n = k === 'none' ? 0 : k === 'p1' ? 1 : k === 'p2' ? 2 : k === 'p3' ? 3 : k === 'p4' ? 4 : k === 'p5' ? 5 : 6;
   // u = 0.25 is the top of the wheel; the first stripe is the one the brush reaches
   const at = [0.42, 0.25, 0.085, 0.915, 0.75, 0.585];
   for (let i = 0; i < n; i++) { const x = at[i] * 2048; g.fillStyle = '#FBFAF4'; g.beginPath(); g.moveTo(x - 62, 0); for (let y = 0; y <= 256; y += 16) g.lineTo(x - 62 + (r() - 0.5) * 9, y); for (let y = 256; y >= 0; y -= 16) g.lineTo(x + 62 + (r() - 0.5) * 9, y); g.fill(); g.strokeStyle = 'rgba(190,190,180,0.6)'; g.lineWidth = 2; for (let j = 0; j < 7; j++) { g.beginPath(); const xx = x - 48 + j * 16; g.moveTo(xx, 0); g.lineTo(xx + 3, 256); g.stroke(); } }
