@@ -1,5 +1,5 @@
 # The plane with the painted tires (Hacienda Cessna, Las Vegas, 1958-59)
-Status 24 Dec 2026: owner picked it; script_v1 sent for approval. No voice or animation before their OK.
+Status 24 Dec 2026: owner picked it; script_v2 ("not a single scratch", owner edit) waits for the final OK. No voice or animation before their OK.
 
 ## Facts (from search summaries; most article pages are blocked here)
 - 4 Dec 1958 - 7 Feb 1959: 64 days 22 h 19 min 5 s, Robert Timm and John Cook, Cessna 172 with the Hacienda hotel's name.
