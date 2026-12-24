@@ -6,6 +6,12 @@ Start with "0. Current state", then the newest sections (20-22), which win where
 All work is on the git branch `claude/awesome-curie-4g9oml` of `kakolako/kakolako` (it contains all of
 `claude/charming-cray-9gxdia` plus session 2).
 
+## !! NO PUBLISHING (owner's order, 24 Dec 2026, overrides everything below)
+- The owner publishes every video BY HAND. Never publish, upload, schedule or offer to schedule. Forget the old schedule.
+- Zapier workflow `01a2953c-9281-71f6-b70d-18a571c4ed1e` was DISABLED on 24 Dec after it posted Sandwich Heist at 18:00 as planned
+  earlier. Do not enable it. Every note below about 9:00/18:00 uploads, `lib/schedule.ts` or dates for videos is history only.
+- Our job ends with: the finished mp4 plus title and description text.
+
 ## 0. Current state (20 Dec 2026, end of session 2)
 
 - **Channel:** the owner moved to a NEW channel **LanternFox** (@lantern_fox, id UCYQcjrBw7WYnMgz6Z0UETRw), opened
@@ -20,7 +26,7 @@ All work is on the git branch `claude/awesome-curie-4g9oml` of `kakolako/kakolak
   its subfolder "VIdeo (1)", but as WhatsApp copies (576x1024, ~8 MB, blurry): van Meegeren, Spotify, Harrison, Syrup,
   Heist, Ghost Army, Dead Spy (Koepcke missing). File IDs and the planned order are in `shorts/channel/upload_queue.csv`.
   Advise re-uploading the full 1080x1920 originals.
-- **Daily auto-upload at 9:00 Europe/Zagreb:** owner said yes. PAUSED, nothing built yet. Old sheet "Lantern Fox - red
+- **Daily auto-upload: CANCELLED by the owner (24 Dec), see the top.** Old note: Old sheet "Lantern Fox - red
   objava" (id 1CAbjZPy7b4DLjF9IVPH5DJqdm5YUdc6wRex0I6n3-FA) has outdated rows; replace it with upload_queue.csv
   (rows keyed by Drive file ID). Then build the Zap workflow (Schedule everyDay 9:00 AM, timezone_override
   Europe/Rome = same time as Zagreb) per section 15, test one upload as PRIVATE, show the owner, then enable.
@@ -331,9 +337,9 @@ Tools in `shorts/tools/v2/` (run from `shorts/`):
 - Not done for the older films (needs per-film camera and staging work): merging shots into fewer cuts and dressing
   every set with `dress.tsx`; they got the grade, occlusion, bevels, wood grain, 60 fps and the 1 s lead.
 
-## 20. Daily 18:00 auto-upload LIVE (20 Dec 2026, evening)
+## 20. Daily 18:00 auto-upload: SWITCHED OFF 24 Dec 2026, history only
 - Zapier workflow "Lantern Fox - dnevna objava u 18:00", id `01a2953c-9281-71f6-b70d-18a571c4ed1e`
-  (https://zapier.com/workflow/01a2953c-9281-71f6-b70d-18a571c4ed1e), private, ENABLED, Schedule everyDay 6:00 PM
+  (https://zapier.com/workflow/01a2953c-9281-71f6-b70d-18a571c4ed1e), private, was enabled until 24 Dec, Schedule everyDay 6:00 PM
   Europe/Berlin (= Zagreb). Each run takes today's Zagreb date, looks it up in `lib/schedule.ts` (date -> Drive file id,
   title, description, tags), gets the file from Drive (connection claudeshorts52) and uploads it PUBLIC, not for kids.
   No entry for the date = skip. Manual test input: {testDate, testPrivacy}.
@@ -381,8 +387,7 @@ Tools in `shorts/tools/v2/` (run from `shorts/`):
   Bundle once and share it (SERVE), parallel bundling races.
 - Lessons: put the hero of the opening above the caption line (y about 0.62); value noise in shaders looks like blocks close up,
   use warped, rotated octaves (`fb`); a turn of more than 90 degrees is better as a cut.
-- STATUS 24 Dec: finished; v1 had the word "By" cut in two at 28 s (found by the owner), fixed in v2; FINAL is `Captain_v3_57s_upload.mp4` (46 MB, with the hidden fox). Waiting for their verdict. Then: owner puts
-  it in the Drive folder "Lantern Fox - za objavu", and it goes in the Zapier workflow for 28 Dec 18:00 (schedule ends 27 Dec).
+- STATUS 24 Dec: finished; v1 had the word "By" cut in two at 28 s (found by the owner), fixed in v2; FINAL is `Captain_v3_57s_upload.mp4` (46 MB, with the hidden fox). Waiting for their verdict. The owner publishes it by hand.
 - LESSON (voice): never add a pause at the aligner's word start, it can be late and cuts the word. `captain/tools/tighten3.py`
   now puts it at the quietest point between the words. Check every edit in the voice on a spectrogram before sending a film.
 - **HIDDEN FOX + "Did you find the fox?" IN EVERY VIDEO** (owner's rule, see CHANNEL_STYLE.md). It was agreed in a session on the
@@ -395,8 +400,7 @@ Tools in `shorts/tools/v2/` (run from `shorts/`):
 - 24 Dec: owner sent the video "Why Your Shorts Get Stuck at 1K Views" to learn from; findings checked on our own data are in
   RESEARCH Part 4. Transcript received too; the rules drawn from it are in CHANNEL_STYLE.md (Growth rules). vidIQ has 0 credits until 20 Jan.
 - Painted tires short: DONE 24 Dec, sent as `Painted_Tires_v1_60s_upload.mp4` (52 MB, 59.6 s). Fox: behind the yellow drum under the
-  record board, 13-17.5 s. Score: E blues swing, 132 bpm. Waiting for the owner's verdict; then Drive + Zapier (first free day 28 Dec,
-  captain short is waiting for a date too; the painted tires topic is hot, so it may go first).
+  record board, 13-17.5 s. Score: E blues swing, 132 bpm. The owner publishes it by hand.
 - New reusable kit in `shorts/hacienda/film/src/`: plane.tsx (plane, convertible, truck, wheel with paint states), world.tsx (desert
   road, canyon, casino outside and inside, airfield).
 - LESSON (voice): ElevenLabs can stop the file in the middle of the LAST sound. Always measure the last 0.3 s of a new take; a clean
