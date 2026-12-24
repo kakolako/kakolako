@@ -381,3 +381,5 @@ Tools in `shorts/tools/v2/` (run from `shorts/`):
   Bundle once and share it (SERVE), parallel bundling races.
 - Lessons: put the hero of the opening above the caption line (y about 0.62); value noise in shaders looks like blocks close up,
   use warped, rotated octaves (`fb`); a turn of more than 90 degrees is better as a cut.
+- STATUS 24 Dec: finished and sent to the owner as `Captain_v1_55s_upload.mp4` (45 MB). Waiting for their verdict. Then: owner puts
+  it in the Drive folder "Lantern Fox - za objavu", and it goes in the Zapier workflow for 28 Dec 18:00 (schedule ends 27 Dec).
