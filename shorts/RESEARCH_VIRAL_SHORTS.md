@@ -167,8 +167,7 @@ a real practice).
 Tool for the next idea check: `shorts/tools/research/story_check.py` (see its header).
 
 # Part 4: "Why Your Shorts Get Stuck at 1K Views" (Tested for Creators), checked on our data (24 Dec 2026)
-Source: the owner pasted the video's DESCRIPTION (youtu.be/mq-lTGn-ykM), not the transcript. The video itself was not watched, so
-its results on posting time, length, hashtags, daily posting, breaks and "when to switch your idea" are UNKNOWN here.
+Source: description and full transcript pasted by the owner (youtu.be/mq-lTGn-ykM). The pictures were not watched.
 Their data: 3,098 Shorts, 47 AI cartoon channels. Ours: 13,306 Shorts, 105 channels (lists of 23 Dec, the 3 newest dropped).
 
 | Claim | Theirs | Ours |
@@ -184,3 +183,17 @@ on a small channel the single video still decides most of the result.
 YouTube Partner Program from 1 Feb 2027 (several secondary sources agree, official page not read): new applicants need 20M Shorts
 views in 90 days (was 10M) or 8,000 watch hours in a year (was 4,000), plus 1,000 subscribers; Shorts income is paid only in
 months when the channel has 10M Shorts views over the last 90 days.
+
+## The rest of the video (from the transcript; their numbers, not checked by us unless said)
+- Winning channels have a format understood in ONE second and repeat it with a new idea each time. Losing ones: random topics, new
+  style every week, or a famous story everyone has heard 100 times.
+- Two hills: about 1,000 views (almost 1 in 10 Shorts) and 20,000-50,000.
+- First-frame test: sound off, first frame only. Can a stranger tell what is going on and why it is strange? If not, they swipe.
+- No effect: hour, weekday, 3 a day against 1 a day, a week's break. Length: 35-60 s did slightly WORSE than normal, under 20 s and over
+  90 s about normal: as long as the story needs, not a second more. Hashtags in the title: about +5%.
+- After a 5x hit the next 5 Shorts were twice as likely to hit; after a flop about half as likely.
+- Half of the channels that ever passed 100K did it within their first 7 Shorts, only three needed more than 30. Do not judge an idea on
+  the first 10; at 20-30 without a real hit, change the idea.
+- Self-check: median of the last 20 = your normal; mark 3x that; the next 5 use what those have in common.
+- First level of the Partner Program: 500 subscribers, 3 uploads in 90 days, and 3,000 watch hours or 3M Shorts views in 90 days.
+- Copied or mass-produced looking content is not paid: own characters, ideas, voice.

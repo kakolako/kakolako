@@ -393,4 +393,4 @@ Tools in `shorts/tools/v2/` (run from `shorts/`):
 - Owner picked it from five ideas (others offered: Krikalev, Danish own-choice tax, Lake Peigneur, Ohio car keys; still open).
   `shorts/hacienda/`: script_v1 + NOTES sent, waiting for the OK. The topic is trending now, so finish it quickly.
 - 24 Dec: owner sent the video "Why Your Shorts Get Stuck at 1K Views" to learn from; findings checked on our own data are in
-  RESEARCH Part 4. Only its description was available; ask for the transcript if they want the rest. vidIQ has 0 credits until 20 Jan.
+  RESEARCH Part 4. Transcript received too; the rules drawn from it are in CHANNEL_STYLE.md (Growth rules). vidIQ has 0 credits until 20 Jan.

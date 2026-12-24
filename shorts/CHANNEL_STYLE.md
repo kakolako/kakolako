@@ -58,3 +58,10 @@ last 10-15 seconds, where everything is finally explained.
   on screen 2-4 s, never pointed at. Code: `shorts/captain/film/src/fox.tsx` (`<HiddenFox>`); a different hiding place each time.
 - The narrator's last line, after a beat of about 0.8 s, is "Did you find the fox?" (or a close variant). Write it into the script
   from the start so it is recorded in the same take.
+
+## Growth rules (24 Dec 2026, from RESEARCH Part 4)
+- One format: true stories where someone does something that looks mad, and the end shows why. Same look, same voice, same fox.
+- First-frame test before every render: sound off, frame 1 only, a stranger must see what is strange.
+- After a hit (3x the channel's median) the next 5 videos use the same kind of story and title.
+- Judge the format at 20-30 videos, not earlier. Posting hour is not worth optimising.
+- Before picking a story, count recent copies: if everyone is telling it, it needs a part nobody tells, or skip it.
