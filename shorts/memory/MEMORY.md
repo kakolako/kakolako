@@ -381,7 +381,7 @@ Tools in `shorts/tools/v2/` (run from `shorts/`):
   Bundle once and share it (SERVE), parallel bundling races.
 - Lessons: put the hero of the opening above the caption line (y about 0.62); value noise in shaders looks like blocks close up,
   use warped, rotated octaves (`fb`); a turn of more than 90 degrees is better as a cut.
-- STATUS 24 Dec: finished; v1 had the word "By" cut in two at 28 s (found by the owner), fixed in `Captain_v2_55s_upload.mp4` (45 MB). Waiting for their verdict. Then: owner puts
+- STATUS 24 Dec: finished; v1 had the word "By" cut in two at 28 s (found by the owner), fixed in v2; FINAL is `Captain_v3_57s_upload.mp4` (46 MB, with the hidden fox). Waiting for their verdict. Then: owner puts
   it in the Drive folder "Lantern Fox - za objavu", and it goes in the Zapier workflow for 28 Dec 18:00 (schedule ends 27 Dec).
 - LESSON (voice): never add a pause at the aligner's word start, it can be late and cuts the word. `captain/tools/tighten3.py`
   now puts it at the quietest point between the words. Check every edit in the voice on a spectrogram before sending a film.
