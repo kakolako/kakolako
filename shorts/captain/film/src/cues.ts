@@ -185,9 +185,9 @@ const K = (): Key[] => {
   const by = (_t: number, x: number, y: number, z: number): V3 => [x, y, z];   // relative to the boat (FOLLOW shots): camAt adds where the boat is
   return [
     // S1: from the street, between two lanes of runners, to the little boat and the wall of water; the push follows "he ran toward it"
-    { t: c(1), p: h(0.9, 3.7, 10.5), l: h(0.9, 4.6, -12), f: 54, cut: true, ap: 4, fd: 9 },
-    { t: T.he - 0.35, p: h(0.95, 3.6, 8.6), l: h(0.9, 4.8, -14), f: 53, ap: 4, fd: 14 },
-    { t: end(1), p: h(1.0, 3.5, -4.6), l: h(0.9, 5.8, -30), f: 48, ap: 3, fd: 26 },
+    { t: c(1), p: h(0.9, 3.7, 10.5), l: h(0.9, 1.9, -12), f: 56, cut: true, ap: 4, fd: 9 },
+    { t: T.he - 0.35, p: h(0.95, 3.6, 8.6), l: h(0.9, 1.7, -14), f: 54, ap: 4, fd: 14 },
+    { t: end(1), p: h(1.0, 3.5, -4.6), l: h(0.9, 2.2, -30), f: 46, ap: 3, fd: 26 },
     // S2: the harbour from the water, whole
     { t: c(2), p: h(-7, 5.2, -21), l: h(0.6, 3.4, 8), f: 50, cut: true, ap: 4, fd: 26 },
     { t: end(2), p: h(-4.5, 4.6, -18.5), l: h(0.6, 3.3, 8), f: 48, ap: 4, fd: 24 },

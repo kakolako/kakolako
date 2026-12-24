@@ -1,5 +1,5 @@
 # Captain and the tsunami (Susumu Sugawara, Oshima, Kesennuma, 11 March 2011)
-Status 24 Dec 2026: script_v1 sent to the owner for approval. No voice or animation before their OK.
+Status 24 Dec 2026: script_v2 approved by the owner; voice take_v1 (one ElevenLabs take), 55.2 s, 60 fps, 23 shots, 19 cuts.
 
 ## Concept card
 1. Frame 1: tiny boat climbing a wall of water while people run up the hill. 2. "Why would anyone do that?"
@@ -17,3 +17,13 @@ Status 24 Dec 2026: script_v1 sent to the owner for approval. No voice or animat
 ## Dramatised
 - "Everyone thought he was saving his boat" is our framing, not a documented reaction.
 - Description must say: on land always go uphill, never run to a boat.
+
+## Invented for the picture (tell the owner)
+- His looks, yellow jacket and navy cap; the boat's shape, colours and sunflower emblem (the name Himawari means sunflower).
+- The harbour, houses, ferries, living room, radio, family's looks, the neighbours, the crowd at dawn, the old woman with no money.
+- Scene 1 puts the wave and the harbour in one picture; in life he met the waves out at sea.
+- Three waves are shown; he spoke of four or five. The model island and coast are not the real map. No victims are shown.
+- The two radio beeps are plain tones, not Japan's real earthquake alarm.
+## Checks
+- Every shot looked at near its start, middle and end; camera speed measured (tools/camspeed.mjs), one fast pan replaced by a cut.
+- Narration not checked word by word (no speech-to-text here).

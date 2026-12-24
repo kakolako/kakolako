@@ -369,3 +369,15 @@ Tools in `shorts/tools/v2/` (run from `shorts/`):
   stopped working, 3 Ken Allen the escaping orangutan, 4 Mole Man of Hackney, 5 eleven shells that didn't explode; reserve
   Lake Peigneur. Open fact points are listed in Part 3 and must be settled before a script.
 - The Zapier schedule ends on 27 Dec, so the next video is needed by 28 Dec.
+
+## 23. Captain short "He Ran Toward the Tsunami" (24 Dec 2026)
+- Script v2 approved ("super je kreni dalje"). Project `shorts/captain/`: 55.2 s, 60 fps, 23 shots. Notes, invented details and
+  upload text are in `captain/NOTES.md` and `captain/short/YOUTUBE.md`. Score: D hirajoshi taiko + koto + bamboo flute, 104 bpm.
+- New kit worth reusing: `sea.tsx` (ocean shader with tsunami waves, boat, wake, spray), `harbor.tsx` (Japanese houses, ferries,
+  wrecked version), `chart.tsx` (model island), `tools/sound.py` (whole soundtrack + mix in one script, about 12 s).
+- Rendering in the cloud container works WITHOUT a GPU: `gl: swangle`, BROWSER = chrome-headless-shell, 3 workers, about 1.3 s
+  per frame, about 70 min for a film. `film/tools/render_all.sh <frames>` (60-frame pieces, can be resumed),
+  `film/tools/pstills.sh <name> <frames...>` (contact sheet), `mid_frames.py <0-1> [shots]` (frame numbers per shot).
+  Bundle once and share it (SERVE), parallel bundling races.
+- Lessons: put the hero of the opening above the caption line (y about 0.62); value noise in shaders looks like blocks close up,
+  use warped, rotated octaves (`fb`); a turn of more than 90 degrees is better as a cut.

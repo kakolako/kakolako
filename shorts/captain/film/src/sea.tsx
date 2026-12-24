@@ -75,7 +75,8 @@ export const Ocean: React.FC<{ t: number; cam: V3; y?: number }> = ({ t, cam, y 
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
 uniform vec3 uDeep, uSky, uFar, uGlint, uGDir, uThru; uniform float uFoam, uT; varying float vFar, vCrest, vWv, vFace; varying vec2 vW;
 float hs(vec2 p){ p = mod(p, 289.0); return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hs(i), hs(i + vec2(1, 0)), f.x), mix(hs(i + vec2(0, 1)), hs(i + vec2(1, 1)), f.x), f.y); }`)
+float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hs(i), hs(i + vec2(1, 0)), f.x), mix(hs(i + vec2(0, 1)), hs(i + vec2(1, 1)), f.x), f.y); }
+float fb(vec2 p){ p += (vec2(vn(p * 0.8 + 3.1), vn(p * 0.8 + 17.7)) - 0.5) * 1.5; float a = vn(p); p = mat2(0.8, 0.6, -0.6, 0.8) * p * 2.03 + 5.3; a = a * 0.55 + vn(p) * 0.28; p = mat2(0.6, 0.8, -0.8, 0.6) * p * 2.1 + 1.7; return a + vn(p) * 0.17; }`)
         .replace('#include <color_fragment>', `#include <color_fragment>
           float lift = clamp(vWv / 14.0, 0.0, 1.0);
           diffuseColor.rgb = mix(uDeep, uThru, 0.55 * lift * lift + 0.35 * vFace);`)
@@ -96,13 +97,13 @@ float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); 
           float dl = max(dot(Rr, Ld), 0.0); float spk = step(0.7, vn(vW * 2.2 + vec2(uT * 1.7, -uT * 1.1)));
           outgoingLight += uGlint * (pow(dl, 26.0) * 0.18 + pow(dl, 180.0) * 4.0 * (0.25 + 0.75 * spk));
           float n1 = vn(vW * vec2(0.35, 0.9) + vec2(uT * 0.6, 0.0)), n2 = vn(vW * 1.7 + vec2(0.0, uT * 0.9));
-          float lace = smoothstep(0.38, 0.62, vn(vW * vec2(4.2, 6.5) + vec2(uT * 0.5, 0.0)));
+          float lace = smoothstep(0.38, 0.6, fb(vW * vec2(2.8, 4.2) + vec2(uT * 0.5, 0.0)));
           float cap = smoothstep(1.25, 1.7, vCrest + n1 * 0.7 - 0.2) * uFoam * smoothstep(0.4, 0.8, n2) * (0.25 + 0.75 * lace);
           // the tsunami: foam drawn up the face in long broken streaks, a torn white lip along the crest
           vec2 fp = vec2(vW.x, vWv);
-          float st = vn(fp * vec2(1.1, 0.16) + vec2(0.0, -uT * 0.9)) * 0.6 + vn(fp * vec2(3.1, 0.4) + vec2(7.0, -uT * 1.4)) * 0.4;
-          float web = smoothstep(0.52, 0.72, st) * smoothstep(1.0, 5.0, vWv) * (0.35 + 0.65 * smoothstep(0.35, 0.65, vn(vW * vec2(2.4, 3.0) + uT * 0.4)));
-          float lip = vFace * smoothstep(0.28, 0.6, vn(vec2(vW.x * 0.7, uT * 0.8)) * 0.55 + vn(vec2(vW.x * 2.6, vWv * 1.4 - uT * 2.0)) * 0.5 + 0.35 * vFace - 0.12);
+          float st = vn(fp * vec2(1.1, 0.16) + vec2(0.9 * vn(fp * vec2(0.5, 0.3)), -uT * 0.9)) * 0.6 + vn(fp * vec2(3.1, 0.4) + vec2(7.0, -uT * 1.4)) * 0.4;
+          float web = smoothstep(0.52, 0.72, st) * smoothstep(1.0, 5.0, vWv) * (0.35 + 0.65 * smoothstep(0.36, 0.62, fb(vec2(vW.x * 1.5, vWv * 0.75 + vW.y * 0.6 - uT * 0.9))));
+          float lip = vFace * smoothstep(0.28, 0.6, vn(vec2(vW.x * 0.7, uT * 0.8)) * 0.55 + fb(vec2(vW.x * 1.7, vWv * 0.9 - uT * 1.6)) * 0.5 + 0.35 * vFace - 0.12);
           float foam = clamp(cap + web * 0.55 + lip * 0.95, 0.0, 0.96);
           outgoingLight = mix(outgoingLight, vec3(0.80, 0.87, 0.90) * (0.32 + 0.62 * dot(uSky, vec3(0.33))) * 1.25, foam);
           outgoingLight = mix(outgoingLight, uFar, vFar * 0.75);

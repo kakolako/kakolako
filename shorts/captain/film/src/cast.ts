@@ -70,10 +70,10 @@ export function castAt(t: number, cam: V3): Actor[] {
   const passengers = (k: number) => SEATS.slice(0, k).forEach(([x, z], i) => { if (i === 3 || i === 6) return aboard('s' + i, x, 0.08, z * 0.86, mix([KID1, KID2][i === 3 ? 0 : 1], SEATED, face(i === 3 ? 'joy' : 'warm', { look: 0.4 }), life(t, i, 0.5)), { s: 0.72 }); aboard('s' + i, x, 0.02, z * 0.86, mix(FOLK[(i * 3 + 1) % FOLK.length], SEATED, face(['warm', 'proud', 'calm'][i % 3], { look: i % 2 ? 0.4 : -0.2 }), life(t, i * 1.7, 0.5)), { s: 0.92 }); });
   switch (n) {
     case 1: { // people run up the quay toward us on both sides; the middle stays open on the boat and the wave
-      const L: [number, number][] = [[5.6, 0], [3.6, 6], [2.2, 2], [0.2, 4], [-1.8, 5], [-4.0, 3]], R: [number, number][] = [[4.8, 1], [2.6, 3], [0.6, 6], [-2.0, 5], [-4.6, 0], [-7.4, 1]];
+      const L: [number, number][] = [[4.6, 0], [3.0, 6], [1.2, 2], [-0.8, 4], [-2.8, 5], [-4.8, 3]], R: [number, number][] = [[3.6, 1], [1.4, 3], [-0.6, 6], [-2.8, 5], [-5.0, 0], [-7.2, 1], [-9.2, 4]];
       const put = (nm: string, x: number, z: number, k: number, ph: number, lk: number) => { if (z > 9.4) return; const kid = k === 6; out.push({ id: id(nm), pos: h(x, z), facing: 1, s: kid ? 0.72 : 1, spec: mix(kid ? KID2 : FOLK[k], face(ph % 2 ? 'hurt' : 'stunned', { look: lk }), run(t, ph * 0.17)) }); };
-      L.forEach(([z0, k], i) => { const z = z0 + 2.7 * t, q = Math.max(0, 2.6 - z); put('l' + i, -1.05 - (i % 2) * 0.55 - q * 1.5, 2.6 - q * 0.35 + Math.max(0, z - 2.6), k, i, 0.4); });
-      R.forEach(([z0, k], i) => { const z = z0 + 2.7 * t; put('r' + i, lerp(4.4, 2.85 + (i % 2) * 0.55, clamp((z + 1.5) / 4)), z, k, i + 1, -0.4); });
+      L.forEach(([z0, k], i) => { const z = z0 + 2.4 * t, q = Math.max(0, 2.6 - z); put('l' + i, -0.3 - (i % 2) * 0.6 - q * 1.3, 2.6 - q * 0.35 + Math.max(0, z - 2.6), k, i, 0.4); });
+      R.forEach(([z0, k], i) => { const z = z0 + 2.4 * t; put('r' + i, lerp(4.4, 2.15 + (i % 2) * 0.6, clamp((z + 1.5) / 4)), z, k, i + 1, -0.4); });
       helm(true, face('focus'), { back: true } as F);
       break;
     }
