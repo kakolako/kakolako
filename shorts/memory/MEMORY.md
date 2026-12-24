@@ -401,3 +401,9 @@ Tools in `shorts/tools/v2/` (run from `shorts/`):
   road, canyon, casino outside and inside, airfield).
 - LESSON (voice): ElevenLabs can stop the file in the middle of the LAST sound. Always measure the last 0.3 s of a new take; a clean
   "Did you find the fox?" in the channel voice is `shorts/captain/voice/fox_v1.mp3`, reuse it.
+- v1 of the painted tires short was sent back by the owner (24 Dec): the near side of the nose and of the truck was see-through, the
+  hotel name was cut off, the slot screens flickered with the star over them, the front wheel was unpainted. Fixed in v2.
+- LESSONS (3D): (1) every hand-built shape must have its faces outward: check the signed volume is positive (`tube()` in plane.tsx now
+  turns itself round); (2) flat layers need at least 1 cm between them or they flicker; (3) before a full render, render 3 frames in a
+  row in every shot and look at the second difference: only edges may light up; (4) look at each model at full size, not only at
+  contact sheets; (5) a name on an object must fit the frame whenever it is shown.

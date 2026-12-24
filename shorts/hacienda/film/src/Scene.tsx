@@ -131,7 +131,7 @@ export const Scene: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
       {set === 'strip' && <Strip t={t} cam={c.p} />}
       {set === 'floor' && <Floor t={t} cam={c.p} />}
       {set === 'field' && <Field t={t} cam={c.p} paint={0} />}
-      {b && <Plane b={b} t={t} cam={c.p} paint={paintAt(t)} prop={![6, 7, 21, 23].includes(n)} lamp={lamp} pump={n === 16 || n === 17 ? pumpAng(t) : undefined} />}
+      {b && <Plane b={b} t={t} cam={c.p} paint={paintAt(t)} others={n === 8 || n === 9} prop={![6, 7, 21, 23].includes(n)} lamp={lamp} pump={n === 16 || n === 17 ? pumpAng(t) : undefined} />}
       {car && <Car p={car} t={t} />}{truck && <Truck p={truck} t={t} />}
       {car && b && <Brush actors={actors} cam={c.p} wheel={onBoat(b, WHEEL.x, WHEEL.y, WHEEL.z)} t={t} n={n} />}
       {truck && b && t > T.sends - 0.35 && (() => { const u = sprog(t, T.sends - 0.35, T.sends + 0.1), top = onBoat(b, -0.35, 1.22, 0.82), base: V3 = [truck[0] - 0.95, truck[1] + 1.3, truck[2] - 0.3]; return <Hose a={base} b={[base[0] + (top[0] - base[0]) * u, base[1] + (top[1] - base[1]) * u, base[2] + (top[2] - base[2]) * u]} t={t} />; })()}

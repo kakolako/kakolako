@@ -10,11 +10,12 @@ import { Box, Cyl, Glow, woodM } from './icekit';
 const PI = Math.PI;
 type Sec = { x: number; y: number; w: number; h: number; n?: number };   // a rounded-box section: centre height, half width, half height
 export const tube = (S: Sec[], seg = 40, capA = true, capB = true) => {
-  const P: number[] = [], U: number[] = [], I: number[] = [], L = S.length;
+  // the winding below is right for sections that run toward -x; sections that run toward +x are turned round at the end
+  const P: number[] = [], U: number[] = [], I: number[] = [], L = S.length, flip = S[0].x < S[L - 1].x;
   S.forEach((q, i) => { for (let k = 0; k <= seg; k++) { const a = (k / seg) * 2 * PI, c = Math.cos(a), s = Math.sin(a), e = 2 / (q.n ?? 3); P.push(q.x, q.y + q.h * Math.sign(s) * Math.abs(s) ** e, q.w * Math.sign(c) * Math.abs(c) ** e); U.push(i / (L - 1), k / seg); } });
   for (let i = 0; i < L - 1; i++) for (let k = 0; k < seg; k++) { const a = i * (seg + 1) + k, b = a + seg + 1; I.push(a, a + 1, b, a + 1, b + 1, b); }
   const cap = (i: number, f: boolean) => { const o = P.length / 3, q = S[i]; P.push(q.x, q.y, 0); U.push(i / (L - 1), 0.4); for (let k = 0; k < seg; k++) { const a = i * (seg + 1) + k; if (f) I.push(o, a + 1, a); else I.push(o, a, a + 1); } };
-  if (capA) cap(0, S[0].x > S[L - 1].x ? true : false); if (capB) cap(L - 1, S[0].x > S[L - 1].x ? false : true);
+  if (capA) cap(0, true); if (capB) cap(L - 1, false); if (flip) for (let i = 0; i < I.length; i += 3) { const q = I[i + 1]; I[i + 1] = I[i + 2]; I[i + 2] = q; }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setIndex(I); g.computeVertexNormals(); return g;
 };
 const lerpS = (S: Sec[], n: number): Sec[] => { const o: Sec[] = []; for (let i = 0; i < n; i++) { const u = (i / (n - 1)) * (S.length - 1), k = Math.min(S.length - 2, Math.floor(u)), f = u - k, s = f * f * (3 - 2 * f) * 0.4 + f * 0.6, a = S[k], b = S[k + 1], m = (p: number, q: number) => p + (q - p) * s; o.push({ x: a.x + (b.x - a.x) * f, y: m(a.y, b.y), w: m(a.w, b.w), h: m(a.h, b.h), n: m(a.n ?? 3, b.n ?? 3) }); } return o; };
@@ -24,11 +25,11 @@ const tailTex = () => ct('plTail', 2048, 1024, (g, r) => {
   g.fillStyle = CREAM; g.fillRect(0, 0, 2048, 1024);
   const band = (v: number, w: number, c: string) => { g.fillStyle = c; g.fillRect(0, 1024 * (1 - v) - w / 2, 2048, w); };
   for (const v of [-0.075, 0.925, 0.575]) band(v, 74, RED); for (const v of [-0.125, 0.875, 0.625]) band(v, 16, '#E8B030');
-  g.fillStyle = '#1E2C54'; g.font = '900 150px Inter'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = '#1E2C54'; g.font = '900 128px Inter'; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.save(); g.translate(730, 1024 * (1 - 0.055)); g.scale(-1, 1); g.scale(-1, 1); g.restore();
   // the right side seen from +z: forward (+x) is to the right, so u runs right to left: mirror the text in u
-  const word = (v: number, up: number) => { g.save(); g.translate(760, 1024 * (1 - v)); g.scale(-1, up); g.fillText('HACIENDA', 0, 0, 1180); g.restore(); };
-  word(0.045, 1); g.save(); g.translate(760, 1024 * (1 - 0.455)); g.scale(1, -1); g.fillText('HACIENDA', 0, 0, 1180); g.restore();
+  const word = (v: number, up: number) => { g.save(); g.translate(590, 1024 * (1 - v)); g.scale(-1, up); g.fillText('HACIENDA', 0, 0, 900); g.restore(); };
+  word(0.045, 1); g.save(); g.translate(590, 1024 * (1 - 0.455)); g.scale(1, -1); g.fillText('HACIENDA', 0, 0, 900); g.restore();
   for (let i = 0; i < 700; i++) { g.fillStyle = `rgba(90,80,60,${r() * 0.07})`; g.fillRect(r() * 2048, r() * 1024, 4 + r() * 60, 1 + r() * 2); }
   g.strokeStyle = 'rgba(60,60,70,0.25)'; g.lineWidth = 3; for (const x of [330, 760, 1190, 1620]) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 1024); g.stroke(); }
 });
@@ -54,7 +55,7 @@ export const Wheel: React.FC<{ p: V3; s?: number; spin?: number; paint?: Paint }
     {Array.from({ length: 6 }, (_, i) => <Cyl key={i} p={[0.125 * Math.cos((i * PI) / 3), 0.125 * Math.sin((i * PI) / 3), 0]} r0={0.022} h={0.22} rot={[PI / 2, 0, 0]} m={dark()} seg={8} />)}
   </group></group>
 );
-const wingGeo = () => { // a slab wing: chord along x, span along z, rounded leading edge, square tips slightly tapered
+export const wingGeo = () => { // a slab wing: chord along x, span along z, rounded leading edge, square tips slightly tapered
   const P: number[] = [], U: number[] = [], I: number[] = [], Z = [-5.4, -5.2, -2.6, 0, 2.6, 5.2, 5.4], prof: [number, number][] = []; for (let k = 0; k <= 24; k++) { const a = (k / 24) * 2 * PI, c = 0.5 + 0.5 * Math.cos(a), th = 0.2 * Math.sqrt(1 - c + 0.02) * (0.25 + 0.75 * c) * 1.6; prof.push([c, Math.sin(a) >= 0 ? th : -th * 0.45]); }
   Z.forEach((z, i) => { const az = Math.abs(z), ch = az > 2.6 ? 1.62 - ((az - 2.6) / 2.8) * 0.45 : 1.62, k = i === 0 || i === Z.length - 1 ? 0.4 : 1; prof.forEach(([c, y], j) => { P.push(-0.72 + 0.0 + ch * c - (1.62 - ch) * 0.0, 0.028 * az + y * k, z); U.push(i / (Z.length - 1), j / 24); }); });
   for (let i = 0; i < Z.length - 1; i++) for (let j = 0; j < 24; j++) { const a = i * 25 + j, b = a + 25; I.push(a, a + 1, b, a + 1, b + 1, b); }
@@ -66,7 +67,7 @@ const finTex = () => ct('plFin', 64, 64, (g) => { g.fillStyle = RED; g.fillRect(
 const Strut: React.FC<{ a: V3; b: V3; r?: number; m: THREE.Material }> = ({ a, b, r = 0.045, m }) => { const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A), q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize()); return <mesh position={A.clone().add(B).multiplyScalar(0.5).toArray()} quaternion={q} material={m} castShadow><cylinderGeometry args={[r, r, d.length(), 12]} /></mesh>; };
 export { Strut };
 
-export const Plane: React.FC<{ b: NonNullable<BoatState>; t: number; cam: V3; paint: Paint; prop?: boolean; lamp?: number; pump?: number; mattress?: boolean }> = ({ b, t, cam, paint, prop = true, lamp = 0, pump, mattress = true }) => {
+export const Plane: React.FC<{ b: NonNullable<BoatState>; t: number; cam: V3; paint: Paint; prop?: boolean; lamp?: number; pump?: number; mattress?: boolean; others?: boolean }> = ({ b, t, cam, paint, others = false, prop = true, lamp = 0, pump, mattress = true }) => {
   const G = useMemo(() => ({
     tail: tube(lerpS([{ x: -1.35, y: 1.38, w: 0.74, h: 0.82, n: 4 }, { x: -2.6, y: 1.5, w: 0.5, h: 0.58, n: 3 }, { x: -4.0, y: 1.6, w: 0.26, h: 0.34, n: 2.6 }, { x: -5.05, y: 1.64, w: 0.1, h: 0.2, n: 2.2 }], 18), 44),
     cowl: tube(lerpS([{ x: 1.42, y: 1.04, w: 0.74, h: 0.5, n: 4 }, { x: 2.2, y: 1.06, w: 0.64, h: 0.48, n: 3.4 }, { x: 2.78, y: 1.08, w: 0.5, h: 0.4, n: 2.8 }, { x: 2.98, y: 1.1, w: 0.34, h: 0.28, n: 2.4 }], 14), 44),
@@ -102,8 +103,8 @@ export const Plane: React.FC<{ b: NonNullable<BoatState>; t: number; cam: V3; pa
       {[1, -1].map((q) => <Strut key={q} a={[0.35, 0.95, q * 0.74]} b={[0.1, 2.33, q * 2.55]} r={0.05} m={white} />)}
       <mesh geometry={G.fin} material={tm('plFinM', finTex(), { rough: 0.45 })} castShadow /><Box p={[-4.7, 1.68, 0]} s={[0.85, 0.07, 3.3]} m={white} /><Box p={[-5.02, 1.68, 0]} s={[0.3, 0.075, 3.3]} m={red} />
       {/* wheels */}
-      {[1, -1].map((q) => <React.Fragment key={'w' + q}><Strut a={[-0.1, 0.78, q * 0.62]} b={[WHEEL.x, WHEEL.y + 0.02, q * (WHEEL.z - 0.16)]} r={0.06} m={white} /><Wheel p={[WHEEL.x, WHEEL.y, q * WHEEL.z]} spin={b.spin} paint={paint} /></React.Fragment>)}
-      <Strut a={[2.1, 0.75, 0]} b={[GEAR_NOSE.x, GEAR_NOSE.y + 0.1, 0]} r={0.05} m={white} /><Wheel p={[GEAR_NOSE.x, GEAR_NOSE.y, 0]} s={0.82} spin={(b.spin ?? 0) * 1.2} paint="none" />
+      {[1, -1].map((q) => <React.Fragment key={'w' + q}><Strut a={[-0.1, 0.78, q * 0.62]} b={[WHEEL.x, WHEEL.y + 0.02, q * (WHEEL.z - 0.16)]} r={0.06} m={white} /><Wheel p={[WHEEL.x, WHEEL.y, q * WHEEL.z]} spin={b.spin} paint={q > 0 || paint === 'scraped' ? paint : paint === 'none' && !others ? 'none' : 'full'} /></React.Fragment>)}
+      <Strut a={[2.1, 0.75, 0]} b={[GEAR_NOSE.x, GEAR_NOSE.y + 0.1, 0]} r={0.05} m={white} /><Wheel p={[GEAR_NOSE.x, GEAR_NOSE.y, 0]} s={0.82} spin={(b.spin ?? 0) * 1.2} paint={paint === 'none' && !others ? 'none' : 'full'} />
       {/* the propeller */}
       <mesh geometry={G.spin} material={red} castShadow />
       {prop ? <><mesh position={[3.06, 1.12, 0]} rotation={[0, PI / 2, 0]} material={tm('plBlur', blurTex(), { rough: 0.6, transparent: true, opacity: 0.55, side: THREE.DoubleSide, noBump: true })}><planeGeometry args={[2.1, 2.1]} /></mesh>{[0, 1].map((k) => <group key={k} position={[3.06, 1.12, 0]} rotation={[a + k * 0.24, 0, 0]}><Box p={[0, 0, 0]} s={[0.03, 1.96, 0.1]} m={tm('plBladeB', null, { color: '#3A3C44', transparent: true, opacity: 0.32 })} cast={false} /></group>)}</>

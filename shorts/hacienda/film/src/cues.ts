@@ -157,8 +157,8 @@ const K = (): Key[] => {
   const st = (x: number, y: number, z: number) => K_(STRIP, x, y, z), fl = (x: number, y: number, z: number) => K_(FLOOR, x, y, z), fi = (x: number, y: number, z: number) => K_(FIELD, x, y, z);
   return [
     // S1: three quarters from the front: propeller, wheel, painter, car
-    { t: 0, p: a(6.6, 2.5, 9.4), l: a(0.35, 1.75, 0.4), f: 47, cut: true, ap: 4, fd: 9.6 },
-    { t: end(1), p: a(4.0, 2.65, 7.0), l: a(-0.1, 1.62, 0.9), f: 42, ap: 5, fd: 7.2 },
+    { t: 0, p: a(5.4, 2.5, 10.4), l: a(-0.35, 1.75, 0.4), f: 48, cut: true, ap: 4, fd: 9.6 },
+    { t: end(1), p: a(3.4, 2.6, 9.0), l: a(-0.75, 1.7, 0.7), f: 44, ap: 5, fd: 8.6 },
     // S2: the casino and its sign
     { t: c(2), p: st(-1.6, 1.7, 17), l: st(0.2, 5.4, 0), f: 54, cut: true, ap: 3, fd: 15 },
     { t: end(2), p: st(-0.9, 1.8, 15.4), l: st(0.2, 5.2, 0), f: 53, ap: 3, fd: 14 },
@@ -168,9 +168,9 @@ const K = (): Key[] => {
     { t: T.idea - 0.05, p: fl(0.55, 1.6, 4.5), l: fl(0.72, 1.3, 0), f: 38, ap: 6, fd: 4.2 },
     { t: end(4), p: fl(0.62, 1.6, 4.0), l: fl(0.76, 1.32, 0), f: 37, ap: 6, fd: 3.7 },
     // S5: the plane goes by with the name on its side
-    { t: c(5), p: a(5.5, 1.6, 12.5), l: a(-0.2, 1.5, 0), f: 44, cut: true, ap: 4, fd: 12 },
-    { t: T.name, p: a(-1.4, 1.7, 9.6), l: a(-1.5, 1.6, 0), f: 40, ap: 4, fd: 9 },
-    { t: end(5), p: a(-9.5, 3.4, 13.5), l: a(1.2, 1.7, 0), f: 44, ap: 4, fd: 15 },
+    { t: c(5), p: a(2.6, 1.7, 14.6), l: a(-1.0, 1.5, 0), f: 44, cut: true, ap: 4, fd: 14 },
+    { t: T.name, p: a(-1.6, 1.8, 12.2), l: a(-1.55, 1.5, 0), f: 42, ap: 4, fd: 11.6 },
+    { t: end(5), p: a(-5.5, 2.8, 15.5), l: a(-0.6, 1.5, 0), f: 46, ap: 4, fd: 15.5 },
     // S6-S7: the record board, the tired plane
     { t: c(6), p: fi(-2.0, 1.8, 8.3), l: fi(-2.2, 2.0, 0), f: 47, cut: true, ap: 4, fd: 7.4 },
     { t: T.tried - 0.1, p: fi(-1.95, 1.8, 8.0), l: fi(-2.15, 1.98, 0), f: 47, ap: 4, fd: 8 },
@@ -186,32 +186,32 @@ const K = (): Key[] => {
     { t: T.one1, p: a(0.35, 1.75, 6.3), l: a(0.0, 1.5, 0), f: 38, ap: 5, fd: 6 },
     { t: end(11), p: a(0.0, 1.75, 5.9), l: a(-0.1, 1.5, 0), f: 38, ap: 5, fd: 5.6 },
     // S12: beside the road
-    { t: c(12), p: a(8.6, 2.0, 12.0), l: a(-0.6, 4.0, 0), f: 48, cut: true, ap: 3, fd: 13 },
-    { t: T.sends, p: a(5.0, 3.0, 11.2), l: a(-0.4, 3.75, 0.5), f: 45, ap: 3, fd: 11 },
-    { t: end(12), p: a(3.6, 3.2, 10.6), l: a(-0.3, 4.0, 0.5), f: 46, ap: 3, fd: 10 },
+    { t: c(12), p: a(7.6, 2.0, 13.4), l: a(-1.1, 4.0, 0), f: 48, cut: true, ap: 3, fd: 13 },
+    { t: T.sends, p: a(4.2, 3.0, 12.6), l: a(-1.0, 3.8, 0.4), f: 46, ap: 3, fd: 11 },
+    { t: end(12), p: a(3.2, 3.2, 12.2), l: a(-1.0, 3.95, 0.4), f: 46, ap: 3, fd: 10 },
     // S13-S14: his face, then far out in the night
     { t: c(13), p: a(1.2, 1.7, 4.6), l: a(0.42, 1.5, 0), f: 34, cut: true, ap: 6, fd: 4.5 },
     { t: T.asleep + 0.25, p: a(0.95, 1.65, 4.1), l: a(0.42, 1.48, 0), f: 33, ap: 6, fd: 4 },
-    { t: T.nobody - 0.1, p: a(8.5, 3.2, 17.5), l: a(-0.2, 0.9, -2), f: 44, ap: 3, fd: 18 },
-    { t: end(14), p: a(11.5, 4.2, 22.5), l: a(0, 1.0, -4), f: 45, ap: 3, fd: 24 },
+    { t: T.nobody - 0.1, p: a(8.5, 3.2, 17.5), l: a(-0.9, 0.9, -2), f: 44, ap: 3, fd: 18 },
+    { t: end(14), p: a(11.5, 4.2, 22.5), l: a(-0.9, 1.0, -4), f: 45, ap: 3, fd: 24 },
     // S15: awake, and the wall is right there
     { t: c(15), p: a(2.4, 1.8, 5.4), l: a(0.35, 1.55, 0), f: 38, cut: true, ap: 5, fd: 5.4 },
     { t: T.wakes + 0.2, p: a(2.4, 1.8, 5.6), l: a(0.35, 1.6, 0), f: 38, ap: 5, fd: 5.6 },
-    { t: end(15), p: a(12.5, 3.2, 17.5), l: a(-0.3, 2.0, -2), f: 48, ap: 3, fd: 18 },
+    { t: end(15), p: a(11.5, 3.2, 18.5), l: a(-0.9, 1.4, -2), f: 46, ap: 3, fd: 18 },
     // S16-S17: the lamp, the cold, the pump
     { t: c(16), p: a(1.0, 1.8, 6.4), l: a(0.05, 1.5, 0), f: 38, cut: true, ap: 5, fd: 6 },
     { t: T.dies, p: a(0.7, 1.75, 5.9), l: a(0.0, 1.5, 0), f: 38, ap: 5, fd: 5.6 },
     { t: T.pump, p: a(-0.3, 1.65, 5.1), l: a(-0.42, 1.4, 0), f: 36, ap: 6, fd: 4.9 },
     { t: end(17), p: a(-0.5, 1.6, 4.8), l: a(-0.5, 1.38, 0), f: 36, ap: 6, fd: 4.6 },
     // S18-S19: sunrise; the counter runs on
-    { t: c(18), p: a(4.6, 1.7, 8.4), l: a(0.3, 1.8, 0), f: 40, cut: true, ap: 4, fd: 9 },
-    { t: T.rec2, p: a(5.4, 1.9, 9.6), l: a(0.3, 1.85, 0), f: 41, ap: 4, fd: 10.5 },
-    { t: end(19), p: a(10, 3.4, 17), l: a(0, 2.6, -2), f: 45, ap: 3, fd: 19 },
+    { t: c(18), p: a(4.0, 1.7, 12.6), l: a(-1.0, 1.6, 0), f: 42, cut: true, ap: 4, fd: 9 },
+    { t: T.rec2, p: a(4.8, 1.9, 13.4), l: a(-0.9, 1.6, 0), f: 42, ap: 4, fd: 13.6 },
+    { t: end(19), p: a(8.5, 3.2, 18.5), l: a(-0.7, 1.8, -2), f: 45, ap: 3, fd: 19 },
     // S20: beside the runway
     { t: c(20), p: fi(9.5, 1.5, 9.0), l: fi(-30, 1.7, 0), f: 26, cut: true, ap: 2, fd: 40 },
     { t: T.land - 0.95, p: fi(9.2, 1.5, 9.2), l: fi(-17, 1.3, 0), f: 32, ap: 2, fd: 28 },
-    { t: T.land, p: fi(8.2, 1.55, 10.2), l: fi(-2.6, 1.2, 0), f: 42, ap: 3, fd: 13 },
-    { t: end(20), p: fi(8.0, 1.6, 10.6), l: fi(2.2, 1.2, 0), f: 43, ap: 3, fd: 11 },
+    { t: T.land, p: fi(7.0, 1.55, 13.2), l: fi(-3.6, 1.2, 0), f: 44, ap: 3, fd: 13 },
+    { t: end(20), p: fi(6.4, 1.6, 13.6), l: fi(0.7, 1.2, 0), f: 45, ap: 3, fd: 11 },
     // S21: everyone round the wheel
     { t: c(21), p: fi(5.6, 1.9, 8.4), l: fi(3.7, 0.95, 1.2), f: 40, cut: true, ap: 4, fd: 7.4 },
     { t: end(21), p: fi(5.0, 1.6, 7.0), l: fi(3.72, 0.8, 1.3), f: 39, ap: 5, fd: 5.9 },
@@ -222,12 +222,12 @@ const K = (): Key[] => {
     { t: c(23), p: fi(4.8, 0.95, 5.4), l: fi(3.82, 0.5, 1.3), f: 38, cut: true, ap: 5, fd: 4.2 },
     { t: end(23), p: fi(4.65, 0.9, 4.75), l: fi(3.85, 0.42, 1.3), f: 38, ap: 5, fd: 3.6 },
     // S24-S25: high over the desert in the evening
-    { t: c(24), p: a(7.0, 0.6, 11.5), l: a(0, 1.6, 0), f: 44, cut: true, ap: 4, fd: 13 },
-    { t: end(25), p: a(3.0, 3.6, 17.5), l: a(-0.2, 1.7, 0), f: 44, ap: 3, fd: 18 },
+    { t: c(24), p: a(5.6, 0.6, 14.0), l: a(-1.0, 1.4, 0), f: 44, cut: true, ap: 4, fd: 13 },
+    { t: end(25), p: a(2.4, 3.2, 17.5), l: a(-0.8, 1.4, 0), f: 44, ap: 3, fd: 18 },
     // S26-S27: S1 the other way round, ending on its first frame
-    { t: c(26), p: a(4.0, 2.65, 7.0), l: a(-0.1, 1.62, 0.9), f: 42, cut: true, ap: 5, fd: 7.2 },
-    { t: T.did, p: a(6.3, 2.5, 9.1), l: a(0.3, 1.77, 0.4), f: 47, ap: 4, fd: 9.4 },
-    { t: DURATION, p: a(6.6, 2.5, 9.4), l: a(0.35, 1.75, 0.4), f: 47, ap: 4, fd: 9.6 },
+    { t: c(26), p: a(3.4, 2.6, 9.0), l: a(-0.75, 1.7, 0.7), f: 44, cut: true, ap: 5, fd: 7.2 },
+    { t: T.did, p: a(5.2, 2.5, 10.2), l: a(-0.4, 1.75, 0.42), f: 48, ap: 4, fd: 9.4 },
+    { t: DURATION, p: a(5.4, 2.5, 10.4), l: a(-0.35, 1.75, 0.4), f: 48, ap: 4, fd: 9.6 },
   ];
 };
 let KEYS: Key[] | null = null;

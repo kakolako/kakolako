@@ -110,11 +110,11 @@ export const Slot: React.FC<{ p: V3; k: number; open?: boolean; ry?: number }> =
   return (
     <group position={p} rotation={[0, ry, 0]}>
       <Box p={[0, 0.36, 0]} s={[0.62, 0.72, 0.5]} m={woodM('#5A3424')} /><Box p={[0, 1.08, 0]} s={[0.66, 0.72, 0.5]} m={body} /><Cyl p={[0, 1.44, 0]} r0={0.33} h={0.5} rot={[PI / 2, 0, 0]} m={body} seg={32} />
-      <Cyl p={[0, 1.44, 0.02]} r0={0.24} h={0.5} rot={[PI / 2, 0, 0]} m={gold} seg={32} /><mesh position={[0, 1.44, 0.275]} material={tm('wStarM', starT(), { rough: 0.4, noBump: true, alpha: 0.4 })}><planeGeometry args={[0.4, 0.4]} /></mesh>
-      <mesh position={[0, 1.2, 0.262]} material={tm('wReelM' + k, reels(k), { rough: 0.3, noBump: true, emissive: '#FFF0D0', emi: 0.35, emiMap: true })}><planeGeometry args={[0.52, 0.26]} /></mesh><Box p={[0, 1.2, 0.252]} s={[0.58, 0.32, 0.02]} m={cr} />
+      <Cyl p={[0, 1.565, 0.02]} r0={0.165} h={0.5} rot={[PI / 2, 0, 0]} m={gold} seg={32} /><mesh position={[0, 1.565, 0.282]} material={tm('wStarM', starT(), { rough: 0.4, noBump: true, alpha: 0.4 })}><planeGeometry args={[0.27, 0.27]} /></mesh>
+      {!open && <><mesh position={[0, 1.2, 0.275]} material={tm('wReelM' + k, reels(k), { rough: 0.3, noBump: true, emissive: '#FFF0D0', emi: 0.35, emiMap: true })}><planeGeometry args={[0.52, 0.26]} /></mesh><Box p={[0, 1.2, 0.252]} s={[0.58, 0.32, 0.02]} m={cr} /></>}
       <Box p={[0, 0.82, 0.3]} s={[0.4, 0.08, 0.14]} m={cr} /><Box p={[0, 0.98, 0.255]} s={[0.5, 0.06, 0.02]} m={gold} />
       <Cyl p={[0.38, 1.05, 0]} r0={0.05} h={0.12} rot={[0, 0, PI / 2]} m={cr} /><Cyl p={[0.43, 1.28, 0]} r0={0.02} h={0.46} m={cr} seg={10} /><mesh position={[0.43, 1.54, 0]} material={tm('wKnob', null, { color: '#1E1E22', rough: 0.2 })} castShadow><sphereGeometry args={[0.055, 16, 12]} /></mesh>
-      {open && <><Box p={[-0.36, 1.05, 0.44]} s={[0.04, 0.66, 0.4]} m={body} /><Box p={[0, 1.0, 0.262]} s={[0.54, 0.5, 0.02]} m={dk} />{[[-0.14, 1.08, 0.1], [0.1, 0.98, 0.13], [0.02, 1.16, 0.07]].map(([x, y, r0], i) => <mesh key={i} position={[x, y, 0.285]} material={gold}><torusGeometry args={[r0, 0.022, 8, 20]} /></mesh>)}</>}
+      {open && <><Box p={[-0.36, 1.05, 0.44]} s={[0.04, 0.66, 0.4]} m={body} /><Box p={[0, 1.06, 0.27]} s={[0.54, 0.56, 0.02]} m={dk} />{[[-0.14, 1.08, 0.1], [0.1, 0.98, 0.13], [0.02, 1.16, 0.07]].map(([x, y, r0], i) => <mesh key={i} position={[x, y, 0.305]} material={gold}><torusGeometry args={[r0, 0.022, 8, 20]} /></mesh>)}</>}
     </group>
   );
 };
