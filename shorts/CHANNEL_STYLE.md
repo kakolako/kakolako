@@ -70,3 +70,7 @@ last 10-15 seconds, where everything is finally explained.
   Low "stayed" = fix frame 1 and line 1. Good "stayed" but low percentage = fix the middle or shorten.
 - Frame 1 must already be in motion, not setting up. The last picture leads back into the first (loop).
 - Change one thing per video, leave a working hook alone.
+- Outsider test for every idea: a viewer who knows nothing about the subject must care within the first line (RESEARCH Part 6).
+- Where we are stuck decides what to change: up to 1,000 = format or topic, 3,000-10,000 = a wider way into the story, 20,000-40,000 = cut the
+  exact second where people leave.
+- The story ends on its last line; nothing after it except the fox question (owner's rule), kept as short as possible.

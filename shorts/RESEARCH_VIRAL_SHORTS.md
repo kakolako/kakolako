@@ -221,3 +221,24 @@ found beforehand. An example, not proof. Studio graphs were not seen.
 - Length: Part 4 finds almost no effect, Part 5 says longer is better. Both allow: as long as the story holds. Our 55-60 s is fine if people stay.
 - Daily posting: Part 4 finds no gain or loss PER VIDEO; Part 5 says more videos are more chances to hit. These do not contradict each other.
 - Both: first second and idea decide; expect mostly average videos; do not stop after a few flops.
+
+# Part 6: "How to Escape EVERY YouTube Shorts View Jail" (vidIQ), from the transcript (24 Dec 2026)
+Source: full transcript pasted by the owner (youtu.be/fEeZhVkvywI). Built on a handful of example channels, no statistics; advice, not proof.
+"View jail" is creator slang. YouTube's Todd Sherman (quoted in it): the algorithm looks for a "seed audience"; how they react decides
+whether the Short gets more traffic or tapers off.
+
+| Stuck at | Meaning | What to change |
+|---|---|---|
+| 0 | reposted or mass-produced AI videos | make original work |
+| up to about 1,000 (300-900 counts too) | the seed audience does not respond, or the channel's subject is unclear | something BIG: the format (static screen -> things moving), the topic, or both. More of the same does not help |
+| 3,000-10,000 | the niche likes it, outsiders have no reason to care | keep the niche; open with something anyone relates to: a mystery, a problem, a decision, a memory. Then check the middle of the graph |
+| 20,000-40,000 | idea and format work, there is a leak | find the exact second people leave: start = opening leaks, middle = middle leaks, very end = the video announces that it is over |
+
+- Test for an idea: must the viewer already be into the subject to care? If yes, find another way in.
+- Animation has no face to hold people, so pacing carries it; one second too long costs views.
+- End when the viewer has what they came for. No thanks, no subscribe, no pointer to other videos.
+
+## What all three videos (Parts 4-6) agree on
+Frame 1 and the idea decide; a clear repeated format; posting more of the same does not lift a stuck channel by itself; look at Studio, not at
+the hour of posting. Open question for us: "Did you find the fox?" comes after the story has ended, which Part 6 advises against.
+It stays (owner's rule) until Studio shows whether people leave there.
