@@ -392,3 +392,5 @@ Tools in `shorts/tools/v2/` (run from `shorts/`):
 ## 24. Plane with the painted tires (24 Dec 2026)
 - Owner picked it from five ideas (others offered: Krikalev, Danish own-choice tax, Lake Peigneur, Ohio car keys; still open).
   `shorts/hacienda/`: script_v1 + NOTES sent, waiting for the OK. The topic is trending now, so finish it quickly.
+- 24 Dec: owner sent the video "Why Your Shorts Get Stuck at 1K Views" to learn from; findings checked on our own data are in
+  RESEARCH Part 4. Only its description was available; ask for the transcript if they want the rest. vidIQ has 0 credits until 20 Jan.

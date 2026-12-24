@@ -165,3 +165,22 @@ Reserve: Lake Peigneur (most proven, but 196 small versions in 60 days). Dropped
 a real practice).
 
 Tool for the next idea check: `shorts/tools/research/story_check.py` (see its header).
+
+# Part 4: "Why Your Shorts Get Stuck at 1K Views" (Tested for Creators), checked on our data (24 Dec 2026)
+Source: the owner pasted the video's DESCRIPTION (youtu.be/mq-lTGn-ykM), not the transcript. The video itself was not watched, so
+its results on posting time, length, hashtags, daily posting, breaks and "when to switch your idea" are UNKNOWN here.
+Their data: 3,098 Shorts, 47 AI cartoon channels. Ours: 13,306 Shorts, 105 channels (lists of 23 Dec, the 3 newest dropped).
+
+| Claim | Theirs | Ours |
+|---|---|---|
+| Spread in (log) views explained by the channel (format, idea AND audience size) | 77% | 78% over all; only 39% among 40 small channels (median under 20K) |
+| Hits (3x own median) come in streaks | yes | after a hit 57% are hits again, after a normal one 14%; shuffled order gives 28% |
+| A wall at about 1,000 views | yes | yes: 1,000-1,800 is the most common result on small channels, 4x more videos than at 560-1,000 |
+
+Patterns, not proof of cause; part of the streaks may be channels growing or fading over time.
+What it means for us: keep ONE recognisable format; when a video takes off, publish the same kind of story straight after it;
+on a small channel the single video still decides most of the result.
+
+YouTube Partner Program from 1 Feb 2027 (several secondary sources agree, official page not read): new applicants need 20M Shorts
+views in 90 days (was 10M) or 8,000 watch hours in a year (was 4,000), plus 1,000 subscribers; Shorts income is paid only in
+months when the channel has 10M Shorts views over the last 90 days.
