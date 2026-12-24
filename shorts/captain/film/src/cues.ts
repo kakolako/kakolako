@@ -249,10 +249,10 @@ const K = (): Key[] => {
     { t: c(21), p: m(1.2, 11.0, 12.0), l: m(-0.1, 0.2, -1.2), f: 50, cut: true, ap: 3, fd: 16 },
     { t: end(21), p: m(-1.6, 11.6, 11.6), l: m(-0.1, 0.2, -1.4), f: 50, ap: 3, fd: 16 },
     // S22-S23: the boat comes home; the camera pulls back over the people waiting: the frame of S1
-    { t: c(22), p: h(0.2, 2.5, -1.4), l: h(0.6, 1.9, -13), f: 46, cut: true, ap: 5, fd: 12 },
-    { t: T.he2 - 0.3, p: h(0.7, 2.9, 2.6), l: h(0.8, 2.2, -10), f: 50, ap: 4, fd: 9 },
-    { t: T.them + 0.1, p: h(0.9, 3.65, 9.9), l: h(0.9, 3.1, -12), f: 54, ap: 3, fd: 11 },
-    { t: DURATION, p: h(0.9, 3.7, 10.5), l: h(0.9, 3.3, -12), f: 54, ap: 3, fd: 11 },
+    { t: c(22), p: h(0.2, 2.5, -1.4), l: h(0.6, 0.40, -13), f: 46, cut: true, ap: 5, fd: 12 },
+    { t: T.he2 - 0.3, p: h(0.7, 2.9, 2.6), l: h(0.8, 0.70, -10), f: 50, ap: 4, fd: 9 },
+    { t: T.them + 0.1, p: h(0.9, 3.65, 9.9), l: h(0.9, 1.60, -12), f: 54, ap: 3, fd: 11 },
+    { t: DURATION, p: h(0.9, 3.7, 10.5), l: h(0.9, 1.80, -12), f: 54, ap: 3, fd: 11 },
   ];
 };
 let KEYS: Key[] | null = null;
