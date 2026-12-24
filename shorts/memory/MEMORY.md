@@ -413,3 +413,4 @@ Tools in `shorts/tools/v2/` (run from `shorts/`):
   contact sheets; (5) a name on an object must fit the frame whenever it is shown.
 - 24 Dec: second learning video (30 days of daily Shorts) is in RESEARCH Part 5; the rules from it are in CHANNEL_STYLE.md, Growth rules.
   To read YouTube videos here: page access asks for a robot check and vidIQ is empty until 20 Jan, so the owner pastes the transcript.
+- Painted tires FINAL so far: `Painted_Tires_v2_60s_upload.mp4` (52 MB), sent 24 Dec evening. The owner publishes it by hand.
