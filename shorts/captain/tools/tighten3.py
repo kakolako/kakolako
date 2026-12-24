@@ -31,7 +31,12 @@ for c0, c1 in cuts:
     keep.append((cur, c0)); cur = c1
 keep.append((cur, min(len(a) / SR, W[-1]['e'] + 0.35)))
 fade = int(0.006 * SR); seg = []
-ins = sorted((W[i]['s'] - 0.03, d) for i, d in INSERT.items())
+# the aligner's word starts can be late, so the added silence goes in at the quietest 20 ms between the two words, never at W['s']
+def quiet(i):
+    lo, hi = (W[i-1]['s'] + W[i-1]['e']) / 2, W[i]['s'] + 0.02; h = int(0.01 * SR); ts = np.arange(lo, hi, 0.005)
+    return float(min(ts, key=lambda t: float((a[int(t * SR) - h:int(t * SR) + h] ** 2).mean())))
+ins = sorted((quiet(i), d) for i, d in INSERT.items())
+print('silence added at', [(round(t, 3), round(20 * np.log10(np.sqrt((a[int(t*SR)-480:int(t*SR)+480] ** 2).mean()) + 1e-9), 1)) for t, _ in ins])
 k2 = []
 for a0, b0 in keep:
     cur2 = a0
