@@ -1,0 +1,377 @@
+{
+ "jastuci-po-mjeri-01": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#b9afa5"
+ },
+ "jastuci-po-mjeri-02": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#73b0b7"
+ },
+ "jastuci-po-mjeri-03": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#7f8d8a"
+ },
+ "jastuci-po-mjeri-04": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#958471"
+ },
+ "jastuci-po-mjeri-05": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#b9895e"
+ },
+ "jastuci-po-mjeri-06": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#baa386"
+ },
+ "jastuci-po-mjeri-07": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#887f7d"
+ },
+ "jastuci-po-mjeri-08": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#6c5e4e"
+ },
+ "jastuci-po-mjeri-09": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#5f663d"
+ },
+ "jastuci-po-mjeri-10": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#959086"
+ },
+ "jastuci-po-mjeri-11": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#b7b2b3"
+ },
+ "jastuci-po-mjeri-12": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#a6988b"
+ },
+ "jastuci-po-mjeri-13": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#887c77"
+ },
+ "jastuci-po-mjeri-14": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#baaa9d"
+ },
+ "jastuci-po-mjeri-15": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#312e23"
+ },
+ "jastuci-po-mjeri-16": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#7b7879"
+ },
+ "jastuci-po-mjeri-17": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#988456"
+ },
+ "promo-materijali-01": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#c6a280"
+ },
+ "promo-materijali-02": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#c0927d"
+ },
+ "promo-materijali-03": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#8b7b53"
+ },
+ "promo-materijali-04": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#a79279"
+ },
+ "promo-materijali-05": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#766962"
+ },
+ "promo-materijali-06": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#917551"
+ },
+ "promo-materijali-07": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#393725"
+ },
+ "promo-materijali-08": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#afa89d"
+ },
+ "promo-materijali-09": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#c3c0ba"
+ },
+ "promo-materijali-10": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#866f45"
+ },
+ "promo-materijali-11": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#9c8075"
+ },
+ "promo-materijali-12": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#4f4642"
+ },
+ "promo-materijali-13": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#d1af68"
+ },
+ "promo-materijali-14": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#7f3f32"
+ },
+ "promo-materijali-15": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#d9d3ce"
+ },
+ "promo-materijali-16": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#c98858"
+ },
+ "promo-materijali-17": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#9b866d"
+ },
+ "promo-materijali-18": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#4a4c4e"
+ },
+ "promo-materijali-19": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#c19468"
+ },
+ "promo-materijali-20": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#816953"
+ },
+ "promo-materijali-21": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#816349"
+ },
+ "promo-materijali-22": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#7c5e44"
+ },
+ "promo-materijali-23": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#614d41"
+ },
+ "promo-materijali-24": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#c8b27a"
+ },
+ "promo-materijali-25": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#c2aa94"
+ },
+ "radna-odjeca-b-restaurant-bar": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#67615a"
+ },
+ "radna-odjeca-colonna-zadar": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#807572"
+ },
+ "radna-odjeca-come-to-mama": {
+  "w": 1400,
+  "h": 2101,
+  "c": "#2c3018"
+ },
+ "radna-odjeca-mikks-drinks": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#5f5144"
+ },
+ "radna-odjeca-mon-perin-bale": {
+  "w": 1400,
+  "h": 2100,
+  "c": "#88857d"
+ },
+ "radna-odjeca-monin-croatia": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#7c6143"
+ },
+ "radna-odjeca-paragon-cordial": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#383128"
+ },
+ "radna-odjeca-pelegrini-konobar": {
+  "w": 618,
+  "h": 927,
+  "c": "#746762"
+ },
+ "radna-odjeca-pelegrini-tim": {
+  "w": 712,
+  "h": 1068,
+  "c": "#3e332b"
+ },
+ "radna-odjeca-roxanich-motovun": {
+  "w": 778,
+  "h": 1167,
+  "c": "#5c5563"
+ },
+ "zavjese-po-mjeri-01": {
+  "w": 965,
+  "h": 1448,
+  "c": "#ac9a87"
+ },
+ "zavjese-po-mjeri-02": {
+  "w": 971,
+  "h": 1457,
+  "c": "#c5b49f"
+ },
+ "zavjese-po-mjeri-03": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#6b5747"
+ },
+ "zavjese-po-mjeri-04": {
+  "w": 1400,
+  "h": 2100,
+  "c": "#75746c"
+ },
+ "zavjese-po-mjeri-05": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#988978"
+ },
+ "zavjese-po-mjeri-06": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#b1a393"
+ },
+ "zavjese-po-mjeri-07": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#a59d94"
+ },
+ "zavjese-po-mjeri-08": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#696f64"
+ },
+ "zavjese-po-mjeri-09": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#8d8b77"
+ },
+ "zavjese-po-mjeri-10": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#b5b1ae"
+ },
+ "zavjese-po-mjeri-11": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#a78e72"
+ },
+ "zavjese-po-mjeri-12": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#866144"
+ },
+ "zavjese-po-mjeri-13": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#a39587"
+ },
+ "zavjese-po-mjeri-14": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#836d57"
+ },
+ "zavjese-po-mjeri-15": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#8f8780"
+ },
+ "zavjese-po-mjeri-16": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#9f8f74"
+ },
+ "zavjese-po-mjeri-17": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#b7a796"
+ },
+ "zavjese-po-mjeri-18": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#8b7865"
+ },
+ "zavjese-po-mjeri-19": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#76695b"
+ },
+ "zavjese-po-mjeri-20": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#827467"
+ },
+ "zavjese-po-mjeri-21": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#7d7263"
+ },
+ "zavjese-po-mjeri-22": {
+  "w": 1024,
+  "h": 1536,
+  "c": "#a4a09b"
+ },
+ "zavjese-po-mjeri-23": {
+  "w": 910,
+  "h": 1365,
+  "c": "#82796e"
+ }
+}

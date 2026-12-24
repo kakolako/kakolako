@@ -276,3 +276,14 @@ same retention problem) unless Studio shows a strike or a week of correct daily 
   (id 1Q9QWDlw6e0lL9Q_ZkTu7ai_yqSbN_kQw), uploads it public (not for kids), marks the row "objavljeno" with the link.
   Publishes at 9:00 directly because publish_at is Partner-only. The owner drops the mp4s in the folder by hand: the
   Drive connector cannot upload 50 MB files from this container. Test first as private.
+
+## 17. KRAMAH website: a separate project (24 Dec 2026)
+- Not a short. The owner asked for a new website for kramah.hr (their company site) in the spirit of lusion.co: they like
+  its scroll-down transitions, colours and composition, not the draggable 3D objects at the top. No Instagram material.
+- Lives in `kramah/` on the branch `claude/dazzling-gauss-h80z1c`; start with `kramah/README.md`. All text and all 75 photos come
+  from kramah.hr; code and animations are our own. `npm run build` makes `dist/`, `npm run preview` the one-page preview.
+- Storyline of the home page: embroidered mark on cloth, ribbon, photo loom, services, works, the story (through the logo into
+  two threads that twist into one yarn), curtain that opens, contact, "keep scrolling" to the next page.
+- Open: bank, IBAN and SWIFT are empty on the old impressum too (rows stay hidden until filled in `kramah/content/site.js`).
+  The site is not published on kramah.hr; the owner has only a private preview.
+- Hosts allowed in this environment on 24 Dec: kramah.hr, lusion.co, lusion.dev.
